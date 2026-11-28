@@ -82,20 +82,20 @@ function calcular() {
   const [previo, dificil, art32, inicio, base, estatal, irpf, pagos] = t.filas;
   const detalle = tabla([
     fila([previo, euros.format(r.rendimiento_previo)]),
-    fila([dificil, `− ${euros.format(r.gastos_dificil_justificacion)}`]),
-    fila([art32, `− ${euros.format(r.reduccion_art_32)}`]),
-    fila([inicio, `− ${euros.format(r.reduccion_inicio_actividad)}`]),
+    fila([dificil, `−\u00a0${euros.format(r.gastos_dificil_justificacion)}`]),
+    fila([art32, `−\u00a0${euros.format(r.reduccion_art_32)}`]),
+    fila([inicio, `−\u00a0${euros.format(r.reduccion_inicio_actividad)}`]),
     fila([base, euros.format(r.base_liquidable_general)], true),
     fila([estatal, euros.format(r.cuota_estatal)]),
     fila([t.autonomica(nombre(elegida)), euros.format(r.cuota_autonomica)]),
     fila([irpf, euros.format(r.cuota_integra)], true),
-    fila([pagos, `− ${euros.format(r.pagos_a_cuenta)}`]),
+    fila([pagos, `−\u00a0${euros.format(r.pagos_a_cuenta)}`]),
   ]);
   // Comparativa: el mismo caso en las 15 comunidades, de menos a más IRPF.
   const todas = COMUNIDADES.map((c) => ({ c, irpf: calcularIrpf({ ...comun, comunidad: c }).cuota_integra })).sort((a, b) => a.irpf - b.irpf);
   const filas = todas.map(({ c, irpf: valor }) => {
     const diferencia = valor - r.cuota_integra;
-    const texto = Math.abs(diferencia) < 0.005 ? "—" : `${diferencia > 0 ? "+" : "−"} ${euros.format(Math.abs(diferencia))}`;
+    const texto = Math.abs(diferencia) < 0.005 ? "—" : `${diferencia > 0 ? "+" : "−"}\u00a0${euros.format(Math.abs(diferencia))}`;
     return fila([nombre(c), euros.format(valor), texto], c === elegida);
   });
   const comparativa = tabla(filas, t.cabecera);

@@ -108,21 +108,21 @@ ICONOS = {
 # Fecha de la última revisión de los datos de cada calculadora y a qué año se refieren.
 REVISION = {
     "irpf": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
-    "cuota": ("2026-11-25", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
+    "cuota": ("2026-11-27", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
     "tarifa": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "regularizacion": ("2026-11-25", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
+    "regularizacion": ("2026-11-27", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
     "insertar": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "factura": (HOY, {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
     "iva": (HOY, {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
     "sueldo": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "objetivo": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "m130": ("2026-11-25", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
-    "m303": ("2026-11-18", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
+    "objetivo": ("2026-11-27", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "m130": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
+    "m303": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "plantilla": ("2026-11-25", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
     "irpf_es": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
     "calendario": ("2026-11-25", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
-    "m130_2027": ("2026-11-27", {"es": "Real Decreto-ley 43/2026", "ca": "Reial decret llei 43/2026"}),
-    "iva_anual": ("2026-11-27", {"es": "Real Decreto-ley 43/2026", "ca": "Reial decret llei 43/2026"}),
+    "m130_2027": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "iva_anual": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
 }
 MESES = {
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -225,10 +225,22 @@ def cabecera(lang, clave):
 </header>"""
 
 
+# Páginas que usan el Real Decreto-ley 43/2026. Mientras el Congreso no lo convalide, la línea de revisión lo
+# avisa. Si se convalida, poner RDL43_PENDIENTE = False; si se deroga, hay que deshacer los cambios del decreto.
+RDL43_PENDIENTE = True
+BOE_RDL43 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
+CON_RDL43 = {"irpf", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual"}
+AVISO_RDL43 = {
+    "es": f' · Incluye el <a href="{BOE_RDL43}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.',
+    "ca": f' · Inclou el <a href="{BOE_RDL43}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés.',
+}
+
+
 def linea_revision(lang, clave):
     iso, datos = REVISION[clave]
     texto = T[lang]["revisado"].format(fecha=fecha_texto(iso, lang), datos=datos[lang])
-    return f'<p class="actualizado"><time datetime="{iso}">{texto}</time></p>'
+    aviso = AVISO_RDL43[lang] if RDL43_PENDIENTE and PADRE.get(clave, clave) in CON_RDL43 else ""
+    return f'<p class="actualizado"><time datetime="{iso}">{texto}</time>{aviso}</p>'
 
 
 INICIO = {"es": "Inicio", "ca": "Inici"}
@@ -882,7 +894,7 @@ if __name__ == "__main__":
             MIGA[(p["lang"], p["clave"])] = p["miga"]
 
     PAGINAS = [*PAGINAS, *paginas_insertar()]
-    EXTRA_SITEMAP.append("insertar")
+    EXTRA_SITEMAP.extend(["insertar", "transparencia"])
     por_clave = {(p["lang"], p["clave"]): p for p in PAGINAS}
     for tipo, w in WIDGETS.items():
         for lang in ("es", "ca"):

@@ -87,13 +87,13 @@ function calcular() {
     : r.resultado === "devolver" ? t.notaDevolver(r.diferenciaMensual, meses) : t.notaNada;
   const filas = [
     fila([f.previo, euros.format(ingresos - gastos)]),
-    fila([f.cuotas(meses), `− ${euros.format(r.cuotasPagadas)}`]),
+    fila([f.cuotas(meses), `−\u00a0${euros.format(r.cuotasPagadas)}`]),
   ];
-  if (r.gastosDificil > 0) filas.push(fila([f.dificil, `− ${euros.format(r.gastosDificil)}`]));
+  if (r.gastosDificil > 0) filas.push(fila([f.dificil, `−\u00a0${euros.format(r.gastosDificil)}`]));
   filas.push(
     fila([f.neto, euros.format(r.rendimientoNeto)], true),
     fila([f.computable, euros.format(r.rendimientoComputable)]),
-    fila([f.deduccion, `− ${euros.format(r.deduccion)}`]),
+    fila([f.deduccion, `−\u00a0${euros.format(r.deduccion)}`]),
     fila([f.mensual(meses), euros.format(r.rendimientoMensual)], true),
     fila([f.tramo, f.tramoTexto(r.tramo, t.tablas[r.tabla])]),
     fila([f.minima, euros.format(r.cuotaMinima)]),

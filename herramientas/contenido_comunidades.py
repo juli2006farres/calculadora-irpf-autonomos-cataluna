@@ -435,11 +435,11 @@ def faq_irpf(lang, c):
     if d["minimos_propios"]:
         concepto, autonomico, estatal = ejemplo_minimo(c)
     if e["puesto"] == 1:
-        puesto = {"es": "Es la comunidad que menos IRPF cobra de las 15.", "ca": "És la comunitat que menys IRPF cobra de les 15."}[lang]
+        puesto = {"es": "Con esa facturación, es la comunidad que menos IRPF cobra de las 15.", "ca": "Amb aquesta facturació, és la comunitat que menys IRPF cobra de les 15."}[lang]
     elif e["puesto"] == 15:
-        puesto = {"es": "Es la comunidad que más IRPF cobra de las 15.", "ca": "És la comunitat que més IRPF cobra de les 15."}[lang]
+        puesto = {"es": "Con esa facturación, es la comunidad que más IRPF cobra de las 15.", "ca": "Amb aquesta facturació, és la comunitat que més IRPF cobra de les 15."}[lang]
     else:
-        puesto = {"es": f"Es el puesto {e['puesto']} de 15, de menos a más IRPF.", "ca": f"És la posició {e['puesto']} de 15, de menys a més IRPF."}[lang]
+        puesto = {"es": f"Con esa facturación, ocupa el puesto {e['puesto']} de 15, de menos a más IRPF.", "ca": f"Amb aquesta facturació, ocupa la posició {e['puesto']} de 15, de menys a més IRPF."}[lang]
     if lang == "es":
         faq = [
             (f"¿Cuánto IRPF paga un autónomo {en}?",

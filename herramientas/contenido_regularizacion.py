@@ -17,12 +17,12 @@ def formulario(lang):
         "es": ("Tus datos de 2026", "Ingresos del año (€)", "Lo facturado en 2026, sin IVA.",
                "Gastos deducibles (€)", "Sin contar las cuotas de autónomo.",
                "Cuota que has pagado al mes (€)", "Por ejemplo, 299,56 € es la cuota mínima del tramo 1 de la tabla general.",
-               "Meses de alta en 2026", "Los meses del año en que has estado de alta como autónomo.",
+               "Meses de alta en 2026", "Los meses del año en que has estado de alta como autónomo. Si fue a mitad de mes, cuéntalo: la Seguridad Social calcula ese mes por días y el resultado puede variar un poco.",
                "Estimación en el IRPF", "La que usas en el IRPF. La más habitual es la simplificada.", "mes", "meses"),
         "ca": ("Les teves dades del 2026", "Ingressos de l'any (€)", "El que has facturat el 2026, sense IVA.",
                "Despeses deduïbles (€)", "Sense comptar les quotes d'autònom.",
                "Quota que has pagat al mes (€)", "Per exemple, 299,56 € és la quota mínima del tram 1 de la taula general.",
-               "Mesos d'alta el 2026", "Els mesos de l'any en què has estat d'alta com a autònom.",
+               "Mesos d'alta el 2026", "Els mesos de l'any en què has estat d'alta com a autònom. Si va ser a mig mes, compta'l: la Seguretat Social calcula aquell mes per dies i el resultat pot variar una mica.",
                "Estimació a l'IRPF", "La que fas servir a l'IRPF. La més habitual és la simplificada.", "mes", "mesos"),
     }[lang]
     cab, ing, ing_a, gas, gas_a, cuo, cuo_a, mes, mes_a, mod, mod_a, uno, varios = t

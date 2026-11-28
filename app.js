@@ -134,15 +134,15 @@ function calcular() {
   const cuerpo = document.createElement("tbody");
   cuerpo.append(
     fila(previo, euros.format(r.rendimiento_previo)),
-    fila(dificil, `− ${euros.format(r.gastos_dificil_justificacion)}`),
-    fila(art32, `− ${euros.format(r.reduccion_art_32)}`),
-    fila(inicio, `− ${euros.format(r.reduccion_inicio_actividad)}`),
+    fila(dificil, `−\u00a0${euros.format(r.gastos_dificil_justificacion)}`),
+    fila(art32, `−\u00a0${euros.format(r.reduccion_art_32)}`),
+    fila(inicio, `−\u00a0${euros.format(r.reduccion_inicio_actividad)}`),
     fila(base, euros.format(r.base_liquidable_general), true),
     fila(minimo, euros.format(r.minimo_personal_y_familiar)),
     fila(estatal, euros.format(r.cuota_estatal)),
     fila(catalana, euros.format(r.cuota_autonomica)),
     fila(irpf, euros.format(r.cuota_integra), true),
-    fila(pagos, `− ${euros.format(r.pagos_a_cuenta)}`),
+    fila(pagos, `−\u00a0${euros.format(r.pagos_a_cuenta)}`),
   );
   tabla.append(cuerpo);
   resultado.replaceChildren(total, tabla);

@@ -51,11 +51,11 @@ FACTURA_ES = {
     "clave": "factura",
     "script": "factura-app.js",
     "titulo": "Calculadora de factura de autónomo con IVA e IRPF · Gratis",
-    "descripcion": "Calcula una factura de autónomo con IVA y retención de IRPF del 15 % o 7 %, o cuánto facturar para cobrar una cantidad. Gratis y para toda España.",
+    "descripcion": "Calcula una factura de autónomo con IVA y retención de IRPF del 15 % o 7 %, o cuánto facturar para cobrar una cantidad. Gratis, sin registro y sin cookies.",
     "og_titulo": "Calculadora de factura de autónomo con IVA e IRPF",
     "og_descripcion": "Base, IVA, retención y total de tu factura, o cuánto facturar para cobrar una cantidad.",
     "h1": "Calculadora de factura para autónomos con IVA y retención de IRPF",
-    "entradilla": "Calcula el total de tu factura con IVA y retención de IRPF, o al revés: cuánto tienes que facturar para cobrar una cantidad concreta. Vale para toda España.",
+    "entradilla": "Calcula el total de tu factura con IVA y retención de IRPF, o al revés: cuánto tienes que facturar para cobrar una cantidad concreta. Vale para la península y Baleares: en Canarias se aplica el IGIC y en Ceuta y Melilla, el IPSI, no el IVA.",
     "formulario": f"""    <h2>Datos de la factura</h2>
     <fieldset class="segmentos">
       <legend>¿De qué importe partes?</legend>
@@ -93,11 +93,11 @@ FACTURA_CA = {
     "clave": "factura",
     "script": "factura-app.js",
     "titulo": "Calculadora de factura d'autònom amb IVA i IRPF · Gratuïta",
-    "descripcion": "Calcula una factura d'autònom amb IVA i retenció d'IRPF del 15 % o el 7 %, o quant facturar per cobrar una quantitat. Gratuïta i per a tot Espanya.",
+    "descripcion": "Calcula una factura d'autònom amb IVA i retenció d'IRPF del 15 % o el 7 %, o quant facturar per cobrar una quantitat. Gratuïta, sense registre ni galetes.",
     "og_titulo": "Calculadora de factura d'autònom amb IVA i IRPF",
     "og_descripcion": "Base, IVA, retenció i total de la teva factura, o quant facturar per cobrar una quantitat.",
     "h1": "Calculadora de factura per a autònoms amb IVA i retenció d'IRPF",
-    "entradilla": "Calcula el total de la teva factura amb IVA i retenció d'IRPF, o a l'inrevés: quant has de facturar per cobrar una quantitat concreta. Serveix per a tot Espanya.",
+    "entradilla": "Calcula el total de la teva factura amb IVA i retenció d'IRPF, o a l'inrevés: quant has de facturar per cobrar una quantitat concreta. Serveix per a la península i les Balears: a les Canàries s'aplica l'IGIC i a Ceuta i Melilla, l'IPSI, no l'IVA.",
     "formulario": f"""    <h2>Dades de la factura</h2>
     <fieldset class="segmentos">
       <legend>De quin import parteixes?</legend>
@@ -230,7 +230,7 @@ M130_ES = {
     "og_titulo": "Calculadora del modelo 130",
     "og_descripcion": "Cuánto pagar en cada modelo 130 del año, trimestre a trimestre.",
     "h1": "Calculadora del modelo 130: el pago trimestral del IRPF",
-    "entradilla": "Calcula cuánto pagar en cada modelo 130 del año. Escribe los ingresos, gastos y retenciones de cada trimestre y verás las casillas principales. Vale para toda España, salvo el País Vasco y Navarra, que tienen sus propios modelos.",
+    "entradilla": "Calcula cuánto pagar en cada modelo 130 del año. Escribe los ingresos, gastos y retenciones de cada trimestre y verás las casillas principales. Vale para toda España salvo el País Vasco y Navarra, que tienen sus propios modelos, y Ceuta y Melilla, donde el pago se reduce un 60 %.",
     "formulario": f"""    <h2>Tus datos del año</h2>
     <div class="rejilla">
 {seleccion("modalidad", "Estimación directa", MODALIDAD["es"], "En simplificada se suman los gastos de difícil justificación.")}
@@ -270,7 +270,7 @@ M130_CA = {
     "og_titulo": "Calculadora del model 130",
     "og_descripcion": "Quant pagar en cada model 130 de l'any, trimestre a trimestre.",
     "h1": "Calculadora del model 130: el pagament trimestral de l'IRPF",
-    "entradilla": "Calcula quant pagar en cada model 130 de l'any. Escriu els ingressos, les despeses i les retencions de cada trimestre i veuràs les caselles principals. Serveix per a tot Espanya, excepte el País Basc i Navarra, que tenen els seus propis models.",
+    "entradilla": "Calcula quant pagar en cada model 130 de l'any. Escriu els ingressos, les despeses i les retencions de cada trimestre i veuràs les caselles principals. Serveix per a tot Espanya excepte el País Basc i Navarra, que tenen els seus propis models, i Ceuta i Melilla, on el pagament es redueix un 60 %.",
     "formulario": f"""    <h2>Les teves dades de l'any</h2>
     <div class="rejilla">
 {seleccion("modalidad", "Estimació directa", MODALIDAD["ca"], "En simplificada se sumen les despeses de difícil justificació.")}

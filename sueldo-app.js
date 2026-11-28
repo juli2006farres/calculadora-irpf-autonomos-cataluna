@@ -57,9 +57,9 @@ function calcular() {
     : t.cuota(r.tramo, t.tablas[r.tabla], euros.format(r.cuotaMensual));
   const filas = [
     fila([t.ingresos, euros.format(ingresos)]),
-    fila([t.gastos, `− ${euros.format(gastos)}`]),
-    fila([concepto, `− ${euros.format(r.cuotaAnual)}`]),
-    fila([t.irpf(numero.format(r.tipoMedioIrpf)), `− ${euros.format(r.irpf)}`]),
+    fila([t.gastos, `−\u00a0${euros.format(gastos)}`]),
+    fila([concepto, `−\u00a0${euros.format(r.cuotaAnual)}`]),
+    fila([t.irpf(numero.format(r.tipoMedioIrpf)), `−\u00a0${euros.format(r.irpf)}`]),
     fila([t.netoAnual, euros.format(r.netoAnual)], true),
     fila([t.neto14, euros.format(Math.round((r.netoAnual / 14) * 100) / 100)]),
   ];

@@ -28,13 +28,13 @@ def bases(prefijo, leyenda, lang, valor21=""):
 def formulario_303(lang):
     if lang == "es":
         cab, trim, ayuda_t, comp, ayuda_c = ("Tus datos del trimestre", "Trimestre", "En el 4T se puede pedir la devolución.",
-                                             "Pendiente de trimestres anteriores (€)", "Lo que te quedó «a compensar» antes en el año.")
+                                             "Pendiente de compensar (€)", "Lo que te quedó «a compensar» en trimestres anteriores, también de años anteriores (casilla 110).")
         nota = "Escribe las bases sin IVA, sumando todas las facturas del trimestre. Si no tienes nada a un tipo, déjalo vacío."
         ventas, gastos = "Ventas (facturas emitidas)", "Gastos con IVA deducible"
         trimestres = [("1", "1T (enero a marzo)"), ("2", "2T (abril a junio)"), ("3", "3T (julio a septiembre)"), ("4", "4T (octubre a diciembre)")]
     else:
         cab, trim, ayuda_t, comp, ayuda_c = ("Les teves dades del trimestre", "Trimestre", "Al 4T es pot demanar la devolució.",
-                                             "Pendent de trimestres anteriors (€)", "El que et va quedar «a compensar» abans durant l'any.")
+                                             "Pendent de compensar (€)", "El que et va quedar «a compensar» en trimestres anteriors, també d'anys anteriors (casella 110).")
         nota = "Escriu les bases sense IVA, sumant totes les factures del trimestre. Si no tens res a un tipus, deixa-ho buit."
         ventas, gastos = "Vendes (factures emeses)", "Despeses amb IVA deduïble"
         trimestres = [("1", "1T (gener a març)"), ("2", "2T (abril a juny)"), ("3", "3T (juliol a setembre)"), ("4", "4T (octubre a desembre)")]
@@ -69,9 +69,9 @@ M303_ES = {
         ("¿Qué IVA de mis gastos puedo deducir?",
          "Solo el de gastos relacionados con tu actividad y con factura completa a tu nombre. Algunos gastos tienen reglas especiales, como los vehículos, así que consúltalo si tienes dudas."),
         ("¿Qué pasa si me sale negativo?",
-         "En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te lo devuelva o seguir compensándolo."),
+         "En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te devuelva todo el saldo a tu favor, incluido lo que te quedaba por compensar de trimestres anteriores, o seguir compensándolo el año siguiente."),
         ("¿Quién no presenta el modelo 303?",
-         "Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales."),
+         "Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza; los comerciantes minoristas en recargo de equivalencia, por esas ventas, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales. Desde 2027, quien facture hasta 85.000 € puede cambiar los cuatro 303 por el <a href=\"../iva-anual-autonomos-2027/\">IVA anual</a>."),
     ],
     "aviso": "es una estimación orientativa y no sustituye el consejo de un asesor fiscal. No incluye prorrata, recargo de equivalencia, criterio de caja, operaciones intracomunitarias ni inversión del sujeto pasivo. Fuentes:",
     "fuentes": [
@@ -99,9 +99,9 @@ M303_CA = {
         ("Quin IVA de les despeses puc deduir?",
          "Només el de despeses relacionades amb l'activitat i amb factura completa al teu nom. Algunes despeses tenen regles especials, com els vehicles, així que consulta-ho si tens dubtes."),
         ("Què passa si em surt negatiu?",
-         "Als trimestres 1 a 3 queda «a compensar» i el restes als següents. Al quart trimestre pots demanar que Hisenda te'l retorni o continuar compensant-lo."),
+         "Als trimestres 1 a 3 queda «a compensar» i el restes als següents. Al quart trimestre pots demanar que Hisenda et retorni tot el saldo a favor teu, inclòs el que et quedava per compensar de trimestres anteriors, o continuar compensant-lo l'any següent."),
         ("Qui no presenta el model 303?",
-         "Els autònoms que només fan operacions exemptes d'IVA, com molts serveis sanitaris o d'ensenyament, i els de les Canàries, Ceuta i Melilla, que tenen altres impostos. Al País Basc i Navarra es presenta davant les seves hisendes forals."),
+         "Els autònoms que només fan operacions exemptes d'IVA, com molts serveis sanitaris o d'ensenyament; els comerciants minoristes en recàrrec d'equivalència, per aquestes vendes, i els de les Canàries, Ceuta i Melilla, que tenen altres impostos. Al País Basc i Navarra es presenta davant les seves hisendes forals. Des del 2027, qui factura fins a 85.000 € pot canviar els quatre 303 per l'<a href=\"../iva-anual-autonoms-2027/\">IVA anual</a>."),
     ],
     "aviso": "és una estimació orientativa i no substitueix el consell d'un assessor fiscal. No inclou prorrata, recàrrec d'equivalència, criteri de caixa, operacions intracomunitàries ni inversió del subjecte passiu. Fonts, en castellà:",
     "fuentes": M303_ES["fuentes"],

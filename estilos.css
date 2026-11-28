@@ -209,6 +209,12 @@ td, th { padding: 10px 0; border-bottom: 1px solid var(--borde); vertical-align:
 tbody tr:last-child td { border-bottom: 0; }
 td:last-child, th:last-child { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; font-weight: 600; }
 tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
+/* En pantallas muy estrechas (320 px) las tablas de dos columnas no deben salirse. */
+@media (max-width: 400px) {
+  table { font-size: 0.9rem; }
+  td:first-child, th:first-child { overflow-wrap: anywhere; hyphens: auto; }
+  td:last-child, th:last-child { padding-left: 8px; white-space: normal; }
+}
 .tabla-ancha { overflow-x: auto; }
 .tabla-ancha table { min-width: 560px; }
 .tabla-ancha td, .tabla-ancha th { text-align: right; padding-left: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }

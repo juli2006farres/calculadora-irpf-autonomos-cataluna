@@ -95,7 +95,7 @@ function calcular() {
   const cuerpo = document.createElement("tbody");
   cuerpo.append(
     fila(computable, euros.format(r.rendimiento_computable_anual)),
-    fila(deduccion, `− ${euros.format(r.deduccion_gastos_genericos)}`),
+    fila(deduccion, `−\u00a0${euros.format(r.deduccion_gastos_genericos)}`),
     fila(mensual, euros.format(r.rendimiento_mensual), true),
     fila(minima, euros.format(r.base_minima)),
     fila(maxima, euros.format(r.base_maxima)),

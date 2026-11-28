@@ -146,6 +146,23 @@ test("cuánto facturar: es la inversa del sueldo neto", () => {
   assert.ok(menos.netoAnual < 2054.63 * 12);
 });
 
+test("cuánto facturar da el mínimo aunque al subir de tramo de cuota baje el neto", () => {
+  // Con 27.100 € ya se paga la cuota del tramo siguiente y queda menos neto que con 26.951,55 €.
+  const datos = { gastos: 3000, modalidad: "directa_simplificada", cumpleRequisitosArt32: false, inicioActividad: false };
+  const r = facturacionParaNeto({ netoMensual: 1465, ...datos });
+  assert.equal(r.ingresos, 26951.55);
+  const neto = (ingresos) => calcularSueldoNeto({ ingresos, cuotaMensual: null, ...datos }).netoAnual;
+  assert.ok(neto(26951.54) < 1465 * 12);
+  assert.ok(neto(27100) < 1465 * 12);
+  for (let x = 3000; x < r.ingresos; x += 1) assert.ok(neto(x) < 1465 * 12, `con ${x} € ya llega`);
+});
+
+test("cuánto facturar no se atasca cuando el cambio de tramo cae justo en un céntimo", () => {
+  // Con estos datos la cuota cambia justo a partir de 19.564,94 €, y 19564.94 * 100 no da un número exacto.
+  const r = facturacionParaNeto({ netoMensual: 3340.28, gastos: 3195, modalidad: "directa_simplificada", cumpleRequisitosArt32: false, inicioActividad: false, comunidad: "andalucia" });
+  assert.equal(r.ingresos, 63006.85);
+});
+
 test("cuánto facturar con objetivo cero o imposible", () => {
   const datos = { gastos: 0, modalidad: "directa_normal", cumpleRequisitosArt32: false, inicioActividad: false };
   assert.ok(facturacionParaNeto({ netoMensual: 0, ...datos }).ingresos > 0);

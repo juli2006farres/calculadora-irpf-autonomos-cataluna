@@ -630,4 +630,18 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/inserir/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/insertar/"/>
   </url>
+  <url>
+    <loc>https://calculadorasautonomos.es/transparencia/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/transparencia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/transparencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/transparencia/"/>
+  </url>
+  <url>
+    <loc>https://calculadorasautonomos.es/ca/transparencia/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/transparencia/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/transparencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/transparencia/"/>
+  </url>
 </urlset>

@@ -32,7 +32,7 @@
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Cualquiera",
         "inLanguage": "es",
-        "dateModified": "2026-11-18",
+        "dateModified": "2026-11-27",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -71,7 +71,7 @@
             "name": "¿Qué pasa si me sale negativo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te lo devuelva o seguir compensándolo."
+              "text": "En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te devuelva todo el saldo a tu favor, incluido lo que te quedaba por compensar de trimestres anteriores, o seguir compensándolo el año siguiente."
             }
           },
           {
@@ -79,7 +79,7 @@
             "name": "¿Quién no presenta el modelo 303?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales."
+              "text": "Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza; los comerciantes minoristas en recargo de equivalencia, por esas ventas, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales. Desde 2027, quien facture hasta 85.000 € puede cambiar los cuatro 303 por el IVA anual."
             }
           }
         ]
@@ -108,7 +108,7 @@
   }
   </script>
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../estilos.css?v=ce595abfb3">
+  <link rel="stylesheet" href="../estilos.css?v=46cdf8543c">
 </head>
 <body>
 <header class="cabecera">
@@ -135,7 +135,7 @@
     <h1>Calculadora del modelo 303: el IVA de cada trimestre</h1>
     <p class="entradilla">Calcula cuánto IVA tienes que pagar este trimestre: el IVA de tus facturas menos el de tus gastos, con lo pendiente de trimestres anteriores. Vale para toda España salvo Canarias, Ceuta, Melilla, País Vasco y Navarra.</p>
     <ul class="chips"><li>Gratis</li><li>Sin registro</li><li>Sin cookies</li><li>Datos oficiales</li></ul>
-    <p class="actualizado"><time datetime="2026-11-18">Revisado el 18 de noviembre de 2026 · normativa vigente en 2026</time></p>
+    <p class="actualizado"><time datetime="2026-11-27">Revisado el 27 de noviembre de 2026 · normativa vigente en 2026</time></p>
   </div>
 </section>
 <main>
@@ -154,7 +154,7 @@
         </select>
       </div>
       <div>
-        <label for="compensar">Pendiente de trimestres anteriores (€)<span class="ayuda" id="ayuda-compensar">Lo que te quedó «a compensar» antes en el año.</span></label>
+        <label for="compensar">Pendiente de compensar (€)<span class="ayuda" id="ayuda-compensar">Lo que te quedó «a compensar» en trimestres anteriores, también de años anteriores (casilla 110).</span></label>
         <input id="compensar" name="compensar" type="number" inputmode="decimal" min="0" step="0.01" value="0">
       </div>
     </div>
@@ -203,9 +203,9 @@
     <h3>¿Qué IVA de mis gastos puedo deducir?</h3>
     <p>Solo el de gastos relacionados con tu actividad y con factura completa a tu nombre. Algunos gastos tienen reglas especiales, como los vehículos, así que consúltalo si tienes dudas.</p>
     <h3>¿Qué pasa si me sale negativo?</h3>
-    <p>En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te lo devuelva o seguir compensándolo.</p>
+    <p>En los trimestres 1 a 3 queda «a compensar» y lo restas en los siguientes. En el cuarto trimestre puedes pedir que Hacienda te devuelva todo el saldo a tu favor, incluido lo que te quedaba por compensar de trimestres anteriores, o seguir compensándolo el año siguiente.</p>
     <h3>¿Quién no presenta el modelo 303?</h3>
-    <p>Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales.</p>
+    <p>Los autónomos que solo hacen operaciones exentas de IVA, como muchos servicios sanitarios o de enseñanza; los comerciantes minoristas en recargo de equivalencia, por esas ventas, y los de Canarias, Ceuta y Melilla, que tienen otros impuestos. En el País Vasco y Navarra se presenta ante sus haciendas forales. Desde 2027, quien facture hasta 85.000 € puede cambiar los cuatro 303 por el <a href="../iva-anual-autonomos-2027/">IVA anual</a>.</p>
   </section>
 
   <section class="tarjeta ia">

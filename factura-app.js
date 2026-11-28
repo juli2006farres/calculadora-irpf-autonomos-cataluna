@@ -42,7 +42,7 @@ function calcular() {
   const tipoRetencion = Number(document.getElementById("retencion").value);
   const r = calcularFactura({ importe: cantidad, modo, tipoIva, tipoRetencion });
   const filas = [fila([t.base, euros.format(r.base)]), fila([t.iva(tipoIva), `+ ${euros.format(r.iva)}`])];
-  if (tipoRetencion > 0) filas.push(fila([t.retencion(tipoRetencion), `− ${euros.format(r.retencion)}`]));
+  if (tipoRetencion > 0) filas.push(fila([t.retencion(tipoRetencion), `−\u00a0${euros.format(r.retencion)}`]));
   filas.push(fila([t.totalFila, euros.format(r.total)], true));
   const explicacion =
     tipoRetencion > 0 ? t.explica(euros.format(r.iva), euros.format(r.retencion)) : t.sinRet(euros.format(r.iva));

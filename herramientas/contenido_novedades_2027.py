@@ -1,5 +1,5 @@
 """Novedades de 2027 del Real Decreto-ley 43/2026: modelo 130 (dispensa, 19 % y pago domiciliado) e IVA anual."""
-from contenido import BOE_LIRPF, BOE_RDL_43_2026, BOE_RIRPF, campo, casilla, seleccion
+from contenido import BOE_LIRPF, BOE_RDL_43_2026, BOE_RIRPF, M130_CA, M130_ES, campo, casilla, seleccion
 from contenido_regularizacion import PAGINAS as PAGINAS_ANTERIORES
 
 BOE_LIVA = "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
@@ -98,7 +98,7 @@ M130_2027_ES = {
     "entradilla": "Desde 2027 muchos autónomos en estimación directa pagan el 19 % en vez del 20 %, y algunos ya no tienen que presentar el modelo 130. Con los datos de tu renta de 2025 te digo qué te toca.",
     "faq": [
         ("¿Qué cambia en el modelo 130 en 2027?",
-         f'Con el <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, desde 2027 el pago fraccionado de la estimación directa baja del 20 % al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €; si en 2025 no tenías la actividad, también es el 19 %. Además, algunos autónomos dejan de estar obligados a presentarlo y otros pueden pedir que Hacienda les cargue una cantidad fija cada trimestre.'),
+         f'Con el <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, desde 2027 el pago fraccionado de la estimación directa baja del 20 % al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €; si en 2025 no tenías la actividad, también es el 19 %, y si la empezaste en 2025, la cifra se eleva al año también para este límite. Además, algunos autónomos dejan de estar obligados a presentarlo y otros pueden pedir que Hacienda les cargue una cantidad fija cada trimestre.'),
         ("¿Quién no tiene que presentar el modelo 130 en 2027?",
          f'Quien está en estimación directa y cumple dos condiciones, según el <a href="{BOE_RIRPF}#a109">artículo 109.2 del Reglamento del IRPF</a>: que su cifra de negocios de 2025 fuera inferior a 85.000 € (elevada al año si empezó en 2025) y que su renta de 2025 saliera con una cuota diferencial negativa, a devolver, igual o mayor que lo que pagó con el modelo 130 ese año. La idea es no adelantar dinero que luego Hacienda tendría que devolver. Además, los profesionales que en el año anterior tuvieron retención en al menos el 70 % de sus ingresos siguen sin tener que presentarlo.'),
         ("¿Por qué se mira la renta de 2025 y no la de 2026?",
@@ -126,7 +126,7 @@ M130_2027_CA = {
     "entradilla": "Des del 2027 molts autònoms en estimació directa paguen el 19 % en lloc del 20 %, i alguns ja no han de presentar el model 130. Amb les dades de la teva renda del 2025 et dic què et toca.",
     "faq": [
         ("Què canvia en el model 130 el 2027?",
-         f'Amb el <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, des del 2027 el pagament fraccionat de l\'estimació directa baixa del 20 % al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €; si el 2025 no tenies l\'activitat, també és el 19 %. A més, alguns autònoms deixen d\'estar obligats a presentar-lo i d\'altres poden demanar que Hisenda els carregui una quantitat fixa cada trimestre.'),
+         f'Amb el <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, des del 2027 el pagament fraccionat de l\'estimació directa baixa del 20 % al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €; si el 2025 no tenies l\'activitat, també és el 19 %, i si la vas començar el 2025, la xifra s\'eleva a l\'any també per a aquest límit. A més, alguns autònoms deixen d\'estar obligats a presentar-lo i d\'altres poden demanar que Hisenda els carregui una quantitat fixa cada trimestre.'),
         ("Qui no ha de presentar el model 130 el 2027?",
          f'Qui és en estimació directa i compleix dues condicions, segons l\'<a href="{BOE_RIRPF}#a109">article 109.2 del Reglament de l\'IRPF</a>: que la seva xifra de negocis del 2025 fos inferior a 85.000 € (elevada a l\'any si va començar el 2025) i que la seva renda del 2025 sortís amb una quota diferencial negativa, a retornar, igual o més gran que el que va pagar amb el model 130 aquell any. La idea és no avançar diners que després Hisenda hauria de retornar. A més, els professionals que l\'any anterior van tenir retenció en almenys el 70 % dels seus ingressos continuen sense haver-lo de presentar.'),
         ("Per què es mira la renda del 2025 i no la del 2026?",
@@ -222,9 +222,9 @@ IVA_ANUAL_ES = {
     "entradilla": "Desde 2027, los autónomos que facturan hasta 85.000 € pueden cambiar los cuatro modelos 303 por una declaración al año y tres pagos fijos. Comprueba si puedes y cuánto te cargarían.",
     "faq": [
         ("¿Qué es el IVA anual para autónomos?",
-         f'Es un régimen especial voluntario que crea el <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a> desde 2027. En lugar de cuatro modelos 303, presentas una sola declaración del IVA del año, del 1 al 30 de enero del año siguiente, y pagas a cuenta tres cantidades fijas que Hacienda te carga en la cuenta el 20 de abril, el 20 de julio y el 20 de octubre. En la declaración anual se restan esos pagos y pagas lo que falte o te devuelven lo que sobre.'),
+         f'Es un régimen especial voluntario que crea el <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a> desde 2027. En lugar de cuatro modelos 303, presentas una sola declaración del IVA del año, del 1 al 30 de enero del año siguiente, y pagas a cuenta tres cantidades fijas que Hacienda te carga en la cuenta el 20 de abril, el 20 de julio y el 20 de octubre. En la declaración anual se restan esos pagos y pagas lo que falte o te devuelven lo que sobre. Quedan fuera del régimen las importaciones y las operaciones de otros regímenes especiales (salvo bienes usados, oro de inversión y agencias de viajes), que siguen sus propias reglas.'),
         ("¿Quién puede acogerse?",
-         "Los autónomos personas físicas, y las comunidades de bienes o sociedades civiles cuyos socios sean todos personas físicas, si su volumen de operaciones del año anterior no pasó de 85.000 € (elevado al año si empezaron ese año). Quien empieza la actividad puede pedirlo desde el principio. No pueden quienes están en el régimen simplificado, el criterio de caja, el grupo de entidades, la cuenta corriente tributaria o la liquidación mensual, salvo si es solo por estar en la devolución mensual (REDEME), que se deja al optar. Para 2027, en la misma solicitud se puede renunciar a los regímenes incompatibles."),
+         "Los autónomos personas físicas, y las comunidades de bienes o sociedades civiles cuyos socios sean todos personas físicas, si su volumen de operaciones del año anterior no pasó de 85.000 € (elevado al año si empezaron ese año). Quien empieza la actividad puede pedirlo desde el principio. No pueden quienes están en el régimen simplificado, el criterio de caja, el grupo de entidades, la cuenta corriente tributaria o la liquidación mensual, salvo si es solo por estar en la devolución mensual (REDEME), que se deja al optar. Para 2027, en la misma solicitud se puede renunciar a los regímenes incompatibles. Ojo con los módulos: la renuncia al régimen simplificado y a la estimación objetiva para 2027 se presenta hasta el 31 de diciembre de 2026."),
         ("¿Cómo se calculan los pagos a cuenta?",
          "Cada pago es la cuarta parte del IVA a pagar del año anterior. El primer año se toma la suma de los modelos 303 del año anterior presentados antes de que acabe marzo. Si esa cantidad no es positiva, o si acabas de empezar la actividad, los pagos son cero. Con tres pagos adelantas tres cuartas partes y el resto se paga en enero. Hacienda te enseña cada importe en su sede electrónica en los cinco primeros días de abril, julio y octubre."),
         ("¿Cuándo y cómo se pide?",
@@ -250,9 +250,9 @@ IVA_ANUAL_CA = {
     "entradilla": "Des del 2027, els autònoms que facturen fins a 85.000 € poden canviar els quatre models 303 per una declaració a l'any i tres pagaments fixos. Comprova si pots i quant et carregarien.",
     "faq": [
         ("Què és l'IVA anual per a autònoms?",
-         f'És un règim especial voluntari que crea el <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a> des del 2027. En lloc de quatre models 303, presentes una sola declaració de l\'IVA de l\'any, de l\'1 al 30 de gener de l\'any següent, i pagues a compte tres quantitats fixes que Hisenda et carrega al compte el 20 d\'abril, el 20 de juliol i el 20 d\'octubre. A la declaració anual es resten aquests pagaments i pagues el que falti o et retornen el que sobri.'),
+         f'És un règim especial voluntari que crea el <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a> des del 2027. En lloc de quatre models 303, presentes una sola declaració de l\'IVA de l\'any, de l\'1 al 30 de gener de l\'any següent, i pagues a compte tres quantitats fixes que Hisenda et carrega al compte el 20 d\'abril, el 20 de juliol i el 20 d\'octubre. A la declaració anual es resten aquests pagaments i pagues el que falti o et retornen el que sobri. En queden fora les importacions i les operacions d\'altres règims especials (llevat de béns usats, or d\'inversió i agències de viatges), que segueixen les seves pròpies regles.'),
         ("Qui s'hi pot acollir?",
-         "Els autònoms persones físiques, i les comunitats de béns o societats civils els socis de les quals siguin tots persones físiques, si el seu volum d'operacions de l'any anterior no va passar de 85.000 € (elevat a l'any si van començar aquell any). Qui comença l'activitat ho pot demanar des del principi. No poden els que són en el règim simplificat, el criteri de caixa, el grup d'entitats, el compte corrent tributari o la liquidació mensual, llevat que sigui només per ser en la devolució mensual (REDEME), que es deixa en optar. Per al 2027, a la mateixa sol·licitud es pot renunciar als règims incompatibles."),
+         "Els autònoms persones físiques, i les comunitats de béns o societats civils els socis de les quals siguin tots persones físiques, si el seu volum d'operacions de l'any anterior no va passar de 85.000 € (elevat a l'any si van començar aquell any). Qui comença l'activitat ho pot demanar des del principi. No poden els que són en el règim simplificat, el criteri de caixa, el grup d'entitats, el compte corrent tributari o la liquidació mensual, llevat que sigui només per ser en la devolució mensual (REDEME), que es deixa en optar. Per al 2027, a la mateixa sol·licitud es pot renunciar als règims incompatibles. Compte amb els mòduls: la renúncia al règim simplificat i a l'estimació objectiva per al 2027 es presenta fins al 31 de desembre de 2026."),
         ("Com es calculen els pagaments a compte?",
          "Cada pagament és la quarta part de l'IVA a pagar de l'any anterior. El primer any es pren la suma dels models 303 de l'any anterior presentats abans que acabi el març. Si aquesta quantitat no és positiva, o si acabes de començar l'activitat, els pagaments són zero. Amb tres pagaments avances tres quartes parts i la resta es paga el gener. Hisenda t'ensenya cada import a la seu electrònica els cinc primers dies d'abril, juliol i octubre."),
         ("Quan i com es demana?",
@@ -264,5 +264,15 @@ IVA_ANUAL_CA = {
     "aviso": "és una estimació orientativa i no substitueix l'Agència Tributària ni un assessor. Pren com a IVA del 2026 el cobrat menys el deduïble dels teus models 303; Hisenda calcularà l'import exacte. Fonts, en castellà:",
     "fuentes": FUENTES_IVA,
 }
+
+# El modelo 130 de siempre (2026) enlaza la calculadora de 2027.
+M130_ES["faq"].append((
+    "¿Qué cambia en el modelo 130 en 2027?",
+    f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso, baja el pago al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €, te dispensa de presentarlo si facturaste menos de 85.000 € y la renta de 2025 te salió a devolver al menos lo que pagaste en los modelos 130 de 2025, y te deja pedir que Hacienda calcule el pago y lo cargue en tu cuenta. Esta calculadora es la de 2026, con el 20 %. Para 2027, usa la <a href="../modelo-130-2027/">calculadora del modelo 130 en 2027</a>.',
+))
+M130_CA["faq"].append((
+    "Què canvia en el model 130 el 2027?",
+    f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés, abaixa el pagament al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €, et dispensa de presentar-lo si vas facturar menys de 85.000 € i la renda del 2025 et va sortir a retornar almenys el que vas pagar en els models 130 del 2025, i et deixa demanar que Hisenda calculi el pagament i te\'l carregui al compte. Aquesta calculadora és la del 2026, amb el 20 %. Per al 2027, fes servir la <a href="../model-130-2027/">calculadora del model 130 el 2027</a>.',
+))
 
 PAGINAS = [*PAGINAS_ANTERIORES, M130_2027_ES, M130_2027_CA, IVA_ANUAL_ES, IVA_ANUAL_CA]

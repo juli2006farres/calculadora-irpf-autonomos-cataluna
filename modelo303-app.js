@@ -20,7 +20,7 @@ const TEXTOS = {
     c78: "Pendiente de trimestres anteriores que aplicas (casilla 78)",
     c71: "Resultado (casilla 71)",
     pendiente: (x) => `Te quedan ${x} pendientes de compensar en los próximos trimestres del año.`,
-    cuarto: "En el 4T puedes pedir la devolución indicando tu cuenta bancaria, o seguir compensándolo.",
+    cuarto: "En el 4T puedes pedir la devolución de todo el saldo a tu favor, incluido lo pendiente de trimestres anteriores, indicando tu cuenta bancaria, o dejarlo para compensar el año siguiente.",
   },
   ca: {
     error: "Revisa els imports: han de ser nombres positius.",
@@ -39,7 +39,7 @@ const TEXTOS = {
     c78: "Pendent de trimestres anteriors que apliques (casella 78)",
     c71: "Resultat (casella 71)",
     pendiente: (x) => `Et queden ${x} pendents de compensar els propers trimestres de l'any.`,
-    cuarto: "Al 4T pots demanar la devolució indicant el teu compte bancari, o continuar compensant-ho.",
+    cuarto: "Al 4T pots demanar la devolució de tot el saldo a favor teu, inclòs el que tenies pendent de trimestres anteriors, indicant el teu compte bancari, o deixar-lo per compensar l'any següent.",
   },
 };
 const t = TEXTOS[idioma];
@@ -58,11 +58,11 @@ function calcular() {
   const filas = [
     ...r.iva_repercutido.filter((x) => x.base > 0).map((x) => fila([t.repercutido(x.tipo), euros.format(x.cuota)])),
     fila([t.c27, euros.format(r.casilla_27)], true),
-    ...r.iva_soportado.filter((x) => x.base > 0).map((x) => fila([t.soportado(x.tipo), `− ${euros.format(x.cuota)}`])),
-    fila([t.c45, `− ${euros.format(r.casilla_45)}`], true),
+    ...r.iva_soportado.filter((x) => x.base > 0).map((x) => fila([t.soportado(x.tipo), `−\u00a0${euros.format(x.cuota)}`])),
+    fila([t.c45, `−\u00a0${euros.format(r.casilla_45)}`], true),
     fila([t.c46, euros.format(r.casilla_46)]),
   ];
-  if (r.casilla_110 > 0) filas.push(fila([t.c78, `− ${euros.format(r.casilla_78)}`]));
+  if (r.casilla_110 > 0) filas.push(fila([t.c78, `−\u00a0${euros.format(r.casilla_78)}`]));
   filas.push(fila([t.c71, euros.format(r.casilla_71)], true));
   const notas = [];
   if (r.pendiente_para_siguientes > 0) notas.push(t.pendiente(euros.format(r.pendiente_para_siguientes)));

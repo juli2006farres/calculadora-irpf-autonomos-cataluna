@@ -64,6 +64,82 @@ SLUGS = {
            "cataluna": "catalunya", "extremadura": "extremadura", "galicia": "galicia", "la_rioja": "la-rioja",
            "madrid": "madrid", "murcia": "murcia", "valenciana": "comunitat-valenciana"},
 }
+# Municipios grandes de cada comunidad, para la pregunta de si el IRPF cambia según el municipio
+# (la gente busca «irpf para autónomos en Leganés», «en Alcorcón»...).
+MUNICIPIOS = {
+    "es": {
+        "andalucia": ["Sevilla", "Málaga", "Córdoba", "Granada"],
+        "aragon": ["Zaragoza", "Huesca", "Teruel"],
+        "asturias": ["Gijón", "Oviedo", "Avilés"],
+        "baleares": ["Palma", "Calvià", "Ibiza"],
+        "canarias": ["Las Palmas de Gran Canaria", "Santa Cruz de Tenerife", "La Laguna"],
+        "cantabria": ["Santander", "Torrelavega", "Castro Urdiales"],
+        "castilla_la_mancha": ["Albacete", "Toledo", "Guadalajara", "Talavera de la Reina"],
+        "castilla_y_leon": ["Valladolid", "Burgos", "Salamanca", "León"],
+        "cataluna": ["Barcelona", "L'Hospitalet de Llobregat", "Terrassa", "Sabadell"],
+        "extremadura": ["Badajoz", "Cáceres", "Mérida"],
+        "galicia": ["Vigo", "A Coruña", "Ourense", "Santiago de Compostela"],
+        "la_rioja": ["Logroño", "Calahorra", "Arnedo"],
+        "madrid": ["Madrid", "Leganés", "Alcorcón", "Getafe", "Móstoles"],
+        "murcia": ["Murcia", "Cartagena", "Lorca"],
+        "valenciana": ["Valencia", "Alicante", "Elche", "Castellón de la Plana"],
+    },
+    "ca": {
+        "andalucia": ["Sevilla", "Màlaga", "Còrdova", "Granada"],
+        "aragon": ["Saragossa", "Osca", "Terol"],
+        "asturias": ["Gijón", "Oviedo", "Avilés"],
+        "baleares": ["Palma", "Calvià", "Eivissa"],
+        "canarias": ["Las Palmas de Gran Canaria", "Santa Cruz de Tenerife", "La Laguna"],
+        "cantabria": ["Santander", "Torrelavega", "Castro Urdiales"],
+        "castilla_la_mancha": ["Albacete", "Toledo", "Guadalajara", "Talavera de la Reina"],
+        "castilla_y_leon": ["Valladolid", "Burgos", "Salamanca", "Lleó"],
+        "cataluna": ["Barcelona", "L'Hospitalet de Llobregat", "Terrassa", "Sabadell"],
+        "extremadura": ["Badajoz", "Càceres", "Mèrida"],
+        "galicia": ["Vigo", "la Corunya", "Ourense", "Santiago de Compostel·la"],
+        "la_rioja": ["Logronyo", "Calahorra", "Arnedo"],
+        "madrid": ["Madrid", "Leganés", "Alcorcón", "Getafe", "Móstoles"],
+        "murcia": ["Múrcia", "Cartagena", "Lorca"],
+        "valenciana": ["València", "Alacant", "Elx", "Castelló de la Plana"],
+    },
+}
+
+
+def lista_municipios(lang, c):
+    m = MUNICIPIOS[lang][c]
+    return ", ".join(m[:-1]) + " o " + m[-1]
+
+
+def faq_comunes_irpf(lang, c):
+    """Preguntas que responden a búsquedas reales: municipio, sociedad y módulos."""
+    corto, en, de = NOMBRES[lang][c]
+    lista = lista_municipios(lang, c)
+    if lang == "es":
+        return [
+            (f"¿El IRPF es el mismo en todos los municipios {de}?",
+             f"Sí. El IRPF tiene una parte estatal y otra autonómica, pero ninguna municipal: con los mismos ingresos, un autónomo paga lo mismo en {lista} "
+             f"que en cualquier otro municipio {de}. Cuenta la comunidad en la que vives más días del año."),
+            ("¿Y si facturo a través de una sociedad (SL)?",
+             "Entonces la sociedad no paga IRPF, sino el Impuesto sobre Sociedades, y esta calculadora no sirve para ese caso. "
+             "Lo que la sociedad te pague a ti sí tributa en tu IRPF, pero con otras reglas."),
+            ("¿Sirve si estoy en módulos?",
+             "No. La calculadora es para la estimación directa, la que usa la mayoría de autónomos. En módulos (estimación objetiva), el rendimiento no sale "
+             "de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, "
+             "y el pago trimestral se hace con el modelo 131."),
+        ]
+    return [
+        (f"L'IRPF és el mateix a tots els municipis {de}?",
+         f"Sí. L'IRPF té una part estatal i una altra d'autonòmica, però cap de municipal: amb els mateixos ingressos, un autònom paga el mateix a {lista} "
+         f"que a qualsevol altre municipi {de}. Compta la comunitat on vius més dies de l'any."),
+        ("I si facturo a través d'una societat (SL)?",
+         "Aleshores la societat no paga IRPF, sinó l'impost sobre societats, i aquesta calculadora no serveix per a aquest cas. "
+         "El que la societat et pagui a tu sí que tributa al teu IRPF, però amb altres regles."),
+        ("Serveix si estic en mòduls?",
+         "No. La calculadora és per a l'estimació directa, la que fa servir la majoria d'autònoms. En mòduls (estimació objectiva), el rendiment no surt "
+         "dels ingressos menys les despeses, sinó d'uns mòduls per activitat (personal, superfície del local i altres) que fixa Hisenda cada any, "
+         "i el pagament trimestral es fa amb el model 131."),
+    ]
+
+
 BASES = {
     "irpf": {"es": "calculadora-irpf-autonomos/", "ca": "ca/calculadora-irpf-autonoms/"},
     "sueldo": {"es": "sueldo-neto-autonomo/", "ca": "ca/sou-net-autonom/"},
@@ -455,6 +531,7 @@ def faq_irpf(lang, c):
         ]
         if d["escala_2025"]:
             faq.append(("¿Qué cambia en 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
+        faq += faq_comunes_irpf(lang, c)
         faq += [
             (f"¿Incluye las deducciones autonómicas {de}?",
              "No. Las deducciones por alquiler, hijos, donativos y otras dependen de tu situación y no entran en el cálculo, así que el resultado real puede ser algo menor."),
@@ -476,6 +553,7 @@ def faq_irpf(lang, c):
     ]
     if d["escala_2025"]:
         faq.append(("Què canvia el 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
+    faq += faq_comunes_irpf(lang, c)
     faq += [
         (f"Inclou les deduccions autonòmiques {de}?",
          "No. Les deduccions per lloguer, fills, donatius i altres depenen de la teva situació i no entren al càlcul, així que el resultat real pot ser una mica menor."),
@@ -507,9 +585,12 @@ def pagina_irpf(lang, c):
     corto, en, de = NOMBRES[lang][c]
     if lang == "es":
         titulo = ajustar(f"Calculadora IRPF autónomos {corto} 2026 · Gratis", 70, [f"IRPF autónomos {corto} 2026 · Calculadora"])
+        m = MUNICIPIOS[lang][c]
         descripcion = ajustar(
-            f"Calcula gratis el IRPF de un autónomo {en} en 2026, con la escala autonómica, los tipos marginales, los mínimos y ejemplos.", 155,
-            [f"IRPF de autónomos {en} en 2026: calculadora gratis con la escala autonómica, los tipos y ejemplos."])
+            f"Calcula gratis el IRPF de un autónomo {en} en 2026 ({m[0]}, {m[1]}, {m[2]}…), con la escala autonómica, los tipos y ejemplos.", 155,
+            [f"Calcula gratis el IRPF de un autónomo {en} en 2026 ({m[0]}, {m[1]}…), con la escala autonómica, los tipos y ejemplos.",
+             f"Calcula gratis el IRPF de un autónomo {en} en 2026, con la escala autonómica, los tipos marginales, los mínimos y ejemplos.",
+             f"IRPF de autónomos {en} en 2026: calculadora gratis con la escala autonómica, los tipos y ejemplos."])
         p.update({
             "titulo": titulo,
             "descripcion": descripcion,
@@ -521,9 +602,12 @@ def pagina_irpf(lang, c):
         })
     else:
         titulo = ajustar(f"Calculadora IRPF autònoms {corto} 2026 · Gratuïta", 70, [f"IRPF autònoms {corto} 2026 · Calculadora"])
+        m = MUNICIPIOS[lang][c]
         descripcion = ajustar(
-            f"Calcula gratis l'IRPF d'un autònom {en} el 2026, amb l'escala autonòmica, els tipus marginals, els mínims i exemples.", 155,
-            [f"IRPF d'autònoms {en} el 2026: calculadora gratuïta amb l'escala autonòmica, els tipus i exemples."])
+            f"Calcula gratis l'IRPF d'un autònom {en} el 2026 ({m[0]}, {m[1]}, {m[2]}…), amb l'escala autonòmica, els tipus i exemples.", 155,
+            [f"Calcula gratis l'IRPF d'un autònom {en} el 2026 ({m[0]}, {m[1]}…), amb l'escala autonòmica, els tipus i exemples.",
+             f"Calcula gratis l'IRPF d'un autònom {en} el 2026, amb l'escala autonòmica, els tipus marginals, els mínims i exemples.",
+             f"IRPF d'autònoms {en} el 2026: calculadora gratuïta amb l'escala autonòmica, els tipus i exemples."])
         p.update({
             "titulo": titulo,
             "descripcion": descripcion,

@@ -15,7 +15,7 @@ BASE = "https://calculadorasautonomos.es/"
 MCPIZE = "https://mcpize.com/mcp/irpf-pymes-cat-mcp"
 HOY = "2026-11-17"
 # Fecha de la última modificación de las páginas, para el sitemap.
-MODIFICADO = "2026-11-27"
+MODIFICADO = "2026-12-01"
 
 RUTAS = {
     "irpf": {"es": "", "ca": "ca/"},

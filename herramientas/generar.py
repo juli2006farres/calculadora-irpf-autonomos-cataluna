@@ -15,7 +15,7 @@ BASE = "https://calculadorasautonomos.es/"
 MCPIZE = "https://mcpize.com/mcp/irpf-pymes-cat-mcp"
 HOY = "2026-11-17"
 # Fecha de la última modificación de las páginas, para el sitemap.
-MODIFICADO = "2026-12-01"
+MODIFICADO = "2026-12-04"
 
 RUTAS = {
     "irpf": {"es": "", "ca": "ca/"},
@@ -118,7 +118,7 @@ REVISION = {
     "objetivo": ("2026-11-27", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "m130": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "m303": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
-    "plantilla": ("2026-11-25", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
+    "plantilla": ("2026-12-04", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
     "irpf_es": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
     "calendario": ("2026-11-25", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
     "m130_2027": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),

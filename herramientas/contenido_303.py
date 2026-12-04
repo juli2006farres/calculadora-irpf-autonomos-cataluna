@@ -4,6 +4,7 @@ from contenido_extra import PAGINAS as PAGINAS_ANTERIORES
 
 AEAT_303 = "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2025.html"
 BOE_FACTURACION = "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a6"
+BOE_FACT = BOE_FACTURACION.split("#")[0]
 AEAT_VERIFACTU = "https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-ambitos-aplicacion.html"
 # Verifactu: el Real Decreto-ley 43/2026 (disposición final primera) lo liga al final del plazo de la letra b) de la
 # disposición final cuarta del Real Decreto 238/2026 (24 meses desde la Orden HAC/1028/2026, en vigor el 6-10-2026).
@@ -134,6 +135,28 @@ def cuerpo_plantilla(lang):
         archivo = "factura-autonom"
     (titulo, intro, x_nombre, x_texto, x_boton, w_nombre, w_texto, w_boton, incluye, lista, pregunta, enlace, ruta_factura) = textos
     items = "".join(f"<li>{x}</li>" for x in lista)
+    # Ejemplo propio con cifras: base 1.000 €, IVA 21 % y retención 15 % (o 7 %).
+    if lang == "es":
+        ej = ("Ejemplo: una factura de 1.000 € con IVA y retención",
+              "Una diseñadora factura a una empresa un trabajo de 1.000 € sin IVA, con el IVA general y la retención del 15 %:",
+              [("Base imponible (precio sin IVA)", "1.000,00 €"), ("IVA (21 % de la base)", "+ 210,00 €"),
+               ("Retención de IRPF (15 % de la base)", "− 150,00 €"), ("Total a cobrar", "1.060,00 €")],
+              f'Los 210 € de IVA se los ingresas a Hacienda en tu <a href="{raiz}modelo-303/">modelo 303</a>. Los 150 € de retención los ingresa tu cliente por ti, y tú los restas en tu <a href="{raiz}modelo-130/">modelo 130</a> y en la renta. Si estás en el año de inicio o en uno de los dos siguientes, con el 7 % la retención sería de 70 € y el total, de 1.140 €.')
+    else:
+        ej = ("Exemple: una factura de 1.000 € amb IVA i retenció",
+              "Una dissenyadora factura a una empresa una feina de 1.000 € sense IVA, amb l'IVA general i la retenció del 15 %:",
+              [("Base imposable (preu sense IVA)", "1.000,00 €"), ("IVA (21 % de la base)", "+ 210,00 €"),
+               ("Retenció d'IRPF (15 % de la base)", "− 150,00 €"), ("Total a cobrar", "1.060,00 €")],
+              f"Els 210 € d'IVA els ingresses a Hisenda al teu <a href=\"{raiz}ca/model-303/\">model 303</a>. Els 150 € de retenció els ingressa el teu client per tu, i tu els restes al teu <a href=\"{raiz}ca/model-130/\">model 130</a> i a la renda. Si ets a l'any d'inici o en un dels dos següents, amb el 7 % la retenció seria de 70 € i el total, de 1.140 €.")
+    ej_titulo, ej_intro, ej_filas, ej_nota = ej
+    filas = "".join(
+        f'<tr{" class=\"fuerte\"" if i == len(ej_filas) - 1 else ""}><td>{a}</td><td>{b.replace(" ", "&nbsp;")}</td></tr>'
+        for i, (a, b) in enumerate(ej_filas))
+    ejemplo = f"""
+    <h3 class="subtitulo">{ej_titulo}</h3>
+    <p>{ej_intro}</p>
+    <table>{filas}</table>
+    <p class="nota">{ej_nota}</p>"""
     return f"""<section class="tarjeta">
     <h2>{titulo}</h2>
     <p>{intro}</p>
@@ -150,7 +173,7 @@ def cuerpo_plantilla(lang):
       </a>
     </div>
     <h3 class="subtitulo">{incluye}</h3>
-    <ul class="lista">{items}</ul>
+    <ul class="lista">{items}</ul>{ejemplo}
     <p class="nota">{pregunta} <a href="{raiz}{ruta_factura}">{enlace}</a>.</p>
   </section>"""
 
@@ -175,12 +198,20 @@ PLANTILLA_ES = {
          "Si eres profesional y facturas a una empresa o a otro autónomo, sí: el 15 %, o el 7 % el año de inicio y los dos siguientes. Si facturas a un particular, o tu actividad es empresarial, normalmente no."),
         ("¿Cómo numero las facturas?",
          "Con una numeración correlativa dentro de cada serie, sin saltos, por ejemplo 2026-001, 2026-002. Las facturas rectificativas van en una serie aparte."),
+        ("¿Cuándo tengo que hacer la factura?",
+         f'En el momento de la operación. Si el cliente es una empresa o un autónomo, tienes hasta antes del día 16 del mes siguiente, según el <a href="{BOE_FACT}#a11">artículo 11 del Reglamento de facturación</a>.'),
+        ("¿Qué es una factura rectificativa?",
+         f'La que corrige otra factura: cuando le faltaba un dato obligatorio, el IVA estaba mal calculado o cambia el importe, por ejemplo por un descuento o una devolución. Se hace en cuanto lo sabes y, como máximo, cuatro años después; va en su propia serie e indica los datos de la factura que corrige, según el <a href="{BOE_FACT}#a15">artículo 15 del Reglamento de facturación</a>.'),
+        ("¿Puedo hacer una factura simplificada o un tique?",
+         f'Sí, si el importe no pasa de 400 € con IVA, o de 3.000 € en las ventas al por menor, la hostelería y otras actividades del <a href="{BOE_FACT}#a4">artículo 4 del Reglamento de facturación</a>. Pero si tu cliente es una empresa o un autónomo, normalmente te pedirá una factura completa como esta, con sus datos.'),
+        ("¿Cuánto tiempo tengo que guardar las facturas?",
+         f'Las que emites y las que recibes, durante el plazo de prescripción de la Ley General Tributaria, que normalmente es de cuatro años, según el <a href="{BOE_FACT}#a19">artículo 19 del Reglamento de facturación</a>. Puedes guardarlas en papel o en formato electrónico.'),
         ("¿Funciona en Google Sheets o LibreOffice?",
          "Sí. Puedes abrir el Excel en Google Sheets o LibreOffice, y las fórmulas se recalculan al abrirlo."),
     ],
     "aviso": "es una plantilla orientativa y no sustituye el consejo de un asesor fiscal. Revisa que tus facturas incluyan todos los datos que te correspondan. Fuentes:",
     "fuentes": [
-        ("Reglamento de facturación (Real Decreto 1619/2012), artículo 6 (BOE)", BOE_FACTURACION),
+        ("Reglamento de facturación (Real Decreto 1619/2012), artículos 4, 6, 11, 15 y 19 (BOE)", BOE_FACTURACION),
         ("Verifactu: ámbito de aplicación (Agencia Tributaria)", AEAT_VERIFACTU),
         ("Real Decreto-ley 43/2026, disposición final primera: nuevo plazo de Verifactu (BOE)", BOE_RDL_43_2026),
         ("Real Decreto 238/2026, disposición final cuarta: plazos de la factura electrónica (BOE)", BOE_RD_238_2026),
@@ -208,6 +239,14 @@ PLANTILLA_CA = {
          "Si ets professional i factures a una empresa o a un altre autònom, sí: el 15 %, o el 7 % l'any d'inici i els dos següents. Si factures a un particular, o la teva activitat és empresarial, normalment no."),
         ("Com numero les factures?",
          "Amb una numeració correlativa dins de cada sèrie, sense salts, per exemple 2026-001, 2026-002. Les factures rectificatives van en una sèrie a part."),
+        ("Quan he de fer la factura?",
+         f"En el moment de l'operació. Si el client és una empresa o un autònom, tens fins abans del dia 16 del mes següent, segons l'<a href=\"{BOE_FACT}#a11\">article 11 del Reglament de facturació</a>."),
+        ("Què és una factura rectificativa?",
+         f"La que corregeix una altra factura: quan li faltava una dada obligatòria, l'IVA estava mal calculat o canvia l'import, per exemple per un descompte o una devolució. Es fa tan aviat com ho saps i, com a màxim, quatre anys després; va en una sèrie pròpia i indica les dades de la factura que corregeix, segons l'<a href=\"{BOE_FACT}#a15\">article 15 del Reglament de facturació</a>."),
+        ("Puc fer una factura simplificada o un tiquet?",
+         f"Sí, si l'import no passa de 400 € amb IVA, o de 3.000 € en les vendes al detall, l'hostaleria i altres activitats de l'<a href=\"{BOE_FACT}#a4\">article 4 del Reglament de facturació</a>. Però si el teu client és una empresa o un autònom, normalment et demanarà una factura completa com aquesta, amb les seves dades."),
+        ("Quant de temps he de guardar les factures?",
+         f"Les que emets i les que reps, durant el termini de prescripció de la Llei general tributària, que normalment és de quatre anys, segons l'<a href=\"{BOE_FACT}#a19\">article 19 del Reglament de facturació</a>. Les pots guardar en paper o en format electrònic."),
         ("Funciona a Google Sheets o LibreOffice?",
          "Sí. Pots obrir l'Excel a Google Sheets o LibreOffice, i les fórmules es recalculen en obrir-lo."),
     ],

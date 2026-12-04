@@ -2,7 +2,7 @@
 
 > Calculadoras gratuitas para autónomos en España, en castellano y en catalán: IRPF en las 15 comunidades de régimen común, cuota de autónomos 2026, tarifa plana, regularización de la cuota, sueldo neto, cuánto facturar, IVA, facturas, modelos 130 y 303 y calendario fiscal 2027. Datos oficiales del BOE, la Agencia Tributaria y la Seguridad Social, sin registro, sin cookies y sin guardar datos.
 
-- Datos revisados el 1 de diciembre de 2026, incluido el Real Decreto-ley 43/2026: en 2026, los gastos de difícil justificación de la estimación directa simplificada son el 10 % del rendimiento, con un máximo de 3.000 €.
+- Datos revisados el 4 de diciembre de 2026, incluido el Real Decreto-ley 43/2026: en 2026, los gastos de difícil justificación de la estimación directa simplificada son el 10 % del rendimiento, con un máximo de 3.000 €.
 - Cada página enlaza sus fuentes oficiales y explica qué incluye y qué no. Son estimaciones orientativas, no asesoramiento fiscal.
 - No cubre el País Vasco ni Navarra (IRPF foral), ni Ceuta y Melilla.
 - Los cálculos se hacen en el navegador del usuario. El código es público con licencia MIT: https://github.com/juli2006farres/calculadora-irpf-autonomos-cataluna

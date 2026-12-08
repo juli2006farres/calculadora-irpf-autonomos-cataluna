@@ -13,7 +13,7 @@ const TEXTOS = {
     filas: [
       "Rendimiento que cuenta para la cuota (al año)",
       "Deducción por gastos genéricos (7 %)",
-      "Rendimiento neto al mes",
+      "Promedio al mes (entre 365 días, por 30)",
       "Base de cotización mínima",
       "Base de cotización máxima",
       "Cuota con la base máxima (al mes)",
@@ -29,7 +29,7 @@ const TEXTOS = {
     filas: [
       "Rendiment que compta per a la quota (a l'any)",
       "Deducció per despeses genèriques (7 %)",
-      "Rendiment net al mes",
+      "Mitjana al mes (entre 365 dies, per 30)",
       "Base de cotització mínima",
       "Base de cotització màxima",
       "Quota amb la base màxima (al mes)",

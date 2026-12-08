@@ -15,7 +15,7 @@ BASE = "https://calculadorasautonomos.es/"
 MCPIZE = "https://mcpize.com/mcp/irpf-pymes-cat-mcp"
 HOY = "2026-11-17"
 # Fecha de la última modificación de las páginas, para el sitemap.
-MODIFICADO = "2026-12-04"
+MODIFICADO = "2026-12-08"
 
 RUTAS = {
     "irpf": {"es": "", "ca": "ca/"},
@@ -108,14 +108,14 @@ ICONOS = {
 # Fecha de la última revisión de los datos de cada calculadora y a qué año se refieren.
 REVISION = {
     "irpf": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
-    "cuota": ("2026-11-27", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
+    "cuota": ("2026-12-08", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
     "tarifa": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "regularizacion": ("2026-11-27", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
+    "regularizacion": ("2026-12-08", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
     "insertar": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "factura": (HOY, {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
     "iva": (HOY, {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
-    "sueldo": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "objetivo": ("2026-11-27", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "sueldo": ("2026-12-08", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "objetivo": ("2026-12-08", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "m130": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "m303": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "plantilla": ("2026-12-04", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),

@@ -147,13 +147,13 @@ test("cuánto facturar: es la inversa del sueldo neto", () => {
 });
 
 test("cuánto facturar da el mínimo aunque al subir de tramo de cuota baje el neto", () => {
-  // Con 27.100 € ya se paga la cuota del tramo siguiente y queda menos neto que con 26.951,55 €.
+  // Con 27.400 € ya se paga la cuota del tramo siguiente y queda menos neto que con 26.951,55 €.
   const datos = { gastos: 3000, modalidad: "directa_simplificada", cumpleRequisitosArt32: false, inicioActividad: false };
   const r = facturacionParaNeto({ netoMensual: 1465, ...datos });
   assert.equal(r.ingresos, 26951.55);
   const neto = (ingresos) => calcularSueldoNeto({ ingresos, cuotaMensual: null, ...datos }).netoAnual;
   assert.ok(neto(26951.54) < 1465 * 12);
-  assert.ok(neto(27100) < 1465 * 12);
+  assert.ok(neto(27400) < 1465 * 12);
   for (let x = 3000; x < r.ingresos; x += 1) assert.ok(neto(x) < 1465 * 12, `con ${x} € ya llega`);
 });
 
@@ -233,9 +233,10 @@ import { calcularRegularizacion, CUOTA_MAXIMA_2026, CUOTA_MINIMA_2026 } from "..
 
 test("regularización: con la cuota mínima del tramo 1 y rendimientos del tramo 5 se paga la diferencia", () => {
   // 30.000 - 3.000 - 3.594,72 de cuotas = 23.405,28; 10 % de difícil justificación = 2.340,53.
-  // Computable: 27.000 - 2.340,53 = 24.659,47; menos el 7 %, entre 12 = 1.911,11 → tramo 5 de la general.
+  // Computable: 27.000 - 2.340,53 = 24.659,47; menos el 7 % = 22.933,31; entre 365 días y por 30 = 1.884,93
+  // → tramo 5 de la general (art. 46.2, regla 2.ª, del RD 2064/1995).
   const r = calcularRegularizacion({ ingresos: 30000, gastos: 3000, cuotaMensual: 299.56, meses: 12, modalidad: "directa_simplificada", cumpleRequisitosArt32: false });
-  assert.equal(r.rendimientoMensual, 1911.11);
+  assert.equal(r.rendimientoMensual, 1884.93);
   assert.equal(r.tabla, "general");
   assert.equal(r.tramo, 5);
   assert.equal(r.cuotaMinima, 380.88);
@@ -246,10 +247,10 @@ test("regularización: con la cuota mínima del tramo 1 y rendimientos del tramo
 });
 
 test("regularización: por encima de la máxima del tramo real se devuelve el exceso", () => {
-  // Directa normal: 12.000 × 0,93 / 12 = 930 € al mes → tramo 3 de la reducida (de 267,65 a 367,51 €).
+  // Directa normal: 12.000 × 0,93 = 11.160; entre 365 días y por 30 = 917,26 € → tramo 3 de la reducida.
   const datos = { ingresos: 15000, gastos: 3000, meses: 12, modalidad: "directa_normal", cumpleRequisitosArt32: false };
   const r = calcularRegularizacion({ ...datos, cuotaMensual: 500 });
-  assert.equal(r.rendimientoMensual, 930);
+  assert.equal(r.rendimientoMensual, 917.26);
   assert.equal(r.tabla, "reducida");
   assert.equal(r.tramo, 3);
   assert.equal(r.cuotaMinima, 267.65);
@@ -262,12 +263,13 @@ test("regularización: por encima de la máxima del tramo real se devuelve el ex
   assert.equal(n.importe, 0);
 });
 
-test("regularización: el rendimiento se reparte entre los meses de alta", () => {
-  // 6 meses: 12.000 × 0,93 / 6 = 1.860 € al mes → tramo 5 de la general (mínima 380,88 €).
+test("regularización: el promedio usa los días de alta, no los meses", () => {
+  // 6 meses ≈ 182,5 días: 11.160 / 182,5 × 30 = 1.834,52 € → tramo 4 de la general (mínima 360,29 €).
+  // Entre 6 meses habrían salido 1.860 € y el tramo 5: era el error.
   const r = calcularRegularizacion({ ingresos: 15000, gastos: 3000, cuotaMensual: 300, meses: 6, modalidad: "directa_normal", cumpleRequisitosArt32: false });
-  assert.equal(r.rendimientoMensual, 1860);
-  assert.equal(r.tramo, 5);
-  assert.equal(r.importe, Math.round((380.88 - 300) * 6 * 100) / 100);
+  assert.equal(r.rendimientoMensual, 1834.52);
+  assert.equal(r.tramo, 4);
+  assert.equal(r.importe, Math.round((360.29 - 300) * 6 * 100) / 100);
   assert.equal(CUOTA_MINIMA_2026, 205.88);
   assert.equal(CUOTA_MAXIMA_2026, 1606.88);
 });

@@ -14,6 +14,11 @@ export function buscarTramo(rendimientoMensual) {
     return TRAMOS_CUOTA_2026[TRAMOS_CUOTA_2026.length - 1];
 }
 const cuotaDe = (base) => aCentimos((base * TIPO_TOTAL) / 100);
+// Promedio mensual de los rendimientos (arts. 44.2.a y 46.2, regla 2.ª, del Reglamento general de
+// cotización, RD 2064/1995): el rendimiento anual, ya restada la deducción por gastos genéricos, se
+// divide entre los días naturales de alta y se multiplica por 30. Con el año 2026 entero, 365 días.
+export const DIAS_2026 = 365;
+export const promedioMensual = (rendimientoAnual, dias = DIAS_2026) => (rendimientoAnual / dias) * 30;
 // Las cuotas son de 2026: los rendimientos se calculan con las reglas del IRPF de 2026.
 const DIFICIL = TABLAS[2026];
 // El rendimiento que cuenta para la cuota es el rendimiento neto fiscal más las propias
@@ -30,7 +35,7 @@ export function calcularCuota(entrada) {
         const previo = entrada.ingresos - entrada.gastos - cuotaAnual;
         const dificil = aplicaDificil && previo > 0 ? Math.min((previo * DIFICIL.porcentajeGastosDificilJustificacion) / 100, DIFICIL.limiteGastosDificilJustificacion) : 0;
         computable = entrada.ingresos - entrada.gastos - dificil;
-        const mensual = Math.max((computable * (100 - DEDUCCION_GASTOS_GENERICOS)) / 100 / 12, 0);
+        const mensual = Math.max(promedioMensual((computable * (100 - DEDUCCION_GASTOS_GENERICOS)) / 100), 0);
         tramo = buscarTramo(mensual);
         const nueva = cuotaDe(tramo.baseMinima) * 12;
         if (nueva === cuotaAnual)
@@ -41,7 +46,7 @@ export function calcularCuota(entrada) {
     return {
         rendimiento_computable_anual: aCentimos(computable),
         deduccion_gastos_genericos: aCentimos(deduccion),
-        rendimiento_mensual: aCentimos(Math.max((computable - deduccion) / 12, 0)),
+        rendimiento_mensual: aCentimos(Math.max(promedioMensual(computable - deduccion), 0)),
         tabla: tramo.tabla,
         tramo: tramo.numero,
         base_minima: tramo.baseMinima,

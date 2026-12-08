@@ -3,7 +3,7 @@
 // si pagaste menos que la cuota mínima de ese tramo, pagas la diferencia; si pagaste más que la máxima,
 // te devuelve el exceso; si estás entre las dos, no cambia nada. Calcula el caso de una cuota igual
 // todos los meses de alta, sin tarifa plana (que no se regulariza: art. 38 ter.6 de la Ley 20/2007).
-import { buscarTramo, TIPO_TOTAL } from "../cuota/calculo.js";
+import { buscarTramo, DIAS_2026, promedioMensual, TIPO_TOTAL } from "../cuota/calculo.js";
 import { DEDUCCION_GASTOS_GENERICOS, TRAMOS_CUOTA_2026 } from "../cuota/tablas.js";
 import { TABLAS } from "../irpf/tablas.js";
 
@@ -13,6 +13,10 @@ const cuotaDe = (base) => aCentimos((base * TIPO_TOTAL) / 100);
 // Cuotas posibles en 2026: la de la base mínima del primer tramo y la de la base máxima del último.
 export const CUOTA_MINIMA_2026 = cuotaDe(TRAMOS_CUOTA_2026[0].baseMinima);
 export const CUOTA_MAXIMA_2026 = cuotaDe(TRAMOS_CUOTA_2026[TRAMOS_CUOTA_2026.length - 1].baseMaxima);
+
+// Días de alta: con el año entero, 365. Con menos meses, una aproximación (365 / 12 por mes), porque la
+// Seguridad Social cuenta los días exactos de alta y la calculadora solo pregunta los meses.
+export const diasDeAlta = (meses) => (meses === 12 ? DIAS_2026 : (meses * DIAS_2026) / 12);
 
 // ingresos y gastos: del año, sin IVA y sin las cuotas. cuotaMensual: la que has pagado cada mes.
 // meses: meses de alta en 2026 (de 1 a 12).
@@ -25,15 +29,17 @@ export function calcularRegularizacion({ ingresos, gastos, cuotaMensual, meses, 
   const aplicaDificil = modalidad === "directa_simplificada" && !cumpleRequisitosArt32;
   const dificil = aplicaDificil && previo > 0 ? Math.min((previo * porcentaje) / 100, limite) : 0;
   const rendimientoNeto = previo - dificil;
-  // Rendimiento computable (art. 308.1.c, regla 1.ª): el neto más las cuotas pagadas; después, el 7 %
-  // de gastos genéricos (regla 2.ª), y se reparte entre los meses de alta (regla 3.ª).
+  // Rendimiento computable (art. 308.1.c LGSS): el neto más las cuotas pagadas, menos el 7 % de gastos
+  // genéricos. Su promedio mensual se calcula dividiendo entre los días de alta y multiplicando por 30
+  // (art. 46.2, regla 2.ª, del Reglamento general de cotización, RD 2064/1995).
   const computable = rendimientoNeto + cuotasPagadas;
   const deduccion = Math.max((computable * DEDUCCION_GASTOS_GENERICOS) / 100, 0);
-  const mensual = Math.max((computable - deduccion) / meses, 0);
+  const dias = diasDeAlta(meses);
+  const mensual = Math.max(promedioMensual(computable - deduccion, dias), 0);
   const tramo = buscarTramo(mensual);
   const cuotaMinima = cuotaDe(tramo.baseMinima);
   const cuotaMaxima = cuotaDe(tramo.baseMaxima);
-  // Regla 4.ª: diferencia con la cuota mínima o con la máxima del tramo, en cada mes de alta.
+  // Reglas 4.ª y 5.ª: diferencia con la cuota mínima o con la máxima del tramo, en cada mes de alta.
   let resultado = "nada";
   let diferenciaMensual = 0;
   if (cuotaMensual < cuotaMinima) {
@@ -53,6 +59,7 @@ export function calcularRegularizacion({ ingresos, gastos, cuotaMensual, meses, 
     rendimientoComputable: aCentimos(computable),
     deduccion: aCentimos(deduccion),
     rendimientoMensual: aCentimos(mensual),
+    dias,
     tabla: tramo.tabla,
     tramo: tramo.numero,
     baseMinima: tramo.baseMinima,

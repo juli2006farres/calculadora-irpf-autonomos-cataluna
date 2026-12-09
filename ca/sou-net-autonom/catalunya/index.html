@@ -114,13 +114,14 @@
   }
   </script>
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../../../estilos.css?v=500df48261">
+  <link rel="stylesheet" href="../../../estilos.css?v=ebf0d80fc9">
 </head>
 <body>
 <header class="cabecera">
   <div class="contenedor">
     <a class="marca" href="../../" aria-label="Calculadores per a autònoms"><span class="logo" aria-hidden="true">€</span><span class="marca-texto">Calculadores per a autònoms</span></a>
-    <nav class="menu" aria-label="Calculadores per a autònoms">
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span class="hamburguesa" aria-hidden="true"></span>Menú</button>
+    <nav class="menu" id="menu-principal" aria-label="Calculadores per a autònoms">
       <a href="../../calculadora-irpf-autonoms/">IRPF</a>
       <a href="../../quota-autonoms-2026/">Quota</a>
       <a href="../../factura-autonoms/">Factura</a>
@@ -134,6 +135,7 @@
       <a class="idioma" href="../../../sueldo-neto-autonomo/cataluna/" hreflang="es" lang="es">Castellano</a>
     </nav>
   </div>
+  <script>(function () { var c = document.currentScript.parentNode, b = c.querySelector('.boton-menu'); function poner(abierto) { b.setAttribute('aria-expanded', abierto); c.classList.toggle('abierto', abierto); } b.hidden = false; c.classList.add('con-boton'); b.addEventListener('click', function () { poner(b.getAttribute('aria-expanded') !== 'true'); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && c.classList.contains('abierto')) { poner(false); b.focus(); } }); document.addEventListener('click', function (e) { if (!c.contains(e.target)) poner(false); }); })();</script>
 </header>
 <section class="heroe">
   <div class="contenedor">

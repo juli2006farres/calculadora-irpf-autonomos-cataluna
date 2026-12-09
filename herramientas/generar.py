@@ -221,6 +221,19 @@ def otro(lang):
     return "ca" if lang == "es" else "es"
 
 
+# Botón «Menú» de móviles y tabletas: sin JavaScript el botón no aparece y el menú se ve entero.
+SCRIPT_MENU = (
+    "<script>(function () {"
+    " var c = document.currentScript.parentNode, b = c.querySelector('.boton-menu');"
+    " function poner(abierto) { b.setAttribute('aria-expanded', abierto); c.classList.toggle('abierto', abierto); }"
+    " b.hidden = false; c.classList.add('con-boton');"
+    " b.addEventListener('click', function () { poner(b.getAttribute('aria-expanded') !== 'true'); });"
+    " document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && c.classList.contains('abierto')) { poner(false); b.focus(); } });"
+    " document.addEventListener('click', function (e) { if (!c.contains(e.target)) poner(false); });"
+    " })();</script>"
+)
+
+
 def cabecera(lang, clave):
     ruta = RUTAS[clave][lang]
     enlaces = []
@@ -235,10 +248,12 @@ def cabecera(lang, clave):
     return f"""<header class="cabecera">
   <div class="contenedor">
     <a class="marca" href="{relativa(ruta, RUTAS["irpf"][lang])}" aria-label="{T[lang]["marca"]}"><span class="logo" aria-hidden="true">€</span><span class="marca-texto">{T[lang]["marca"]}</span></a>
-    <nav class="menu" aria-label="{T[lang]["marca"]}">
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span class="hamburguesa" aria-hidden="true"></span>Menú</button>
+    <nav class="menu" id="menu-principal" aria-label="{T[lang]["marca"]}">
       {menu}
     </nav>
   </div>
+  {SCRIPT_MENU}
 </header>"""
 
 

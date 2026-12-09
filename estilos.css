@@ -276,12 +276,10 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
   .cabecera { position: static; }
   .heroe { padding: 30px 0 28px; }
   .tarjeta { padding: 20px 18px; border-radius: 16px; }
-  .menu {
-    margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch; padding-bottom: 2px;
-  }
-  .menu::-webkit-scrollbar { display: none; }
   .total { padding: 18px; }
+  .con-boton .marca { gap: 8px; font-size: 0.94rem; }
+  .con-boton .logo { width: 32px; height: 32px; flex: none; }
+  .cabecera.con-boton .boton-menu { padding: 7px 13px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -320,14 +318,40 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
 /* Tablas de casillas de las guías: el texto se ajusta al ancho en el móvil */
 .casillas table { min-width: 0; }
 .casillas td:last-child { min-width: 5.5em; }
+/* Botón «Menú» (móviles y tabletas). Sin JavaScript no aparece y el menú se ve entero. */
+.boton-menu { display: none; }
+.boton-menu[hidden] { display: none !important; }
 @media (max-width: 900px) {
   .cabecera { position: static; }
-  .menu {
-    margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch; padding-bottom: 2px;
-  }
-  .menu::-webkit-scrollbar { display: none; }
+  .menu { margin-left: 0; width: 100%; }
   .marca .marca-texto { display: inline; }
+  .con-boton .boton-menu {
+    display: inline-flex; align-items: center; gap: 9px; margin-left: auto;
+    font: inherit; font-weight: 700; font-size: 0.92rem; color: var(--texto);
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 999px; padding: 8px 15px; cursor: pointer;
+  }
+  .con-boton .boton-menu:hover { background: var(--resalte); }
+  /* El nombre de la web se encoge (o pasa a dos líneas) para que el botón quepa a su lado */
+  .con-boton .marca { flex: 1 1 0; min-width: 0; line-height: 1.2; }
+  .hamburguesa, .hamburguesa::before, .hamburguesa::after {
+    display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s, background 0.2s;
+  }
+  .hamburguesa { position: relative; }
+  .hamburguesa::before, .hamburguesa::after { content: ""; position: absolute; left: 0; }
+  .hamburguesa::before { top: -5px; }
+  .hamburguesa::after { top: 5px; }
+  .abierto .hamburguesa { background: transparent; }
+  .abierto .hamburguesa::before { transform: translateY(5px) rotate(45deg); }
+  .abierto .hamburguesa::after { transform: translateY(-5px) rotate(-45deg); }
+  .con-boton .menu { display: none; }
+  .con-boton.abierto .menu {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 4px 0 6px;
+  }
+  .con-boton.abierto .menu a {
+    font-size: 0.95rem; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto);
+  }
+  .con-boton.abierto .menu a[aria-current="page"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+  .con-boton.abierto .menu a.idioma { margin-left: 0; }
 }
 
 /* Páginas de cada comunidad y tarifa plana */

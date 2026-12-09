@@ -15,7 +15,7 @@ BASE = "https://calculadorasautonomos.es/"
 MCPIZE = "https://mcpize.com/mcp/irpf-pymes-cat-mcp"
 HOY = "2026-11-17"
 # Fecha de la última modificación de las páginas, para el sitemap.
-MODIFICADO = "2026-12-08"
+MODIFICADO = "2026-12-09"
 
 RUTAS = {
     "irpf": {"es": "", "ca": "ca/"},
@@ -32,20 +32,25 @@ RUTAS = {
     "m130_2027": {"es": "modelo-130-2027/", "ca": "ca/model-130-2027/"},
     "iva_anual": {"es": "iva-anual-autonomos-2027/", "ca": "ca/iva-anual-autonoms-2027/"},
     "plantilla": {"es": "plantilla-factura-autonomo/", "ca": "ca/plantilla-factura-autonom/"},
+    "rendimiento": {"es": "rendimiento-neto-autonomo/", "ca": "ca/rendiment-net-autonom/"},
+    "guia130": {"es": "como-rellenar-modelo-130/", "ca": "ca/com-omplir-model-130/"},
+    "guia303": {"es": "como-rellenar-modelo-303/", "ca": "ca/com-omplir-model-303/"},
     "transparencia": {"es": "transparencia/", "ca": "ca/transparencia/"},
     "irpf_es": {"es": "calculadora-irpf-autonomos/", "ca": "ca/calculadora-irpf-autonoms/"},
     "calendario": {"es": "calendario-fiscal-autonomos-2027/", "ca": "ca/calendari-fiscal-autonoms-2027/"},
 }
 # ORDEN: tarjetas y sitemap. MENU_ORDEN: menú de arriba (el IRPF de Cataluña se enlaza desde las tarjetas).
-ORDEN = ["irpf_es", "irpf", "cuota", "tarifa", "regularizacion", "factura", "plantilla", "iva", "m303", "iva_anual", "m130", "m130_2027", "sueldo", "objetivo", "calendario"]
+ORDEN = ["irpf_es", "irpf", "cuota", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
 MENU_ORDEN = ["irpf_es", "cuota", "factura", "plantilla", "iva", "m303", "m130", "sueldo", "objetivo", "calendario"]
 MENU = {
     "es": {"irpf_es": "IRPF", "calendario": "Calendario", "irpf": "IRPF Cataluña", "cuota": "Cuota", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
            "objetivo": "Cuánto facturar", "m130": "Modelo 130", "m303": "Modelo 303", "plantilla": "Plantilla",
-           "m130_2027": "Modelo 130 en 2027", "iva_anual": "IVA anual"},
+           "m130_2027": "Modelo 130 en 2027", "iva_anual": "IVA anual", "rendimiento": "Rendimiento neto",
+           "guia130": "Cómo rellenar el 130", "guia303": "Cómo rellenar el 303"},
     "ca": {"irpf_es": "IRPF", "calendario": "Calendari", "irpf": "IRPF Catalunya", "cuota": "Quota", "tarifa": "Tarifa plana", "regularizacion": "Regularització", "factura": "Factura", "iva": "IVA", "sueldo": "Sou net",
            "objetivo": "Quant facturar", "m130": "Model 130", "m303": "Model 303", "plantilla": "Plantilla",
-           "m130_2027": "Model 130 el 2027", "iva_anual": "IVA anual"},
+           "m130_2027": "Model 130 el 2027", "iva_anual": "IVA anual", "rendimiento": "Rendiment net",
+           "guia130": "Com omplir el 130", "guia303": "Com omplir el 303"},
 }
 TARJETAS = {
     "es": {
@@ -64,6 +69,9 @@ TARJETAS = {
         "m130_2027": ("Modelo 130 en 2027", "Si te libras del 130, si pagas el 19 % y el pago domiciliado."),
         "iva_anual": ("IVA anual en 2027", "Si puedes cambiar los cuatro 303 por una declaración al año."),
         "plantilla": ("Plantilla de factura", "Excel y Word gratis, con el IVA y la retención calculados."),
+        "rendimiento": ("Rendimiento neto", "El que declaras en la renta y el que decide tu tramo de cuota."),
+        "guia130": ("Cómo rellenar el modelo 130", "Guía casilla a casilla, con un ejemplo de los cuatro trimestres."),
+        "guia303": ("Cómo rellenar el modelo 303", "Guía casilla a casilla del IVA, con un ejemplo del cuarto trimestre."),
     },
     "ca": {
         "irpf_es": ("IRPF per comunitat autònoma", "El teu IRPF a la teva comunitat i quant pagaries a les altres."),
@@ -81,6 +89,9 @@ TARJETAS = {
         "m130_2027": ("Model 130 el 2027", "Si et lliures del 130, si pagues el 19 % i el pagament domiciliat."),
         "iva_anual": ("IVA anual el 2027", "Si pots canviar els quatre 303 per una declaració a l'any."),
         "plantilla": ("Plantilla de factura", "Excel i Word gratis, amb l'IVA i la retenció calculats."),
+        "rendimiento": ("Rendiment net", "El que declares a la renda i el que decideix el teu tram de quota."),
+        "guia130": ("Com omplir el model 130", "Guia casella a casella, amb un exemple dels quatre trimestres."),
+        "guia303": ("Com omplir el model 303", "Guia casella a casella de l'IVA, amb un exemple del quart trimestre."),
     },
 }
 TRAZOS = {
@@ -100,6 +111,9 @@ TRAZOS = {
     "calendario": '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
     "m130_2027": '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 17l6-5M9.5 13h.01M14.5 16.5h.01"/>',
     "iva_anual": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+    "rendimiento": '<path d="M4 20h16"/><path d="M6 16l4-4 3 3 5-6"/><path d="M14 9h4v4"/>',
+    "guia130": '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/><path d="M6.5 8h2.5M15.5 8h2M15.5 12h2"/>',
+    "guia303": '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/><path d="M6.5 8h2.5M6.5 12h2.5M15.5 8h2"/>',
 }
 ICONOS = {
     k: f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{v}</svg>'
@@ -123,6 +137,9 @@ REVISION = {
     "calendario": ("2026-11-25", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
     "m130_2027": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "iva_anual": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "rendimiento": ("2026-12-09", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "guia130": ("2026-12-09", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
+    "guia303": ("2026-12-09", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
 }
 MESES = {
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -229,7 +246,8 @@ def cabecera(lang, clave):
 # avisa. Si se convalida, poner RDL43_PENDIENTE = False; si se deroga, hay que deshacer los cambios del decreto.
 RDL43_PENDIENTE = True
 BOE_RDL43 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
-CON_RDL43 = {"irpf", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual"}
+CON_RDL43 = {"irpf", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual",
+             "rendimiento", "guia130"}
 AVISO_RDL43 = {
     "es": f' · Incluye el <a href="{BOE_RDL43}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.',
     "ca": f' · Inclou el <a href="{BOE_RDL43}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés.',
@@ -329,11 +347,11 @@ TRANSPARENCIA = {"es": "Cómo se financia esta web", "ca": "Com es finança aque
 
 
 GRUPOS_PIE = {
-    "es": [("Impuestos", ["irpf_es", "irpf", "m303", "iva_anual", "m130", "m130_2027", "calendario"]),
-           ("Cuota y sueldo", ["cuota", "tarifa", "regularizacion", "sueldo", "objetivo"]),
+    "es": [("Impuestos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
+           ("Cuota y sueldo", ["cuota", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Facturas", ["factura", "plantilla", "iva"])],
-    "ca": [("Impostos", ["irpf_es", "irpf", "m303", "iva_anual", "m130", "m130_2027", "calendario"]),
-           ("Quota i sou", ["cuota", "tarifa", "regularizacion", "sueldo", "objetivo"]),
+    "ca": [("Impostos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
+           ("Quota i sou", ["cuota", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Factures", ["factura", "plantilla", "iva"])],
 }
 LEMA = {
@@ -367,9 +385,10 @@ def pie(lang, clave):
 # Enlace de afiliado de Quipu (programa de afiliados de Quipu, panel en quipu.getrewardful.com).
 # Solo aparece en las calculadoras relacionadas con facturar e impuestos trimestrales.
 AFILIADO_URL = {"es": "https://getquipu.com/es/autonomos?via=juli", "ca": "https://getquipu.com/ca/autonoms?via=juli"}
-PAGINAS_CON_AFILIADO = {"factura", "iva", "m130", "m303", "plantilla", "calendario", "tarifa", "irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual"}
+PAGINAS_CON_AFILIADO = {"factura", "iva", "m130", "m303", "plantilla", "calendario", "tarifa", "irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual",
+                        "rendimiento", "guia130", "guia303"}
 # En las calculadoras de impuestos y sueldo el título habla de impuestos, no solo de facturas.
-PAGINAS_IMPUESTOS = {"irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual"}
+PAGINAS_IMPUESTOS = {"irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual", "rendimiento", "guia130", "guia303"}
 TITULO_IMPUESTOS = {"es": "¿Quieres llevar las facturas y los impuestos al día?", "ca": "Vols portar les factures i els impostos al dia?"}
 AFILIADO = {
     "es": {
@@ -508,19 +527,39 @@ def pagina(p):
     ruta = RUTAS[clave][lang]
     url = BASE + ruta
     raiz = "../" * ruta.count("/")
+    if p.get("articulo"):
+        # Las guías son artículos, no calculadoras.
+        organizacion = {"@type": "Organization", "name": T[lang]["marca"], "url": BASE}
+        principal = {
+            "@type": "Article",
+            "headline": p["h1"],
+            "description": p["descripcion"],
+            "url": url,
+            "mainEntityOfPage": url,
+            "inLanguage": lang,
+            "datePublished": REVISION[clave][0],
+            "dateModified": REVISION[clave][0],
+            "author": organizacion,
+            "publisher": organizacion,
+        }
+        imagen = (RUTAS[clave][lang].strip("/").replace("/", "-") or "inicio") + ".jpg"
+        if (WEB / "compartir" / imagen).exists():
+            principal["image"] = f"{BASE}compartir/{imagen}"
+    else:
+        principal = {
+            "@type": "WebApplication",
+            "name": p["og_titulo"],
+            "url": url,
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": T[lang]["os"],
+            "inLanguage": lang,
+            "dateModified": REVISION[clave][0],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        }
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "WebApplication",
-                "name": p["og_titulo"],
-                "url": url,
-                "applicationCategory": "FinanceApplication",
-                "operatingSystem": T[lang]["os"],
-                "inLanguage": lang,
-                "dateModified": REVISION[clave][0],
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-            },
+            principal,
             {
                 "@type": "FAQPage",
                 "mainEntity": [
@@ -560,7 +599,7 @@ def pagina(p):
   <meta name="description" content="{html.escape(p["descripcion"])}">
   <link rel="canonical" href="{url}">
   {hreflang(clave)}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{"article" if p.get("articulo") else "website"}">
   <meta property="og:title" content="{html.escape(p["og_titulo"])}">
   <meta property="og:description" content="{html.escape(p["og_descripcion"])}">
   <meta property="og:url" content="{url}">
@@ -828,7 +867,8 @@ def llms_txt(paginas):
         "# Calculadoras para autónomos",
         "",
         "> Calculadoras gratuitas para autónomos en España, en castellano y en catalán: IRPF en las 15 comunidades de régimen común, "
-        "cuota de autónomos 2026, tarifa plana, regularización de la cuota, sueldo neto, cuánto facturar, IVA, facturas, modelos 130 y 303 "
+        "cuota de autónomos 2026, tarifa plana, regularización de la cuota, rendimiento neto, sueldo neto, cuánto facturar, IVA, facturas, modelos 130 y 303 "
+        "(con guías para rellenarlos casilla a casilla) "
         "y calendario fiscal 2027. Datos oficiales del BOE, la Agencia Tributaria y la Seguridad Social, sin registro, sin cookies y sin guardar datos.",
         "",
         f"- Datos revisados el {fecha_texto(MODIFICADO, 'es')}, incluido el Real Decreto-ley 43/2026: en 2026, los gastos de difícil "
@@ -882,7 +922,7 @@ def sitemap():
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent))
     from contenido_comunidades import PADRE_COMUNIDADES, RUTAS_COMUNIDADES
-    from contenido_novedades_2027 import PAGINAS
+    from contenido_guias import PAGINAS
 
     RUTAS.update(RUTAS_COMUNIDADES)
     PADRE.update(PADRE_COMUNIDADES)

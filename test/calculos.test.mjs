@@ -377,3 +377,88 @@ test("IVA anual 2027: sociedades y recargo de equivalencia", () => {
   assert.equal(calcularIvaAnual2027({ ...baseIva, regimen: "recargo" }).caso, "recargo");
   assert.equal(calcularIvaAnual2027({ ...baseIva, titular: "atribucion_fisicas" }).caso, "puede");
 });
+
+// ---------------------------------------------------------------- Rendimiento neto y ejemplos de las guías
+import { calcularRendimientoNeto } from "../rendimiento/calculo.js";
+import { calcularCuota } from "../cuota/calculo.js";
+import { calcularModelo303 } from "../modelo303/calculo.js";
+
+const baseRendimiento = { cuotaMensual: null, modalidad: "directa_simplificada", cumpleRequisitosArt32: false, inicioActividad: false };
+
+test("rendimiento neto: ejemplo publicado de 40.000 € con 5.000 € de gastos", () => {
+  const r = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 40000, gastos: 5000 });
+  assert.equal(r.cuotaMensual, 427.21);
+  assert.equal(r.cuotaAnual, 5126.52);
+  assert.equal(r.rendimientoPrevio, 29873.48);
+  assert.equal(r.dificilJustificacion, 2987.35);
+  assert.equal(r.rendimientoNeto, 26886.13);
+  assert.equal(r.computableCuota, 32012.65);
+  assert.equal(r.deduccionGenericos, 2240.89);
+  assert.equal(r.rendimientoParaCuota, 29771.76);
+  assert.equal(r.mensualCuota, 2446.99);
+  assert.equal(r.tramo, 7);
+  assert.equal(r.tabla, "general");
+});
+
+test("rendimiento neto: tope de 3.000 € de difícil justificación y modalidad normal", () => {
+  assert.equal(calcularRendimientoNeto({ ...baseRendimiento, ingresos: 40000, gastos: 5000, cuotaMensual: 88.64 }).dificilJustificacion, 3000);
+  const normal = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 60000, gastos: 8000, modalidad: "directa_normal" });
+  assert.equal(normal.dificilJustificacion, 0);
+  assert.equal(normal.rendimientoNeto, 45947.08);
+});
+
+test("rendimiento neto: reducciones del art. 32", () => {
+  const bajos = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 12000, gastos: 2000 });
+  assert.equal(bajos.reduccionArt32, 1620);
+  assert.equal(bajos.rendimientoReducido, 4934.12);
+  const dependiente = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 20000, gastos: 2000, cumpleRequisitosArt32: true });
+  assert.equal(dependiente.dificilJustificacion, 0);
+  assert.equal(dependiente.reduccionArt32, 8132.4);
+  const inicio = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 25000, gastos: 3000, inicioActividad: true });
+  assert.equal(inicio.reduccionInicio, 3306.28);
+  // Las reducciones no cambian el rendimiento de la Seguridad Social.
+  assert.equal(inicio.rendimientoParaCuota, calcularRendimientoNeto({ ...baseRendimiento, ingresos: 25000, gastos: 3000 }).rendimientoParaCuota);
+});
+
+test("rendimiento neto: sin beneficio, tramo 1 de la tabla reducida", () => {
+  const r = calcularRendimientoNeto({ ...baseRendimiento, ingresos: 1000, gastos: 5000 });
+  assert.ok(r.rendimientoNeto < 0);
+  assert.equal(r.rendimientoParaCuota, 0);
+  assert.equal(r.tramo, 1);
+  assert.equal(r.tabla, "reducida");
+});
+
+test("rendimiento neto: el tramo coincide con la calculadora de cuota en 369 casos", () => {
+  for (let ingresos = 0; ingresos <= 150000; ingresos += 5000) {
+    for (const gastos of [0, 2500, 9000, 30000]) {
+      for (const [modalidad, cumpleRequisitosArt32] of [["directa_simplificada", false], ["directa_normal", false], ["directa_simplificada", true]]) {
+        if (ingresos === 0 && gastos === 0) continue;
+        const r = calcularRendimientoNeto({ ingresos, gastos, cuotaMensual: null, modalidad, cumpleRequisitosArt32, inicioActividad: false });
+        const c = calcularCuota({ ingresos, gastos, modalidad, cumpleRequisitosArt32 });
+        assert.equal(r.tramo, c.tramo, `${ingresos} ${gastos} ${modalidad}`);
+        assert.equal(r.tabla, c.tabla);
+        assert.equal(r.mensualCuota, c.rendimiento_mensual);
+        assert.equal(r.cuotaAnual, c.cuota_anual_minima);
+      }
+    }
+  }
+});
+
+test("guía del modelo 130: ejemplo de los cuatro trimestres de 2026", () => {
+  const q = { ingresos: 10000, gastos: 2500, retenciones: 450 };
+  const r = calcularModelo130({ trimestres: [q, q, q, q], modalidad: "directa_simplificada", minoracion: 0 });
+  const publicado = [[7125, 1425, 0, 450, 975], [14250, 2850, 975, 900, 975], [21375, 4275, 1950, 1350, 975], [27000, 5400, 2925, 1800, 675]];
+  r.forEach((t, i) => {
+    assert.deepEqual([t.rendimiento, t.pago_bruto, t.pagos_anteriores, t.retenciones, t.casilla_07], publicado[i]);
+    assert.equal(t.a_ingresar, publicado[i][4]);
+  });
+  assert.equal(r[3].ingresos, 40000);
+  assert.equal(r[3].gastos, 13000);
+  assert.equal(r[3].dificil, 3000);
+});
+
+test("guía del modelo 303: ejemplo del cuarto trimestre de 2026", () => {
+  const r = calcularModelo303({ trimestre: 4, ventas: { 21: 12000, 10: 0, 4: 0 }, gastos: { 21: 2800, 10: 0, 4: 0 }, compensarAnteriores: 150 });
+  assert.deepEqual([r.casilla_27, r.casilla_45, r.casilla_46, r.casilla_110, r.casilla_78, r.casilla_87, r.casilla_71], [2520, 588, 1932, 150, 150, 0, 1782]);
+  assert.equal(r.situacion, "a_ingresar");
+});

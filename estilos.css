@@ -317,6 +317,9 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
 .calendario th { text-align: left; padding-left: 10px; }
 .calendario th:first-child { padding-left: 0; }
 .calendario th:last-child { text-align: right; }
+/* Tablas de casillas de las guías: el texto se ajusta al ancho en el móvil */
+.casillas table { min-width: 0; }
+.casillas td:last-child { min-width: 5.5em; }
 @media (max-width: 900px) {
   .cabecera { position: static; }
   .menu {

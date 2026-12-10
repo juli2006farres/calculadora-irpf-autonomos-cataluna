@@ -108,7 +108,7 @@
   }
   </script>
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../../estilos.css?v=ebf0d80fc9">
+  <link rel="stylesheet" href="../../estilos.css?v=3079577d81">
 </head>
 <body>
 <header class="cabecera">
@@ -157,7 +157,7 @@
       </div>
       <div>
         <label for="compensar">Pendent de compensar (€)<span class="ayuda" id="ayuda-compensar">El que et va quedar «a compensar» en trimestres anteriors, també d'anys anteriors (casella 110).</span></label>
-        <input id="compensar" name="compensar" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        <input id="compensar" name="compensar" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
     </div>
     <p class="nota">Escriu les bases sense IVA, sumant totes les factures del trimestre. Si no tens res a un tipus, deixa-ho buit.</p>
@@ -165,20 +165,20 @@
       <fieldset>
         <legend>Vendes (factures emeses)</legend>
         <label for="v21">Base al 21 % (€)</label>
-        <input id="v21" name="v21" type="number" inputmode="decimal" min="0" step="0.01" value="10000">
+        <input id="v21" name="v21" type="text" inputmode="decimal" autocomplete="off" value="10000">
         <label for="v10">Base al 10 % (€)</label>
-        <input id="v10" name="v10" type="number" inputmode="decimal" min="0" step="0.01">
+        <input id="v10" name="v10" type="text" inputmode="decimal" autocomplete="off">
         <label for="v4">Base al 4 % (€)</label>
-        <input id="v4" name="v4" type="number" inputmode="decimal" min="0" step="0.01">
+        <input id="v4" name="v4" type="text" inputmode="decimal" autocomplete="off">
       </fieldset>
       <fieldset>
         <legend>Despeses amb IVA deduïble</legend>
         <label for="g21">Base al 21 % (€)</label>
-        <input id="g21" name="g21" type="number" inputmode="decimal" min="0" step="0.01" value="2000">
+        <input id="g21" name="g21" type="text" inputmode="decimal" autocomplete="off" value="2000">
         <label for="g10">Base al 10 % (€)</label>
-        <input id="g10" name="g10" type="number" inputmode="decimal" min="0" step="0.01">
+        <input id="g10" name="g10" type="text" inputmode="decimal" autocomplete="off">
         <label for="g4">Base al 4 % (€)</label>
-        <input id="g4" name="g4" type="number" inputmode="decimal" min="0" step="0.01">
+        <input id="g4" name="g4" type="text" inputmode="decimal" autocomplete="off">
       </fieldset>
     </div>
   </form>
@@ -191,7 +191,7 @@
 
   <section class="tarjeta patrocinio">
     <h2>Encara fas les factures a mà?</h2>
-    <p>Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. Es pot començar gratis.</p>
+    <p>Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. El pots provar 15 dies gratis, sense targeta.</p>
     <a class="boton" href="https://getquipu.com/ca/autonoms?via=juli" rel="sponsored noopener" target="_blank">Veure Quipu</a>
     <p class="nota">Enllaç d'afiliat: si contractes Quipu des d'aquí, aquest web rep una comissió i a tu no et costa més. Així aquestes calculadores continuen sent gratuïtes. <a href="../transparencia/">Més informació</a></p>
   </section>

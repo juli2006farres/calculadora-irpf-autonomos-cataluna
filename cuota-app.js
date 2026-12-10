@@ -1,5 +1,6 @@
 // Calculadora de la cuota de autónomos. Todo ocurre en el navegador: no se envía nada.
 // cuota/calculo.js y cuota/tablas.js son copias exactas de la compilación del servidor MCP.
+import { leerNumero } from "./numeros.js";
 import { calcularCuota } from "./cuota/calculo.js";
 import { FECHA_REVISION_CUOTA, FUENTES_CUOTA } from "./cuota/tablas.js";
 
@@ -46,7 +47,7 @@ const euros = new Intl.NumberFormat(t.locale, { style: "currency", currency: "EU
 function importe(id) {
   const texto = document.getElementById(id).value.trim();
   if (texto === "") return 0;
-  const valor = Number(texto);
+  const valor = leerNumero(texto);
   return Number.isFinite(valor) && valor >= 0 && valor <= 10_000_000 ? valor : null;
 }
 

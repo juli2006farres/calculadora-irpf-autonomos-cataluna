@@ -21,7 +21,7 @@ def bases(prefijo, leyenda, lang, valor21=""):
         valor = f' value="{v}"' if v else ""
         campos.append(
             f'        <label for="{prefijo}{tipo}">{nombre.format(t=tipo)}</label>\n'
-            f'        <input id="{prefijo}{tipo}" name="{prefijo}{tipo}" type="number" inputmode="decimal" min="0" step="0.01"{valor}>'
+            f'        <input id="{prefijo}{tipo}" name="{prefijo}{tipo}" type="text" inputmode="decimal" autocomplete="off"{valor}>'
         )
     return f"      <fieldset>\n        <legend>{leyenda}</legend>\n" + "\n".join(campos) + "\n      </fieldset>"
 

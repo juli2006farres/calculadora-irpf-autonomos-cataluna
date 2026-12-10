@@ -116,7 +116,7 @@
   }
   </script>
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../estilos.css?v=ebf0d80fc9">
+  <link rel="stylesheet" href="../estilos.css?v=3079577d81">
 </head>
 <body>
 <header class="cabecera">
@@ -156,15 +156,15 @@
     <div class="rejilla">
       <div>
         <label for="ingresos">Ingresos del año (€)<span class="ayuda" id="ayuda-ingresos">Lo facturado en 2026, sin IVA.</span></label>
-        <input id="ingresos" name="ingresos" type="number" inputmode="decimal" min="0" step="0.01" value="30000">
+        <input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" value="30000">
       </div>
       <div>
         <label for="gastos">Gastos deducibles (€)<span class="ayuda" id="ayuda-gastos">Sin contar las cuotas de autónomo.</span></label>
-        <input id="gastos" name="gastos" type="number" inputmode="decimal" min="0" step="0.01" value="3000">
+        <input id="gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" value="3000">
       </div>
       <div>
         <label for="cuota">Cuota que has pagado al mes (€)<span class="ayuda" id="ayuda-cuota">Por ejemplo, 299,56 € es la cuota mínima del tramo 1 de la tabla general.</span></label>
-        <input id="cuota" name="cuota" type="number" inputmode="decimal" min="0" step="0.01" value="299.56">
+        <input id="cuota" name="cuota" type="text" inputmode="decimal" autocomplete="off" value="299.56">
       </div>
       <div>
         <label for="meses">Meses de alta en 2026<span class="ayuda">Los meses del año en que has estado de alta como autónomo. Si fue a mitad de mes, cuéntalo: la Seguridad Social calcula ese mes por días y el resultado puede variar un poco.</span></label>

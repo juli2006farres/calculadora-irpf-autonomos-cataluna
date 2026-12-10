@@ -88,7 +88,7 @@
   <link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/">
   <link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/">
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../estilos.css?v=ebf0d80fc9">
+  <link rel="stylesheet" href="../estilos.css?v=3079577d81">
 </head>
 <body>
 <header class="cabecera">
@@ -136,19 +136,19 @@
       </div>
       <div>
         <label for="ingresos">Ingressos anuals (€)<span class="ayuda">El que has facturat durant l'any, sense IVA.</span></label>
-        <input id="ingresos" name="ingresos" type="number" inputmode="decimal" min="0" step="0.01" value="40000">
+        <input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" value="40000">
       </div>
       <div>
         <label for="gastos">Despeses deduïbles (€)<span class="ayuda">Sense comptar les quotes d'autònom.</span></label>
-        <input id="gastos" name="gastos" type="number" inputmode="decimal" min="0" step="0.01" value="5000">
+        <input id="gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" value="5000">
       </div>
       <div>
         <label for="cuotas">Quotes d'autònom pagades (€)<span class="ayuda">Total de l'any a la Seguretat Social.</span></label>
-        <input id="cuotas" name="cuotas" type="number" inputmode="decimal" min="0" step="0.01" value="4000">
+        <input id="cuotas" name="cuotas" type="text" inputmode="decimal" autocomplete="off" value="4000">
       </div>
       <div>
         <label for="pagos">Retencions i pagaments a compte (€)<span class="ayuda">El que ja has avançat a Hisenda durant l'any.</span></label>
-        <input id="pagos" name="pagos" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
       <div>
         <label for="modalidad">Estimació<span class="ayuda">La que fas servir a l'IRPF. La més habitual és la simplificada.</span></label>
@@ -173,11 +173,11 @@
       <div class="rejilla" style="margin-top:12px">
         <div>
           <label for="hijos">Descendents que donen dret al mínim<span class="ayuda">En general, menors de 25 anys que conviuen amb tu.</span></label>
-          <input id="hijos" name="hijos" type="number" min="0" max="20" step="1" value="0">
+          <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
         </div>
         <div>
           <label for="menores3">D'aquests, menors de 3 anys<span class="ayuda">Compta'ls també a la casella anterior.</span></label>
-          <input id="menores3" name="menores3" type="number" min="0" max="20" step="1" value="0">
+          <input id="menores3" name="menores3" type="text" inputmode="numeric" autocomplete="off" value="0">
         </div>
       </div>
       <div class="casilla">
@@ -195,7 +195,7 @@
 
   <section class="tarjeta patrocinio">
     <h2>Vols portar les factures i els impostos al dia?</h2>
-    <p>Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. Es pot començar gratis.</p>
+    <p>Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. El pots provar 15 dies gratis, sense targeta.</p>
     <a class="boton" href="https://getquipu.com/ca/autonoms?via=juli" rel="sponsored noopener" target="_blank">Veure Quipu</a>
     <p class="nota">Enllaç d'afiliat: si contractes Quipu des d'aquí, aquest web rep una comissió i a tu no et costa més. Així aquestes calculadores continuen sent gratuïtes. <a href="transparencia/">Més informació</a></p>
   </section>

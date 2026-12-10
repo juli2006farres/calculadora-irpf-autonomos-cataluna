@@ -138,7 +138,7 @@
   }
   </script>
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../../estilos.css?v=ebf0d80fc9">
+  <link rel="stylesheet" href="../../estilos.css?v=3079577d81">
 </head>
 <body>
 <header class="cabecera">
@@ -205,19 +205,19 @@
       </div>
       <div>
         <label for="ingresos">Ingresos anuales (€)<span class="ayuda" id="ayuda-ingresos">Lo facturado en el año, sin IVA.</span></label>
-        <input id="ingresos" name="ingresos" type="number" inputmode="decimal" min="0" step="0.01" value="40000">
+        <input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" value="40000">
       </div>
       <div>
         <label for="gastos">Gastos deducibles (€)<span class="ayuda" id="ayuda-gastos">Sin contar las cuotas de autónomo.</span></label>
-        <input id="gastos" name="gastos" type="number" inputmode="decimal" min="0" step="0.01" value="5000">
+        <input id="gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" value="5000">
       </div>
       <div>
         <label for="cuotas">Cuotas de autónomo pagadas (€)<span class="ayuda" id="ayuda-cuotas">Total del año a la Seguridad Social.</span></label>
-        <input id="cuotas" name="cuotas" type="number" inputmode="decimal" min="0" step="0.01" value="4000">
+        <input id="cuotas" name="cuotas" type="text" inputmode="decimal" autocomplete="off" value="4000">
       </div>
       <div>
         <label for="pagos">Retenciones y pagos a cuenta (€)<span class="ayuda" id="ayuda-pagos">Lo ya adelantado a Hacienda en el año.</span></label>
-        <input id="pagos" name="pagos" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
       <div>
         <label for="modalidad">Estimación<span class="ayuda">La que usas en el IRPF. La más habitual es la simplificada.</span></label>
@@ -240,11 +240,11 @@
       <div class="rejilla" style="margin-top:12px">
       <div>
         <label for="hijos">Descendientes que dan derecho al mínimo<span class="ayuda" id="ayuda-hijos">En general, menores de 25 años que viven contigo.</span></label>
-        <input id="hijos" name="hijos" type="number" inputmode="decimal" min="0" step="0.01" value="0" step="1" max="20">
+        <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       <div>
         <label for="menores3">De ellos, menores de 3 años<span class="ayuda" id="ayuda-menores3">Cuéntalos también en la casilla anterior.</span></label>
-        <input id="menores3" name="menores3" type="number" inputmode="decimal" min="0" step="0.01" value="0" step="1" max="20">
+        <input id="menores3" name="menores3" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       </div>
       <div class="casilla">
@@ -262,7 +262,7 @@
 
   <section class="tarjeta patrocinio">
     <h2>¿Quieres llevar las facturas y los impuestos al día?</h2>
-    <p>Quipu es un programa de facturación para autónomos: crea facturas adaptadas a Verifactu, guarda los gastos con una foto del ticket y prepara tus impuestos. Se puede empezar gratis.</p>
+    <p>Quipu es un programa de facturación para autónomos: crea facturas adaptadas a Verifactu, guarda los gastos con una foto del ticket y prepara tus impuestos. Puedes probarlo 15 días gratis, sin tarjeta.</p>
     <a class="boton" href="https://getquipu.com/es/autonomos?via=juli" rel="sponsored noopener" target="_blank">Ver Quipu</a>
     <p class="nota">Enlace de afiliado: si contratas Quipu desde aquí, esta web recibe una comisión y a ti no te cuesta más. Así estas calculadoras siguen siendo gratis. <a href="../../transparencia/">Más información</a></p>
   </section>

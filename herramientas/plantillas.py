@@ -7,6 +7,7 @@ llevan macros ni generan libros registro: según la AEAT, usar una hoja de cálc
 texto solo para introducir datos, expedir, imprimir y conservar facturas no está sujeto a Verifactu.
 """
 import sys
+from datetime import date
 from pathlib import Path
 
 from docx import Document
@@ -116,10 +117,15 @@ def excel(lang):
 
     ws["A1"] = t["titulo"]
     ws["A1"].font = Font(bold=True, size=20, color=AZUL)
-    filas = [(t["numero"], t["numero_ej"]), (t["fecha"], "01/01/2026"), (t["fecha_op"], "")]
+    # Las fechas se guardan como fechas, no como texto, para que Excel las ordene y las reconozca.
+    filas = [(t["numero"], t["numero_ej"]), (t["fecha"], date(2026, 1, 1)), (t["fecha_op"], None)]
     for i, (etiqueta, valor) in enumerate(filas, start=3):
         ws.cell(i, 1, etiqueta).font = negrita
-        ws.cell(i, 3, valor).font = gris
+        celda = ws.cell(i, 3, valor)
+        celda.font = gris
+        if i > 3:
+            celda.number_format = "DD/MM/YYYY"
+            celda.alignment = Alignment(horizontal="left")
 
     def bloque(fila, titulo, nombre_ej):
         ws.cell(fila, 1, titulo).font = Font(bold=True, color=AZUL)

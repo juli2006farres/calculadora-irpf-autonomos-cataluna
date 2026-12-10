@@ -2,6 +2,7 @@
 // irpf/calculo.js e irpf/tablas.js son copias exactas de la compilación del servidor MCP,
 // así la web y el servidor siempre dan el mismo resultado.
 // La misma lógica sirve para la página en castellano y en catalán: solo cambian los textos.
+import { leerNumero } from "./numeros.js";
 import { calcularIrpf } from "./irpf/calculo.js";
 import { FECHA_REVISION_TABLAS, FUENTES_FISCALES } from "./irpf/tablas.js";
 
@@ -60,7 +61,7 @@ const porcentaje = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 2 })
 function importe(id) {
   const texto = document.getElementById(id).value.trim();
   if (texto === "") return 0;
-  const valor = Number(texto);
+  const valor = leerNumero(texto);
   return Number.isFinite(valor) && valor >= 0 && valor <= IMPORTE_MAXIMO ? valor : null;
 }
 

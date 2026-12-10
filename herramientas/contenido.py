@@ -11,12 +11,12 @@ BOE_RDL_43_2026 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
 FUENTE_RDL_43 = ("Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)", BOE_RDL_43_2026)
 
 
-def campo(id_, etiqueta, ayuda="", valor="", extra=""):
+def campo(id_, etiqueta, ayuda="", valor="", extra="", modo="decimal"):
     ayuda_html = f'<span class="ayuda" id="ayuda-{id_}">{ayuda}</span>' if ayuda else ""
     valor_html = f' value="{valor}"' if valor != "" else ""
     return f"""      <div>
         <label for="{id_}">{etiqueta}{ayuda_html}</label>
-        <input id="{id_}" name="{id_}" type="number" inputmode="decimal" min="0" step="0.01"{valor_html}{extra}>
+        <input id="{id_}" name="{id_}" type="text" inputmode="{modo}" autocomplete="off"{valor_html}{extra}>
       </div>"""
 
 
@@ -213,7 +213,7 @@ def trimestres(lang):
         valores = ("10000", "2000", "0") if n == 1 else ("", "", "")
         campos = "\n".join(
             f'        <label for="{p}{n}">{nombre} (€)</label>\n'
-            f'        <input id="{p}{n}" name="{p}{n}" type="number" inputmode="decimal" min="0" step="0.01"{f" value={chr(34)}{v}{chr(34)}" if v else ""}>'
+            f'        <input id="{p}{n}" name="{p}{n}" type="text" inputmode="decimal" autocomplete="off"{f" value={chr(34)}{v}{chr(34)}" if v else ""}>'
             for p, nombre, v in zip(("i", "g", "r"), nombres, valores)
         )
         bloques.append(f"      <fieldset>\n        <legend>{n}T</legend>\n{campos}\n      </fieldset>")

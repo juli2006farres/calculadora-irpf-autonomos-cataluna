@@ -29,7 +29,8 @@ const TEXTOS = {
 const t = TEXTOS[idioma];
 // Marca de versión del enlace: así un ancla normal (#algo) nunca cambia el formulario.
 const VERSION = "1";
-const NUMERO = /^\d{1,10}(\.\d{1,4})?$/;
+// Cifras con punto o coma, como se escriben en los campos de importe («40.000,50»).
+const NUMERO = /^(?=.*\d)[\d.,]{1,20}$/;
 const ICONOS = {
   compartir: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
   copiar: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -81,7 +82,7 @@ function restaurar() {
         e.value = valor;
         cambios = true;
       }
-    } else if (e.type === "number" && (valor === "" || NUMERO.test(valor))) {
+    } else if (e.hasAttribute("inputmode") && (valor === "" || NUMERO.test(valor))) {
       e.value = valor;
       cambios = true;
     } else if (e.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(valor)) {

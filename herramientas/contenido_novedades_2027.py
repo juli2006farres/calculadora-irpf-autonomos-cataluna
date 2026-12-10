@@ -70,8 +70,8 @@ def formulario_130(lang):
     <h3>{sub}</h3>
     <div class="rejilla">
 {campo("rendimiento", rend, rend_a)}
-{campo("tipo_estatal", est, est_a, "", ' max="100"')}
-{campo("tipo_autonomico", aut, aut_a, "", ' max="100"')}
+{campo("tipo_estatal", est, est_a, "")}
+{campo("tipo_autonomico", aut, aut_a, "")}
     </div>
     </div>"""
 

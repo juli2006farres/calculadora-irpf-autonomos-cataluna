@@ -408,14 +408,14 @@ TITULO_IMPUESTOS = {"es": "¿Quieres llevar las facturas y los impuestos al día
 AFILIADO = {
     "es": {
         "titulo": "¿Todavía haces las facturas a mano?",
-        "texto": "Quipu es un programa de facturación para autónomos: crea facturas adaptadas a Verifactu, guarda los gastos con una foto del ticket y prepara tus impuestos. Se puede empezar gratis.",
+        "texto": "Quipu es un programa de facturación para autónomos: crea facturas adaptadas a Verifactu, guarda los gastos con una foto del ticket y prepara tus impuestos. Puedes probarlo 15 días gratis, sin tarjeta.",
         "boton": "Ver Quipu",
         "nota": "Enlace de afiliado: si contratas Quipu desde aquí, esta web recibe una comisión y a ti no te cuesta más. Así estas calculadoras siguen siendo gratis.",
         "mas": "Más información",
     },
     "ca": {
         "titulo": "Encara fas les factures a mà?",
-        "texto": "Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. Es pot començar gratis.",
+        "texto": "Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. El pots provar 15 dies gratis, sense targeta.",
         "boton": "Veure Quipu",
         "nota": "Enllaç d'afiliat: si contractes Quipu des d'aquí, aquest web rep una comissió i a tu no et costa més. Així aquestes calculadores continuen sent gratuïtes.",
         "mas": "Més informació",

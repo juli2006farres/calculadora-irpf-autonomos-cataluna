@@ -1,4 +1,5 @@
 // Utilidades compartidas por las calculadoras nuevas. Todo ocurre en el navegador.
+import { leerNumero } from "./numeros.js";
 export const idioma = document.documentElement.lang === "ca" ? "ca" : "es";
 export const locale = idioma === "ca" ? "ca-ES" : "es-ES";
 export const euros = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", useGrouping: "always" });
@@ -8,7 +9,7 @@ export const numero = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }
 export function importe(id, vacio = 0) {
   const texto = document.getElementById(id).value.trim();
   if (texto === "") return vacio;
-  const valor = Number(texto);
+  const valor = leerNumero(texto);
   return Number.isFinite(valor) && valor >= 0 && valor <= 10_000_000 ? valor : null;
 }
 

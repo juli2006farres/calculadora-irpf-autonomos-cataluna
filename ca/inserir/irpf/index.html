@@ -6,7 +6,7 @@
   <title>Calculadora d'IRPF d'autònoms per comunitat autònoma</title>
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="../../../estilos.css?v=ebf0d80fc9">
+  <link rel="stylesheet" href="../../../estilos.css?v=3079577d81">
 </head>
 <body class="widget">
 <main>
@@ -44,19 +44,19 @@
       </div>
       <div>
         <label for="ingresos">Ingressos anuals (€)<span class="ayuda" id="ayuda-ingresos">El que has facturat durant l'any, sense IVA.</span></label>
-        <input id="ingresos" name="ingresos" type="number" inputmode="decimal" min="0" step="0.01" value="40000">
+        <input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" value="40000">
       </div>
       <div>
         <label for="gastos">Despeses deduïbles (€)<span class="ayuda" id="ayuda-gastos">Sense comptar les quotes d'autònom.</span></label>
-        <input id="gastos" name="gastos" type="number" inputmode="decimal" min="0" step="0.01" value="5000">
+        <input id="gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" value="5000">
       </div>
       <div>
         <label for="cuotas">Quotes d'autònom pagades (€)<span class="ayuda" id="ayuda-cuotas">Total de l'any a la Seguretat Social.</span></label>
-        <input id="cuotas" name="cuotas" type="number" inputmode="decimal" min="0" step="0.01" value="4000">
+        <input id="cuotas" name="cuotas" type="text" inputmode="decimal" autocomplete="off" value="4000">
       </div>
       <div>
         <label for="pagos">Retencions i pagaments a compte (€)<span class="ayuda" id="ayuda-pagos">El que ja has avançat a Hisenda durant l'any.</span></label>
-        <input id="pagos" name="pagos" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
       <div>
         <label for="modalidad">Estimació<span class="ayuda">La que fas servir a l'IRPF. La més habitual és la simplificada.</span></label>
@@ -79,11 +79,11 @@
       <div class="rejilla" style="margin-top:12px">
       <div>
         <label for="hijos">Descendents que donen dret al mínim<span class="ayuda" id="ayuda-hijos">En general, menors de 25 anys que conviuen amb tu.</span></label>
-        <input id="hijos" name="hijos" type="number" inputmode="decimal" min="0" step="0.01" value="0" step="1" max="20">
+        <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       <div>
         <label for="menores3">D'aquests, menors de 3 anys<span class="ayuda" id="ayuda-menores3">Compta'ls també a la casella anterior.</span></label>
-        <input id="menores3" name="menores3" type="number" inputmode="decimal" min="0" step="0.01" value="0" step="1" max="20">
+        <input id="menores3" name="menores3" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       </div>
       <div class="casilla">

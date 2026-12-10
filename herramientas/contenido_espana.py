@@ -82,8 +82,8 @@ def formulario_irpf(lang):
     <details>
       <summary>{hijos_t}</summary>
       <div class="rejilla" style="margin-top:12px">
-{campo("hijos", hijos, hijos_a, "0", ' step="1" max="20"')}
-{campo("menores3", men, men_a, "0", ' step="1" max="20"')}
+{campo("hijos", hijos, hijos_a, "0", modo="numeric")}
+{campo("menores3", men, men_a, "0", modo="numeric")}
       </div>
       <div class="casilla">
         <input id="compartido" name="compartido" type="checkbox">

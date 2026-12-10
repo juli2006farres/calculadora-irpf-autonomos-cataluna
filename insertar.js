@@ -2,8 +2,8 @@
 // elegida, y copia el código. El código solo lleva un iframe y un enlace: nada se ejecuta en la otra web.
 const idioma = document.documentElement.lang === "ca" ? "ca" : "es";
 const TEXTOS = {
-  es: { pie: (enlace, titulo) => `Calculadora: <a href="${enlace}">${titulo}</a>, de Calculadoras para autónomos.`, copiado: "Código copiado. Pégalo en tu web.", manual: "Selecciona el código y cópialo con Ctrl+C (o mantén pulsado en el móvil)." },
-  ca: { pie: (enlace, titulo) => `Calculadora: <a href="${enlace}">${titulo}</a>, de Calculadores per a autònoms.`, copiado: "Codi copiat. Enganxa'l al teu web.", manual: "Selecciona el codi i copia'l amb Ctrl+C (o mantén premut al mòbil)." },
+  es: { pie: (enlace, titulo) => `Calculadora: <a href="${enlace}" rel="nofollow">${titulo}</a>, de Calculadoras para autónomos.`, copiado: "Código copiado. Pégalo en tu web.", manual: "Selecciona el código y cópialo con Ctrl+C (o mantén pulsado en el móvil)." },
+  ca: { pie: (enlace, titulo) => `Calculadora: <a href="${enlace}" rel="nofollow">${titulo}</a>, de Calculadores per a autònoms.`, copiado: "Codi copiat. Enganxa'l al teu web.", manual: "Selecciona el codi i copia'l amb Ctrl+C (o mantén premut al mòbil)." },
 };
 const t = TEXTOS[idioma];
 const radios = [...document.querySelectorAll('input[name="widget"]')];

@@ -1,0 +1,58 @@
+name: Análisis de seguridad (ZAP)
+
+# Se lanza a mano desde la pestaña Actions («Run workflow»). Usa las acciones oficiales de ZAP:
+# - pasivo: recorre la web publicada como un visitante, sin atacarla;
+# - activo: lanza los ataques contra una copia de la web servida dentro de este mismo servidor de
+#   GitHub, nunca contra GitHub Pages, que es compartido. La web es estática: la copia es idéntica.
+# Los informes salen en el resumen de cada ejecución. No se abren issues.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pasivo:
+    name: Pasivo (web publicada)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZAP Baseline
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: https://calculadorasautonomos.es/
+          cmd_options: "-a -j"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-pasivo
+      - name: Resumen
+        if: always()
+        run: |
+          echo "# ZAP pasivo: web publicada" >> "$GITHUB_STEP_SUMMARY"
+          cat report_md.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Sin informe." >> "$GITHUB_STEP_SUMMARY"
+
+  activo:
+    name: Activo (copia local)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Servir la copia de la web
+        run: |
+          nohup python3 -m http.server 8080 --bind 127.0.0.1 > servidor.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/ > /dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/ > /dev/null
+      - name: ZAP Full Scan
+        uses: zaproxy/action-full-scan@v0.13.0
+        with:
+          target: http://127.0.0.1:8080/
+          cmd_options: "-a -j -m 3 -T 45"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-activo
+      - name: Resumen
+        if: always()
+        run: |
+          echo "# ZAP activo: copia local" >> "$GITHUB_STEP_SUMMARY"
+          cat report_md.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Sin informe." >> "$GITHUB_STEP_SUMMARY"

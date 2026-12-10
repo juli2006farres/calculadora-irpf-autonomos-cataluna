@@ -162,15 +162,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2968.58,
+     "irpf": 2968.57,
      "tipo_medio": 15.22,
-     "neto_anual": 18707.94,
+     "neto_anual": 18707.95,
      "neto_mensual": 1559,
      "puesto": 10,
      "mas_barata": "extremadura",
@@ -202,7 +202,7 @@
      "neto_mensual": 2956.1,
      "puesto": 10,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -367,15 +367,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2989.57,
+     "irpf": 2989.56,
      "tipo_medio": 15.32,
-     "neto_anual": 18686.95,
+     "neto_anual": 18686.96,
      "neto_mensual": 1557.25,
      "puesto": 12,
      "mas_barata": "extremadura",
@@ -407,7 +407,7 @@
      "neto_mensual": 2959.76,
      "puesto": 9,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -561,16 +561,16 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2956.71,
+     "irpf": 2956.7,
      "tipo_medio": 15.16,
-     "neto_anual": 18719.81,
-     "neto_mensual": 1559.98,
+     "neto_anual": 18719.82,
+     "neto_mensual": 1559.99,
      "puesto": 9,
      "mas_barata": "extremadura",
      "irpf_mas_barata": 2725.55,
@@ -601,7 +601,7 @@
      "neto_mensual": 2952.17,
      "puesto": 11,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -765,23 +765,23 @@
      "ingresos": 20000,
      "gastos": 3000,
      "cuota_mensual": 299.56,
-     "irpf": 1251.69,
+     "irpf": 1251.68,
      "tipo_medio": 10.37,
-     "neto_anual": 12153.59,
+     "neto_anual": 12153.6,
      "neto_mensual": 1012.8,
      "puesto": 15,
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 3018.08,
+     "irpf": 3018.07,
      "tipo_medio": 15.47,
-     "neto_anual": 18658.44,
+     "neto_anual": 18658.45,
      "neto_mensual": 1554.87,
      "puesto": 14,
      "mas_barata": "extremadura",
@@ -813,7 +813,7 @@
      "neto_mensual": 2950.18,
      "puesto": 13,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -963,15 +963,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2900.02,
+     "irpf": 2900.01,
      "tipo_medio": 14.87,
-     "neto_anual": 18776.5,
+     "neto_anual": 18776.51,
      "neto_mensual": 1564.71,
      "puesto": 6,
      "mas_barata": "extremadura",
@@ -1003,7 +1003,7 @@
      "neto_mensual": 2973.63,
      "puesto": 5,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1120,15 +1120,15 @@
      "ingresos": 20000,
      "gastos": 3000,
      "cuota_mensual": 299.56,
-     "irpf": 1172.66,
+     "irpf": 1172.65,
      "tipo_medio": 9.72,
-     "neto_anual": 12232.62,
+     "neto_anual": 12232.63,
      "neto_mensual": 1019.39,
      "puesto": 6,
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
@@ -1168,7 +1168,7 @@
      "neto_mensual": 2975.97,
      "puesto": 4,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1268,15 +1268,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 3005.13,
+     "irpf": 3005.12,
      "tipo_medio": 15.4,
-     "neto_anual": 18671.39,
+     "neto_anual": 18671.4,
      "neto_mensual": 1555.95,
      "puesto": 13,
      "mas_barata": "extremadura",
@@ -1308,7 +1308,7 @@
      "neto_mensual": 2950.81,
      "puesto": 12,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1415,16 +1415,16 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2970.63,
+     "irpf": 2970.62,
      "tipo_medio": 15.23,
-     "neto_anual": 18705.89,
-     "neto_mensual": 1558.82,
+     "neto_anual": 18705.9,
+     "neto_mensual": 1558.83,
      "puesto": 11,
      "mas_barata": "extremadura",
      "irpf_mas_barata": 2725.55,
@@ -1455,7 +1455,7 @@
      "neto_mensual": 2966.18,
      "puesto": 7,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1616,7 +1616,7 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
@@ -1656,7 +1656,7 @@
      "neto_mensual": 2931.72,
      "puesto": 15,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1837,7 +1837,7 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
@@ -1857,9 +1857,9 @@
      "ingresos": 40000,
      "gastos": 5000,
      "cuota_mensual": 427.21,
-     "irpf": 4988.87,
+     "irpf": 4988.86,
      "tipo_medio": 18.56,
-     "neto_anual": 24884.61,
+     "neto_anual": 24884.62,
      "neto_mensual": 2073.72,
      "puesto": 4,
      "mas_barata": "madrid",
@@ -1877,7 +1877,7 @@
      "neto_mensual": 2933.01,
      "puesto": 14,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -1991,15 +1991,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2910.23,
+     "irpf": 2910.22,
      "tipo_medio": 14.92,
-     "neto_anual": 18766.29,
+     "neto_anual": 18766.3,
      "neto_mensual": 1563.86,
      "puesto": 7,
      "mas_barata": "extremadura",
@@ -2031,7 +2031,7 @@
      "neto_mensual": 2963.16,
      "puesto": 8,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -2164,7 +2164,7 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
@@ -2204,7 +2204,7 @@
      "neto_mensual": 2989.26,
      "puesto": 2,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -2324,23 +2324,23 @@
      "ingresos": 20000,
      "gastos": 3000,
      "cuota_mensual": 299.56,
-     "irpf": 1138.09,
+     "irpf": 1138.08,
      "tipo_medio": 9.43,
-     "neto_anual": 12267.19,
+     "neto_anual": 12267.2,
      "neto_mensual": 1022.27,
      "puesto": 2,
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2800.32,
+     "irpf": 2800.31,
      "tipo_medio": 14.35,
-     "neto_anual": 18876.2,
+     "neto_anual": 18876.21,
      "neto_mensual": 1573.02,
      "puesto": 2,
      "mas_barata": "extremadura",
@@ -2366,13 +2366,13 @@
      "ingresos": 60000,
      "gastos": 8000,
      "cuota_mensual": 504.41,
-     "irpf": 9912.54,
+     "irpf": 9912.53,
      "tipo_medio": 23.08,
-     "neto_anual": 36034.54,
+     "neto_anual": 36034.55,
      "neto_mensual": 3002.88,
      "puesto": 1,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -2479,15 +2479,15 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
      "gastos": 4000,
      "cuota_mensual": 360.29,
-     "irpf": 2948.66,
+     "irpf": 2948.65,
      "tipo_medio": 15.11,
-     "neto_anual": 18727.86,
+     "neto_anual": 18727.87,
      "neto_mensual": 1560.66,
      "puesto": 8,
      "mas_barata": "extremadura",
@@ -2519,7 +2519,7 @@
      "neto_mensual": 2976.5,
      "puesto": 3,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }
@@ -2758,7 +2758,7 @@
      "mas_barata": "extremadura",
      "irpf_mas_barata": 1123.79,
      "mas_cara": "baleares",
-     "irpf_mas_cara": 1251.69
+     "irpf_mas_cara": 1251.68
     },
     {
      "ingresos": 30000,
@@ -2778,9 +2778,9 @@
      "ingresos": 40000,
      "gastos": 5000,
      "cuota_mensual": 427.21,
-     "irpf": 4990.56,
+     "irpf": 4990.55,
      "tipo_medio": 18.56,
-     "neto_anual": 24882.92,
+     "neto_anual": 24882.93,
      "neto_mensual": 2073.58,
      "puesto": 5,
      "mas_barata": "madrid",
@@ -2798,7 +2798,7 @@
      "neto_mensual": 2970.49,
      "puesto": 6,
      "mas_barata": "madrid",
-     "irpf_mas_barata": 9912.54,
+     "irpf_mas_barata": 9912.53,
      "mas_cara": "cataluna",
      "irpf_mas_cara": 10766.41
     }

@@ -15,6 +15,8 @@ const TEXTOS = {
     explica: (iva, ret) =>
       `El IVA (${iva}) lo ingresas a Hacienda en el modelo 303. La retención (${ret}) la ingresa tu cliente a Hacienda como adelanto de tu IRPF.`,
     sinRet: (iva) => `El IVA (${iva}) lo ingresas a Hacienda en el modelo 303.`,
+    inexacto: (pedido, total) =>
+      `Con estos tipos ninguna base da exactamente ${pedido}, porque cada importe se redondea al céntimo por separado. La más próxima da ${total}.`,
   },
   ca: {
     error: "Revisa l'import: ha de ser un nombre positiu.",
@@ -28,6 +30,8 @@ const TEXTOS = {
     explica: (iva, ret) =>
       `L'IVA (${iva}) l'ingresses a Hisenda amb el model 303. La retenció (${ret}) la ingressa el teu client a Hisenda com a avançament del teu IRPF.`,
     sinRet: (iva) => `L'IVA (${iva}) l'ingresses a Hisenda amb el model 303.`,
+    inexacto: (pedido, total) =>
+      `Amb aquests tipus cap base dona exactament ${pedido}, perquè cada import s'arrodoneix al cèntim per separat. La més propera dona ${total}.`,
   },
 };
 const t = TEXTOS[idioma];
@@ -51,6 +55,9 @@ function calcular() {
     total(t.total, euros.format(r.total), t.nota(euros.format(r.base))),
     tabla(filas),
     elemento("p", explicacion, "nota"),
+    ...(modo === "cobrar" && Math.round(r.total * 100) !== Math.round(cantidad * 100)
+      ? [elemento("p", t.inexacto(euros.format(cantidad), euros.format(r.total)), "nota")]
+      : []),
   );
 }
 

@@ -16,7 +16,13 @@ export const FUENTES_MODELO130 = [
     "Instrucciones del modelo 130 (AEAT): https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html",
     "Real Decreto-ley 43/2026, art. 2 (en el cuarto trimestre de 2026, difícil justificación al 10 %, máximo 3.000 €): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701",
 ];
-const aCentimos = (valor) => Math.round(valor * 100) / 100;
+// Redondeo al céntimo con los medios céntimos lejos del cero, como se redondean los importes fiscales.
+// toPrecision(15) quita el ruido de los decimales del ordenador: 14.317,30 × 15 % da 2.147,594999…
+// y debe redondear a 2.147,60, no a 2.147,59.
+const aCentimos = (valor) => {
+    const redondeado = Math.round(Math.abs(Number((valor * 100).toPrecision(15)))) / 100;
+    return valor < 0 && redondeado !== 0 ? -redondeado : redondeado;
+};
 // Minoración del art. 110.3.c según el rendimiento neto de actividades del año anterior.
 // Devuelve el importe por trimestre. null significa "más de 12.000 € o no aplica".
 export function minoracionPorRendimiento(rendimientoAnterior) {
@@ -46,7 +52,7 @@ export function calcularModelo130({ trimestres, modalidad, minoracion, }) {
         ingresos += t.ingresos;
         gastos += t.gastos;
         retenciones += t.retenciones;
-        const previo = ingresos - gastos;
+        const previo = aCentimos(ingresos - gastos);
         const dificil = modalidad === "directa_simplificada" && previo > 0
             ? aCentimos(indice === 3
                 ? Math.min((previo * PORCENTAJE_DIFICIL_4T) / 100, LIMITE_DIFICIL_4T)

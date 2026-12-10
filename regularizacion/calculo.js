@@ -3,11 +3,17 @@
 // si pagaste menos que la cuota mínima de ese tramo, pagas la diferencia; si pagaste más que la máxima,
 // te devuelve el exceso; si estás entre las dos, no cambia nada. Calcula el caso de una cuota igual
 // todos los meses de alta, sin tarifa plana (que no se regulariza: art. 38 ter.6 de la Ley 20/2007).
-import { buscarTramo, DIAS_2026, promedioMensual, TIPO_TOTAL } from "../cuota/calculo.js";
-import { DEDUCCION_GASTOS_GENERICOS, TRAMOS_CUOTA_2026 } from "../cuota/tablas.js";
+import { buscarTramo, deduccionGenericos, DIAS_2026, promedioMensual, TIPO_TOTAL } from "../cuota/calculo.js";
+import { TRAMOS_CUOTA_2026 } from "../cuota/tablas.js";
 import { TABLAS } from "../irpf/tablas.js";
 
-const aCentimos = (valor) => Math.round(valor * 100) / 100;
+// Redondeo al céntimo con los medios céntimos lejos del cero, como se redondean los importes fiscales.
+// toPrecision(15) quita el ruido de los decimales del ordenador: 14.317,30 × 15 % da 2.147,594999…
+// y debe redondear a 2.147,60, no a 2.147,59.
+const aCentimos = (valor) => {
+  const redondeado = Math.round(Math.abs(Number((valor * 100).toPrecision(15)))) / 100;
+  return valor < 0 && redondeado !== 0 ? -redondeado : redondeado;
+};
 const cuotaDe = (base) => aCentimos((base * TIPO_TOTAL) / 100);
 
 // Cuotas posibles en 2026: la de la base mínima del primer tramo y la de la base máxima del último.
@@ -24,16 +30,16 @@ export function calcularRegularizacion({ ingresos, gastos, cuotaMensual, meses, 
   const cuotasPagadas = aCentimos(cuotaMensual * meses);
   // Rendimiento neto del IRPF de 2026: en simplificada se restan los gastos de difícil justificación,
   // que en 2026 son el 10 % con un máximo de 3.000 € (Real Decreto-ley 43/2026).
-  const previo = ingresos - gastos - cuotasPagadas;
+  const previo = aCentimos(ingresos - gastos - cuotasPagadas);
   const { porcentajeGastosDificilJustificacion: porcentaje, limiteGastosDificilJustificacion: limite } = TABLAS[2026];
   const aplicaDificil = modalidad === "directa_simplificada" && !cumpleRequisitosArt32;
-  const dificil = aplicaDificil && previo > 0 ? Math.min((previo * porcentaje) / 100, limite) : 0;
-  const rendimientoNeto = previo - dificil;
+  const dificil = aplicaDificil && previo > 0 ? aCentimos(Math.min((previo * porcentaje) / 100, limite)) : 0;
+  const rendimientoNeto = aCentimos(previo - dificil);
   // Rendimiento computable (art. 308.1.c LGSS): el neto más las cuotas pagadas, menos el 7 % de gastos
   // genéricos. Su promedio mensual se calcula dividiendo entre los días de alta y multiplicando por 30
   // (art. 46.2, regla 2.ª, del Reglamento general de cotización, RD 2064/1995).
-  const computable = rendimientoNeto + cuotasPagadas;
-  const deduccion = Math.max((computable * DEDUCCION_GASTOS_GENERICOS) / 100, 0);
+  const computable = aCentimos(rendimientoNeto + cuotasPagadas);
+  const deduccion = deduccionGenericos(computable);
   const dias = diasDeAlta(meses);
   const mensual = Math.max(promedioMensual(computable - deduccion, dias), 0);
   const tramo = buscarTramo(mensual);

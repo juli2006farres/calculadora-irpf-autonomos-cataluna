@@ -9,7 +9,13 @@ export const FUENTES_MODELO303 = [
     "Instrucciones del modelo 303 (AEAT): https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2025.html",
     "Ley 37/1992 del IVA, artículos 90 y 91 (BOE): https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a90",
 ];
-const aCentimos = (valor) => Math.round(valor * 100) / 100;
+// Redondeo al céntimo con los medios céntimos lejos del cero, como se redondean los importes fiscales.
+// toPrecision(15) quita el ruido de los decimales del ordenador: 14.317,30 × 15 % da 2.147,594999…
+// y debe redondear a 2.147,60, no a 2.147,59.
+const aCentimos = (valor) => {
+    const redondeado = Math.round(Math.abs(Number((valor * 100).toPrecision(15)))) / 100;
+    return valor < 0 && redondeado !== 0 ? -redondeado : redondeado;
+};
 function cuotas(bases) {
     return TIPOS_IVA_303.map((tipo) => ({ tipo, base: aCentimos(bases[tipo]), cuota: aCentimos((bases[tipo] * tipo) / 100) }));
 }

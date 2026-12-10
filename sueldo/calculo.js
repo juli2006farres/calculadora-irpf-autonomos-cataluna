@@ -3,7 +3,13 @@
 import { calcularCuota } from "../cuota/calculo.js";
 import { calcularIrpf } from "../irpf/calculo.js";
 
-const aCentimos = (valor) => Math.round(valor * 100) / 100;
+// Redondeo al céntimo con los medios céntimos lejos del cero, como se redondean los importes fiscales.
+// toPrecision(15) quita el ruido de los decimales del ordenador: 14.317,30 × 15 % da 2.147,594999…
+// y debe redondear a 2.147,60, no a 2.147,59.
+const aCentimos = (valor) => {
+  const redondeado = Math.round(Math.abs(Number((valor * 100).toPrecision(15)))) / 100;
+  return valor < 0 && redondeado !== 0 ? -redondeado : redondeado;
+};
 
 // cuotaMensual: null para usar la cuota mínima del tramo que corresponde.
 export function calcularSueldoNeto({ ingresos, gastos, cuotaMensual, modalidad, cumpleRequisitosArt32, inicioActividad, comunidad = "cataluna" }) {

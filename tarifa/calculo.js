@@ -1,10 +1,15 @@
 // Tarifa plana de autónomos (cuota reducida por inicio de actividad, art. 38 ter de la Ley 20/2007).
 // Compara la cuota reducida con la cuota normal de tu tramo, que calcula el módulo verificado de la cuota.
-import { calcularCuota } from "../cuota/calculo.js";
-import { DEDUCCION_GASTOS_GENERICOS } from "../cuota/tablas.js";
+import { calcularCuota, deduccionGenericos } from "../cuota/calculo.js";
 import { TABLAS } from "../irpf/tablas.js";
 
-const aCentimos = (valor) => Math.round(valor * 100) / 100;
+// Redondeo al céntimo con los medios céntimos lejos del cero, como se redondean los importes fiscales.
+// toPrecision(15) quita el ruido de los decimales del ordenador: 14.317,30 × 15 % da 2.147,594999…
+// y debe redondear a 2.147,60, no a 2.147,59.
+const aCentimos = (valor) => {
+  const redondeado = Math.round(Math.abs(Number((valor * 100).toPrecision(15)))) / 100;
+  return valor < 0 && redondeado !== 0 ? -redondeado : redondeado;
+};
 
 // Importe en 2026 según la guía de la Seguridad Social: 80 € de cuota reducida más la
 // cotización del Mecanismo de Equidad Intergeneracional (0,9 %), 88,64 € en total.
@@ -30,12 +35,12 @@ export const CUOTA_ESPECIAL_PRORROGA_2023_2025 = 160;
 // 3.000 € según el Real Decreto-ley 43/2026) se calculan con ella.
 export function rendimientoParaSmi({ ingresos, gastos, modalidad, cumpleRequisitosArt32 }) {
   const cuotasTarifa = TARIFA_PLANA_2026.total * 12;
-  const previo = ingresos - gastos - cuotasTarifa;
+  const previo = aCentimos(ingresos - gastos - cuotasTarifa);
   const aplicaDificil = modalidad === "directa_simplificada" && !cumpleRequisitosArt32;
   const { porcentajeGastosDificilJustificacion: porcentaje, limiteGastosDificilJustificacion: limite } = TABLAS[2026];
-  const dificil = aplicaDificil && previo > 0 ? Math.min((previo * porcentaje) / 100, limite) : 0;
-  const computable = ingresos - gastos - dificil;
-  return aCentimos(Math.max((computable * (100 - DEDUCCION_GASTOS_GENERICOS)) / 100, 0));
+  const dificil = aplicaDificil && previo > 0 ? aCentimos(Math.min((previo * porcentaje) / 100, limite)) : 0;
+  const computable = aCentimos(ingresos - gastos - dificil);
+  return Math.max(aCentimos(computable - deduccionGenericos(computable)), 0);
 }
 
 export function calcularTarifaPlana({ ingresos, gastos, modalidad, cumpleRequisitosArt32, especial = false }) {

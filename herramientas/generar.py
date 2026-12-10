@@ -479,6 +479,11 @@ def pagina_transparencia(lang):
   <link rel="alternate" hreflang="es" href="{es}">
   <link rel="alternate" hreflang="ca" href="{ca}">
   <link rel="alternate" hreflang="x-default" href="{es}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{html.escape(h1)}">
+  <meta property="og:description" content="{html.escape(entradilla)}">
+  <meta property="og:url" content="{BASE + ruta}">
+  <meta property="og:locale" content="{T[lang]["locale"]}">{meta_imagen(lang, "transparencia", h1) or meta_imagen(lang, "irpf", h1)}
   <link rel="icon" href="{ICONO}">
   {migas_ld(lang, "transparencia")}{CONTADOR}
   <link rel="stylesheet" href="{raiz}estilos.css?v={VERSION_CSS}">
@@ -684,6 +689,24 @@ def actualizar_existente(lang, clave):
         1,
     ) if '"dateModified"' not in t else t
     t = sustituir(t, r'<footer class="pie">.*?</footer>', pie(lang, clave), archivo)
+    # Las preguntas de los datos estructurados tienen que ser las que se ven en la página (Google lo exige).
+    seccion = re.search(r'<section class="tarjeta faq">\s*<h2>.*?</h2>(.*?)</section>', t, re.S)
+    if not seccion:
+        raise SystemExit(f"No se encontraron las preguntas frecuentes en {archivo}")
+    preguntas = [
+        {"@type": "Question", "name": texto_plano(q).strip(),
+         "acceptedAnswer": {"@type": "Answer", "text": " ".join(texto_plano(a).split())}}
+        for q, a in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", seccion.group(1), re.S)
+    ]
+    bloque_ld = re.search(r'(<script type="application/ld\+json">\s*)(\{.*?"FAQPage".*?\})(\s*</script>)', t, re.S)
+    if not bloque_ld or not preguntas:
+        raise SystemExit(f"No se encontraron los datos estructurados de las preguntas en {archivo}")
+    datos = json.loads(bloque_ld.group(2))
+    for nodo in datos["@graph"]:
+        if nodo.get("@type") == "FAQPage":
+            nodo["mainEntity"] = preguntas
+    nuevo_ld = json.dumps(datos, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+    t = t[:bloque_ld.start(2)] + nuevo_ld + t[bloque_ld.end(2):]
     t = re.sub(r'\n  <meta (?:property="og:(?:site_name|image[^"]*)"|name="twitter:card") content="[^"]*">', "", t)
     titulo = re.search(r'<meta property="og:title" content="(.*?)">', t).group(1)
     t = sustituir(t, r'<meta property="og:locale" content="[^"]*">', re.search(r'<meta property="og:locale" content="[^"]*">', t).group(0) + meta_imagen(lang, clave, html.unescape(titulo)), archivo)
@@ -934,6 +957,62 @@ def sitemap():
     (WEB / "sitemap.xml").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Página de error 404
+# GitHub Pages la sirve para cualquier dirección que no existe, a cualquier profundidad: los enlaces son absolutos.
+PAGINAS_404 = {
+    "es": {"irpf_es": "IRPF de autónomos por comunidad", "irpf": "IRPF de autónomos en Cataluña", "sueldo": "Sueldo neto de autónomo",
+           "cuota": "Cuota de autónomos 2026", "factura": "Factura con IVA e IRPF", "m303": "Modelo 303 (IVA trimestral)",
+           "m130": "Modelo 130 (pago trimestral del IRPF)", "iva": "Calculadora de IVA"},
+    "ca": {"irpf_es": "IRPF d'autònoms per comunitat", "irpf": "IRPF d'autònoms a Catalunya", "sueldo": "Sou net d'autònom",
+           "cuota": "Quota d'autònoms 2026", "factura": "Factura amb IVA i IRPF", "m303": "Model 303 (IVA trimestral)",
+           "m130": "Model 130 (pagament trimestral de l'IRPF)", "iva": "Calculadora d'IVA"},
+}
+
+
+def pagina_404():
+    def bloque(lang):
+        enlaces = "\n".join(f'      <li><a href="/{RUTAS[k][lang]}">{nombre}</a></li>' for k, nombre in PAGINAS_404[lang].items())
+        textos = {
+            "es": ("Esta página no existe", "Puede que la dirección esté mal escrita o que la página haya cambiado de sitio. Estas son las calculadoras más usadas:"),
+            "ca": ("Aquesta pàgina no existeix", "Potser l'adreça està mal escrita o la pàgina ha canviat de lloc. Aquestes són les calculadores més utilitzades:"),
+        }[lang]
+        return f"""  <section class="tarjeta" lang="{lang}">
+    <h2>{textos[0]}</h2>
+    <p>{textos[1]}</p>
+    <ul>
+{enlaces}
+    </ul>
+  </section>"""
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · {T["es"]["marca"]}</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{ICONO}">
+  <link rel="stylesheet" href="/estilos.css?v={VERSION_CSS}">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="{T["es"]["marca"]}"><span class="logo" aria-hidden="true">€</span><span class="marca-texto">{T["es"]["marca"]}</span></a>
+  </div>
+</header>
+<section class="heroe">
+  <div class="contenedor">
+    <h1>Error 404</h1>
+  </div>
+</section>
+<main class="contenedor">
+{bloque("es")}
+{bloque("ca")}
+</main>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent))
     from contenido_comunidades import PADRE_COMUNIDADES, RUTAS_COMUNIDADES
@@ -982,5 +1061,6 @@ if __name__ == "__main__":
             archivo.write_bytes(calendario_ics(lang, BASE + carpeta).encode("utf-8"))
         elif archivo.exists():
             archivo.unlink()
+    (WEB / "404.html").write_text(pagina_404(), encoding="utf-8")
     sitemap()
     llms_txt(PAGINAS)

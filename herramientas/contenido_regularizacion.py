@@ -88,7 +88,7 @@ REGULARIZACION_CA = {
     "entradilla": "Durant l'any pagues una quota provisional. Quan Hisenda comunica els teus rendiments reals, la Seguretat Social la compara amb la del teu tram: calcula si et retornaran diners o hauràs de pagar la diferència.",
     "faq": [
         ("Què és la regularització de la quota d'autònoms?",
-         f'Des del 2023, els autònoms coticen segons els seus rendiments reals. Durant l\'any pagues una quota provisional segons el que preveus guanyar, i quan Hisenda comunica a la Seguretat Social els teus rendiments de l\'any, es compara el que vas pagar amb la quota del tram que et correspon, segons l\'<a href="{BOE_LGSS_308}">article 308.1.c de la Llei general de la Seguretat Social</a>.'),
+         f'Des del 2023, els autònoms cotitzen segons els seus rendiments reals. Durant l\'any pagues una quota provisional segons el que preveus guanyar, i quan Hisenda comunica a la Seguretat Social els teus rendiments de l\'any, es compara el que vas pagar amb la quota del tram que et correspon, segons l\'<a href="{BOE_LGSS_308}">article 308.1.c de la Llei general de la Seguretat Social</a>.'),
         ("Quan em retornen o he de pagar?",
          "Si vas pagar menys que la quota mínima del teu tram real, pagues la diferència fins a l'últim dia del mes següent a la notificació, sense recàrrec ni interessos. Si vas pagar més que la quota màxima del teu tram real, la Seguretat Social et retorna l'excés d'ofici, sense interessos, abans del 30 d'abril de l'any següent a aquell en què Hisenda li va comunicar els teus rendiments. Si la teva quota és entre la mínima i la màxima del tram, no canvia res."),
         ("Quin rendiment fa servir la Seguretat Social?",

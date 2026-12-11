@@ -65,24 +65,33 @@ def main():
     rutas = dict(generar.RUTAS)
     rutas.update(RUTAS_COMUNIDADES)
     hechas = 0
-    with tempfile.TemporaryDirectory() as tmp:
+    # Edge puede tardar en soltar los archivos de su perfil: si no se pueden borrar, se dejan.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for clave, por_idioma in rutas.items():
             if clave == "transparencia":
                 continue
             icono = generar.ICONOS[PADRE_COMUNIDADES.get(clave, clave)]
             for lang, ruta in por_idioma.items():
                 pagina = WEB / ruta / "index.html"
-                h1 = re.search(r"<h1>(.*?)</h1>", pagina.read_text(encoding="utf-8"), re.S)
-                titulo = html.escape(html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip())
+                texto = pagina.read_text(encoding="utf-8")
+                # Las portadas se comparten como la web entera: su imagen lleva el título de la vista previa
+                # (og:title), no el h1 de la calculadora de Cataluña que muestran.
+                if ruta in ("", "ca/"):
+                    origen_titulo = re.search(r'<meta property="og:title" content="(.*?)">', texto).group(1)
+                else:
+                    origen_titulo = re.search(r"<h1>(.*?)</h1>", texto, re.S).group(1)
+                titulo = html.escape(html.unescape(re.sub(r"<[^>]+>", "", origen_titulo)).strip())
                 documento = PLANTILLA.format(
                     marca=generar.T[lang]["marca"], titulo=titulo,
                     chips="".join(f"<span>✓ {c}</span>" for c in CHIPS[lang]), icono=icono,
                 )
-                origen = Path(tmp) / "tarjeta.html"
+                # Un archivo y un perfil distintos por página: si Edge pasa la captura a un proceso que aún
+                # está abierto, no puede confundirla con la tarjeta de otra página.
+                origen = Path(tmp) / nombre_imagen(ruta, ".html")
                 origen.write_text(documento, encoding="utf-8")
                 destino = SALIDA / nombre_imagen(ruta)
                 subprocess.run(
-                    [str(EDGE), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                    [str(EDGE), "--headless=new", f"--user-data-dir={Path(tmp) / nombre_imagen(ruta, '')}", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                      "--window-size=1200,630", f"--screenshot={destino}", origen.as_uri()],
                     check=True, capture_output=True, timeout=60,
                 )

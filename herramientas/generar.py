@@ -515,11 +515,15 @@ def meta_imagen(lang, clave, titulo):
     """Etiquetas de la imagen que se ve al compartir el enlace (la crea herramientas/imagenes.py)."""
     ruta = RUTAS[clave][lang]
     nombre = (ruta.strip("/").replace("/", "-") or "inicio") + ".jpg"
-    if not (WEB / "compartir" / nombre).exists():
+    archivo = WEB / "compartir" / nombre
+    if not archivo.exists():
         return ""
+    # La huella del archivo en la dirección hace que LinkedIn, WhatsApp, etc. vuelvan a descargar
+    # la imagen cuando cambia (si no, siguen mostrando la copia que guardaron).
+    version = hashlib.sha256(archivo.read_bytes()).hexdigest()[:8]
     return (
         f'\n  <meta property="og:site_name" content="{T[lang]["marca"]}">'
-        f'\n  <meta property="og:image" content="{BASE}compartir/{nombre}">'
+        f'\n  <meta property="og:image" content="{BASE}compartir/{nombre}?v={version}">'
         f'\n  <meta property="og:image:width" content="1200">'
         f'\n  <meta property="og:image:height" content="630">'
         f'\n  <meta property="og:image:alt" content="{html.escape(titulo)}">'

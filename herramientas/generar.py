@@ -132,15 +132,17 @@ REVISION = {
     "objetivo": ("2026-12-08", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "m130": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "m303": ("2026-11-27", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
-    "plantilla": ("2026-12-04", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
+    "plantilla": ("2026-12-15", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
     "irpf_es": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
     "calendario": ("2026-11-25", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
     "m130_2027": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "iva_anual": ("2026-11-27", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "rendimiento": ("2026-12-09", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "guia130": ("2026-12-09", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
-    "guia303": ("2026-12-09", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
+    "guia130": ("2026-12-15", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
+    "guia303": ("2026-12-15", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
 }
+# Fecha de publicación de los artículos que se han revisado después (si no está, la de REVISION).
+PUBLICADO = {"guia130": "2026-12-09", "guia303": "2026-12-09"}
 MESES = {
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
     "ca": ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
@@ -561,7 +563,7 @@ def pagina(p):
             "url": url,
             "mainEntityOfPage": url,
             "inLanguage": lang,
-            "datePublished": REVISION[clave][0],
+            "datePublished": PUBLICADO.get(clave, REVISION[clave][0]),
             "dateModified": REVISION[clave][0],
             "author": organizacion,
             "publisher": organizacion,
@@ -947,11 +949,13 @@ def sitemap():
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for clave in ORDEN + EXTRA_SITEMAP:
         es, ca = RUTAS[clave]["es"], RUTAS[clave]["ca"]
+        # La fecha general, o la de la página si se revisó después.
+        modificado = max(MODIFICADO, REVISION.get(clave, (MODIFICADO,))[0])
         for ruta in (es, ca):
             lineas += [
                 "  <url>",
                 f"    <loc>{BASE}{ruta}</loc>",
-                f"    <lastmod>{MODIFICADO}</lastmod>",
+                f"    <lastmod>{modificado}</lastmod>",
                 f'    <xhtml:link rel="alternate" hreflang="es" href="{BASE}{es}"/>',
                 f'    <xhtml:link rel="alternate" hreflang="ca" href="{BASE}{ca}"/>',
                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{es}"/>',

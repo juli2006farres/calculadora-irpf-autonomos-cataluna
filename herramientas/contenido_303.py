@@ -1,5 +1,6 @@
 """Páginas del modelo 303 y de la plantilla de factura, en castellano y en catalán."""
 from contenido import BOE_IVA, campo, seleccion
+from contenido_ampliacion import secciones
 from contenido_extra import PAGINAS as PAGINAS_ANTERIORES
 
 AEAT_303 = "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2025.html"
@@ -175,7 +176,9 @@ def cuerpo_plantilla(lang):
     <h3 class="subtitulo">{incluye}</h3>
     <ul class="lista">{items}</ul>{ejemplo}
     <p class="nota">{pregunta} <a href="{raiz}{ruta_factura}">{enlace}</a>.</p>
-  </section>"""
+  </section>
+
+  """ + "\n\n  ".join(secciones("plantilla", lang))
 
 
 PLANTILLA_ES = {
@@ -184,11 +187,11 @@ PLANTILLA_ES = {
     "script": None,
     "cuerpo": cuerpo_plantilla("es"),
     "titulo": "Plantilla de factura para autónomos gratis · Excel y Word 2026",
-    "descripcion": "Descarga gratis una plantilla de factura de autónomo en Excel y Word, con el IVA y la retención de IRPF calculados y todos los datos obligatorios.",
+    "descripcion": "Plantilla de factura de autónomo gratis en Excel y Word: IVA y retención calculados, cómo rellenarla y qué cambia si el cliente es particular o extranjero.",
     "og_titulo": "Plantilla de factura para autónomos (Excel y Word)",
     "og_descripcion": "Factura gratis lista para rellenar, con IVA y retención de IRPF.",
     "h1": "Plantilla de factura para autónomos en Excel y Word",
-    "entradilla": "Descarga gratis una factura lista para rellenar, con todos los datos que exige la ley. En el Excel, el IVA, la retención de IRPF y el total se calculan solos.",
+    "entradilla": "Descarga gratis una factura lista para rellenar, con todos los datos que exige la ley. En el Excel, el IVA, la retención de IRPF y el total se calculan solos. Abajo tienes cómo rellenarla y qué cambia si facturas a un particular o a una empresa de otro país.",
     "faq": [
         ("¿Qué datos tiene que llevar una factura de autónomo?",
          f'Número y serie correlativos, fecha de expedición, nombre o razón social, NIF y domicilio tuyos y del cliente, descripción de lo que facturas con el precio unitario sin IVA, el tipo de IVA y su cuota, y la fecha de la operación si es distinta, según el <a href="{BOE_FACTURACION}">artículo 6 del Reglamento de facturación</a>.'),
@@ -225,11 +228,11 @@ PLANTILLA_CA = {
     "script": None,
     "cuerpo": cuerpo_plantilla("ca"),
     "titulo": "Plantilla de factura per a autònoms gratis · Excel i Word 2026",
-    "descripcion": "Descarrega gratis una plantilla de factura d'autònom en Excel i Word, amb l'IVA i la retenció d'IRPF calculats i totes les dades obligatòries.",
+    "descripcion": "Plantilla de factura d'autònom gratis en Excel i Word: IVA i retenció calculats, com omplir-la i què canvia si el client és particular o d'un altre país.",
     "og_titulo": "Plantilla de factura per a autònoms (Excel i Word)",
     "og_descripcion": "Factura gratuïta llesta per omplir, amb IVA i retenció d'IRPF.",
     "h1": "Plantilla de factura per a autònoms en Excel i Word",
-    "entradilla": "Descarrega gratis una factura llesta per omplir, amb totes les dades que exigeix la llei. A l'Excel, l'IVA, la retenció d'IRPF i el total es calculen sols.",
+    "entradilla": "Descarrega gratis una factura llesta per omplir, amb totes les dades que exigeix la llei. A l'Excel, l'IVA, la retenció d'IRPF i el total es calculen sols. Més avall tens com omplir-la i què canvia si factures a un particular o a una empresa d'un altre país.",
     "faq": [
         ("Quines dades ha de portar una factura d'autònom?",
          f'Número i sèrie correlatius, data d\'expedició, nom o raó social, NIF i domicili teus i del client, descripció del que factures amb el preu unitari sense IVA, el tipus d\'IVA i la quota, i la data de l\'operació si és diferent, segons l\'<a href="{BOE_FACTURACION}">article 6 del Reglament de facturació</a>.'),

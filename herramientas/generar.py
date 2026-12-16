@@ -328,10 +328,18 @@ def migas_ld(lang, clave):
     return f'<script type="application/ld+json">\n  {texto}\n  </script>\n  '
 
 
+def ilustracion(clave):
+    """La ilustración de la cabecera: la del tipo de página, o la de su calculadora en las de cada comunidad."""
+    from ilustraciones import DIBUJOS, svg
+
+    return svg(clave if clave in DIBUJOS else PADRE.get(clave, clave))
+
+
 def heroe(lang, clave, h1, entradilla):
     chips = "".join(f"<li>{c}</li>" for c in T[lang]["chips"])
     return f"""<section class="heroe">
   <div class="contenedor">
+    {ilustracion(clave)}
     {migas(lang, clave)}{h1}
     {entradilla}
     <ul class="chips">{chips}</ul>
@@ -494,6 +502,7 @@ def pagina_transparencia(lang):
 {cabecera(lang, "transparencia")}
 <section class="heroe">
   <div class="contenedor">
+    {ilustracion("transparencia")}
     {migas(lang, "transparencia")}<h1>{h1}</h1>
     <p class="entradilla">{entradilla}</p>
   </div>
@@ -680,6 +689,8 @@ def actualizar_existente(lang, clave):
     """Actualiza menú, revisión, descripción y tarjetas de las páginas de IRPF y cuota, que no se generan."""
     archivo = WEB / RUTAS[clave][lang] / "index.html"
     t = archivo.read_text(encoding="utf-8")
+    # La ilustración se quita aquí y se vuelve a poner al final (las migas buscan el <h1> justo después del contenedor).
+    t = re.sub(r'<svg class="ilustracion".*?</svg>\s*', "", t, flags=re.S)
     t = sustituir(t, r'<header class="cabecera">.*?</header>', cabecera(lang, clave), archivo)
     t = sustituir(t, r'<section class="tarjeta">\s*<h2>(?:Más|Més) calculador(?:as|es).*?</section>', mas_calculadoras(lang, clave), archivo)
     t = re.sub(r'\n    <p class="actualizado">.*?</p>', "", t)
@@ -744,6 +755,9 @@ def actualizar_existente(lang, clave):
     t = re.sub(r'<section class="tarjeta patrocinio">.*?</section>\n\n  ', "", t, flags=re.S)
     if recomendacion(lang, clave):
         t = sustituir(t, r'<section class="tarjeta ia">', recomendacion(lang, clave) + '<section class="tarjeta ia">', archivo)
+    t, n = re.subn(r'(<section class="heroe">\s*<div class="contenedor">\n)', lambda m: m.group(1) + "    " + ilustracion(clave) + "\n", t, count=1)
+    if n != 1:
+        raise SystemExit(f"No se pudo poner la ilustración en {archivo}")
     archivo.write_text(t, encoding="utf-8")
 
 

@@ -381,6 +381,10 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
 .otras .icono { color: var(--acento); background: var(--resalte); border-color: transparent; }
 .otras a:hover .icono { background: var(--degradado); color: #fff; }
 .otras .icono svg { display: block; }
+.novedad { margin: -4px 0 14px; font-weight: 650; }
+.esencial h2 { margin-bottom: 8px; }
+.esencial .lista { margin: 0; }
+.esencial li + li { margin-top: 6px; }
 .ilustracion { display: none; }
 @media (min-width: 1080px) {
   .heroe .contenedor { min-height: 280px; }

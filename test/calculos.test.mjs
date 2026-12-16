@@ -462,3 +462,24 @@ test("guía del modelo 303: ejemplo del cuarto trimestre de 2026", () => {
   assert.deepEqual([r.casilla_27, r.casilla_45, r.casilla_46, r.casilla_110, r.casilla_78, r.casilla_87, r.casilla_71], [2520, 588, 1932, 150, 150, 0, 1782]);
   assert.equal(r.situacion, "a_ingresar");
 });
+
+// Cuota de 2027: mismas bases mínimas que en 2026 (RDL 46/2026, art. 3.4) y tipo del 31,6 % (MEI de 1 punto).
+import { calcularCuota2027, TRAMOS_CUOTA_2027, TIPO_TOTAL_2027, cuota2027 } from "../cuota2027/calculo.js";
+
+test("cuota 2027: tipo total del 31,6 % y cuotas mínimas de los extremos", () => {
+  assert.equal(TIPO_TOTAL_2027, 31.6);
+  assert.equal(TRAMOS_CUOTA_2027.length, 15);
+  assert.equal(cuota2027(653.59), 206.53);
+  assert.equal(cuota2027(950.98), 300.51);
+  assert.equal(cuota2027(1928.1), 609.28);
+  assert.equal(TRAMOS_CUOTA_2027[14].baseMaxima, null);
+});
+
+test("cuota 2027 con 40.000 € de ingresos y 5.000 € de gastos", () => {
+  const r = calcularCuota2027({ ingresos: 40000, gastos: 5000, modalidad: "directa_simplificada", cumpleRequisitosArt32: false });
+  // Difícil justificación de 2027: 5 % con un máximo de 2.000 € (RIRPF, art. 30.2.4.ª).
+  assert.equal(r.gastosDificil, 1492.86);
+  assert.equal(r.tramo, 7);
+  assert.equal(r.cuotaMensual, 428.56);
+  assert.equal(r.cuotaMismoTramo2026, 427.21);
+});

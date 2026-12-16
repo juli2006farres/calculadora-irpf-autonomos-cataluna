@@ -194,6 +194,12 @@ DIBUJOS = {
     ),
 }
 
+# Cuota de 2027: la misma escalera, con el calendario en el círculo.
+DIBUJOS["cuota2027"] = (
+    DIBUJOS["cuota"][0],
+    '<rect x="278" y="45" width="28" height="27" rx="4"/><path d="M278 54h28M285 40v8M299 40v8M286 62h12"/>',
+)
+
 # Las guías: pasos numerados y, al lado, un trozo del modelo.
 _PASOS = (
     "".join(

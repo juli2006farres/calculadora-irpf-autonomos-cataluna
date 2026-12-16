@@ -20,6 +20,7 @@ MODIFICADO = "2026-12-09"
 RUTAS = {
     "irpf": {"es": "", "ca": "ca/"},
     "cuota": {"es": "cuota-autonomos-2026/", "ca": "ca/quota-autonoms-2026/"},
+    "cuota2027": {"es": "cuota-autonomos-2027/", "ca": "ca/quota-autonoms-2027/"},
     "tarifa": {"es": "tarifa-plana-autonomos-2026/", "ca": "ca/tarifa-plana-autonoms-2026/"},
     "regularizacion": {"es": "regularizacion-cuota-autonomos-2026/", "ca": "ca/regularitzacio-quota-autonoms-2026/"},
     "insertar": {"es": "insertar/", "ca": "ca/inserir/"},
@@ -40,14 +41,14 @@ RUTAS = {
     "calendario": {"es": "calendario-fiscal-autonomos-2027/", "ca": "ca/calendari-fiscal-autonoms-2027/"},
 }
 # ORDEN: tarjetas y sitemap. MENU_ORDEN: menú de arriba (el IRPF de Cataluña se enlaza desde las tarjetas).
-ORDEN = ["irpf_es", "irpf", "cuota", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
+ORDEN = ["irpf_es", "irpf", "cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
 MENU_ORDEN = ["irpf_es", "cuota", "factura", "plantilla", "iva", "m303", "m130", "sueldo", "objetivo", "calendario"]
 MENU = {
-    "es": {"irpf_es": "IRPF", "calendario": "Calendario", "irpf": "IRPF Cataluña", "cuota": "Cuota", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
+    "es": {"irpf_es": "IRPF", "calendario": "Calendario", "irpf": "IRPF Cataluña", "cuota": "Cuota", "cuota2027": "Cuota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
            "objetivo": "Cuánto facturar", "m130": "Modelo 130", "m303": "Modelo 303", "plantilla": "Plantilla",
            "m130_2027": "Modelo 130 en 2027", "iva_anual": "IVA anual", "rendimiento": "Rendimiento neto",
            "guia130": "Cómo rellenar el 130", "guia303": "Cómo rellenar el 303"},
-    "ca": {"irpf_es": "IRPF", "calendario": "Calendari", "irpf": "IRPF Catalunya", "cuota": "Quota", "tarifa": "Tarifa plana", "regularizacion": "Regularització", "factura": "Factura", "iva": "IVA", "sueldo": "Sou net",
+    "ca": {"irpf_es": "IRPF", "calendario": "Calendari", "irpf": "IRPF Catalunya", "cuota": "Quota", "cuota2027": "Quota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularització", "factura": "Factura", "iva": "IVA", "sueldo": "Sou net",
            "objetivo": "Quant facturar", "m130": "Model 130", "m303": "Model 303", "plantilla": "Plantilla",
            "m130_2027": "Model 130 el 2027", "iva_anual": "IVA anual", "rendimiento": "Rendiment net",
            "guia130": "Com omplir el 130", "guia303": "Com omplir el 303"},
@@ -58,6 +59,7 @@ TARJETAS = {
         "calendario": ("Calendario fiscal 2027", "Todos los plazos del año: modelos 303, 130, 390 y renta."),
         "irpf": ("IRPF de autónomos en Cataluña", "Cuánto pagarás en la renta, con la escala catalana."),
         "cuota": ("Cuota de autónomos 2026", "Tu tramo y tu cuota mensual según lo que ganas."),
+        "cuota2027": ("Cuota de autónomos 2027", "Tu tramo y tu cuota de 2027, con la tabla oficial y lo que sube."),
         "tarifa": ("Tarifa plana 2026", "Cuánto te ahorras el primer año y si puedes alargarla."),
         "regularizacion": ("Regularización de la cuota", "Si la Seguridad Social te devolverá o te cobrará la diferencia de 2026."),
         "factura": ("Factura con IVA e IRPF", "El total de la factura, o cuánto facturar para cobrar una cantidad."),
@@ -78,6 +80,7 @@ TARJETAS = {
         "calendario": ("Calendari fiscal 2027", "Tots els terminis de l'any: models 303, 130, 390 i renda."),
         "irpf": ("IRPF d'autònoms a Catalunya", "Quant pagaràs a la renda, amb l'escala catalana."),
         "cuota": ("Quota d'autònoms 2026", "El teu tram i la teva quota mensual segons el que guanyes."),
+        "cuota2027": ("Quota d'autònoms 2027", "El teu tram i la teva quota del 2027, amb la taula oficial i el que puja."),
         "tarifa": ("Tarifa plana 2026", "Quant t'estalvies el primer any i si la pots allargar."),
         "regularizacion": ("Regularització de la quota", "Si la Seguretat Social et retornarà o et cobrarà la diferència del 2026."),
         "factura": ("Factura amb IVA i IRPF", "El total de la factura, o quant facturar per cobrar una quantitat."),
@@ -98,6 +101,7 @@ TRAZOS = {
     "irpf_es": '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     "irpf": '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
     "cuota": '<path d="M3 10h18L12 4 3 10z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20h18"/>',
+    "cuota2027": '<path d="M4 20h16"/><path d="M6 20v-4h3v-4h3v-4h3v-4h3v16"/>',
     "tarifa": '<path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14.5c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/>',
     "insertar": '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
     "regularizacion": '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
@@ -123,6 +127,7 @@ ICONOS = {
 REVISION = {
     "irpf": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
     "cuota": ("2026-12-08", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
+    "cuota2027": ("2026-12-16", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "tarifa": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "regularizacion": ("2026-12-08", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
     "insertar": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
@@ -265,6 +270,14 @@ RDL43_PENDIENTE = True
 BOE_RDL43 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
 CON_RDL43 = {"irpf", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual",
              "rendimiento", "guia130"}
+# Igual con el Real Decreto-ley 46/2026 (cotización de 2027), en vigor desde el 16-12-2026.
+RDL46_PENDIENTE = True
+BOE_RDL46 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373"
+CON_RDL46 = {"cuota2027"}
+AVISO_RDL46 = {
+    "es": f' · Incluye el <a href="{BOE_RDL46}">Real Decreto-ley 46/2026</a>, pendiente de convalidación por el Congreso.',
+    "ca": f' · Inclou el <a href="{BOE_RDL46}">Reial decret llei 46/2026</a>, pendent de convalidació pel Congrés.',
+}
 AVISO_RDL43 = {
     "es": f' · Incluye el <a href="{BOE_RDL43}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.',
     "ca": f' · Inclou el <a href="{BOE_RDL43}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés.',
@@ -275,6 +288,8 @@ def linea_revision(lang, clave):
     iso, datos = REVISION[clave]
     texto = T[lang]["revisado"].format(fecha=fecha_texto(iso, lang), datos=datos[lang])
     aviso = AVISO_RDL43[lang] if RDL43_PENDIENTE and PADRE.get(clave, clave) in CON_RDL43 else ""
+    if RDL46_PENDIENTE and clave in CON_RDL46:
+        aviso += AVISO_RDL46[lang]
     return f'<p class="actualizado"><time datetime="{iso}">{texto}</time>{aviso}</p>'
 
 
@@ -373,10 +388,10 @@ TRANSPARENCIA = {"es": "Cómo se financia esta web", "ca": "Com es finança aque
 
 GRUPOS_PIE = {
     "es": [("Impuestos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
-           ("Cuota y sueldo", ["cuota", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
+           ("Cuota y sueldo", ["cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Facturas", ["factura", "plantilla", "iva"])],
     "ca": [("Impostos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
-           ("Quota i sou", ["cuota", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
+           ("Quota i sou", ["cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Factures", ["factura", "plantilla", "iva"])],
 }
 LEMA = {
@@ -421,14 +436,14 @@ AFILIADO = {
         "texto": "Quipu es un programa de facturación para autónomos: crea facturas adaptadas a Verifactu, guarda los gastos con una foto del ticket y prepara tus impuestos. Puedes probarlo 15 días gratis, sin tarjeta.",
         "boton": "Ver Quipu",
         "nota": "Enlace de afiliado: si contratas Quipu desde aquí, esta web recibe una comisión y a ti no te cuesta más. Así estas calculadoras siguen siendo gratis.",
-        "mas": "Más información",
+        "mas": "Cómo se financia esta web",
     },
     "ca": {
         "titulo": "Encara fas les factures a mà?",
         "texto": "Quipu és un programa de facturació per a autònoms: crea factures adaptades a Verifactu, desa les despeses amb una foto del tiquet i prepara els teus impostos. El pots provar 15 dies gratis, sense targeta.",
         "boton": "Veure Quipu",
         "nota": "Enllaç d'afiliat: si contractes Quipu des d'aquí, aquest web rep una comissió i a tu no et costa més. Així aquestes calculadores continuen sent gratuïtes.",
-        "mas": "Més informació",
+        "mas": "Com es finança aquest web",
     },
 }
 
@@ -651,9 +666,9 @@ def pagina(p):
 {heroe(lang, clave, "<h1>" + p["h1"] + "</h1>", '<p class="entradilla">' + p["entradilla"] + "</p>")}
 <main>
 <div class="contenedor">
-  {bloque}
+  {p.get("esencial", "")}{bloque}
 
-  {recomendacion(lang, clave)}{p.get("extra", "")}<section class="tarjeta faq">
+  {p.get("despues", "")}{recomendacion(lang, clave)}{p.get("extra", "")}<section class="tarjeta faq">
     <h2>{T[lang]["faq"]}</h2>
 {faq}
   </section>
@@ -1038,7 +1053,7 @@ def pagina_404():
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent))
     from contenido_comunidades import PADRE_COMUNIDADES, RUTAS_COMUNIDADES
-    from contenido_guias import PAGINAS
+    from contenido_cuota_2027 import PAGINAS
 
     RUTAS.update(RUTAS_COMUNIDADES)
     PADRE.update(PADRE_COMUNIDADES)

@@ -117,7 +117,7 @@ def faq_comunes_irpf(lang, c):
         return [
             (f"¿El IRPF es el mismo en todos los municipios {de}?",
              f"Sí. El IRPF tiene una parte estatal y otra autonómica, pero ninguna municipal: con los mismos ingresos, un autónomo paga lo mismo en {lista} "
-             f"que en cualquier otro municipio {de}. Cuenta la comunidad en la que vives más días del año."),
+             f"que en cualquier otro municipio {de}. Cuenta la comunidad en la que vives más días del año, según el <a href=\"{BOE_LIRPF}#a72\">artículo 72 de la Ley del IRPF</a>."),
             ("¿Y si facturo a través de una sociedad (SL)?",
              "Entonces la sociedad no paga IRPF, sino el Impuesto sobre Sociedades, y esta calculadora no sirve para ese caso. "
              "Lo que la sociedad te pague a ti sí tributa en tu IRPF, pero con otras reglas."),
@@ -129,7 +129,7 @@ def faq_comunes_irpf(lang, c):
     return [
         (f"L'IRPF és el mateix a tots els municipis {de}?",
          f"Sí. L'IRPF té una part estatal i una altra d'autonòmica, però cap de municipal: amb els mateixos ingressos, un autònom paga el mateix a {lista} "
-         f"que a qualsevol altre municipi {de}. Compta la comunitat on vius més dies de l'any."),
+         f"que a qualsevol altre municipi {de}. Compta la comunitat on vius més dies de l'any, segons l'<a href=\"{BOE_LIRPF}#a72\">article 72 de la Llei de l'IRPF</a>."),
         ("I si facturo a través d'una societat (SL)?",
          "Aleshores la societat no paga IRPF, sinó l'impost sobre societats, i aquesta calculadora no serveix per a aquest cas. "
          "El que la societat et pagui a tu sí que tributa al teu IRPF, però amb altres regles."),

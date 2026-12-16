@@ -31,12 +31,12 @@ IVA_ES = {
         ("¿Cómo se añade el IVA a un precio?",
          "Multiplica el precio sin IVA por 1,21, por 1,10 o por 1,04, según el tipo. Por ejemplo, 100 € más el 21 % de IVA son 121 €."),
         ("¿Qué tipos de IVA hay en España?",
-         f'El general del 21 %, el reducido del 10 %, que se aplica por ejemplo a la hostelería o al transporte de viajeros, y el superreducido del 4 %, que se aplica por ejemplo al pan, la leche, los libros o los medicamentos, según los <a href="{BOE_IVA}">artículos 90 y 91 de la Ley del IVA</a>. En Canarias no se aplica el IVA, sino el IGIC, y en Ceuta y Melilla, el IPSI.'),
+         f'El general del 21 %, el reducido del 10 %, que se aplica por ejemplo a la hostelería o al transporte de viajeros, y el superreducido del 4 %, que se aplica por ejemplo al pan, la leche, los libros o los medicamentos, según los <a href="{BOE_IVA}">artículos 90 y 91 de la Ley del IVA</a>. En Canarias, Ceuta y Melilla no se aplica el IVA (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a3">artículo 3 de la Ley del IVA</a>): en Canarias se aplica el IGIC, y en Ceuta y Melilla, el IPSI.'),
         ("¿Qué es la base imponible?",
          "Es el precio sin IVA. Sobre ella se calculan el IVA y, en las facturas de los profesionales, la retención de IRPF."),
     ],
     "aviso": "es una estimación orientativa. El tipo que corresponde depende de cada producto o servicio, así que consúltalo si tienes dudas. Fuente:",
-    "fuentes": [("Ley 37/1992 del IVA, artículos 90 y 91 (BOE)", BOE_IVA)],
+    "fuentes": [("Ley 37/1992 del IVA, artículos 3, 90 y 91 (BOE)", BOE_IVA)],
 }
 
 IVA_CA = {
@@ -67,7 +67,7 @@ IVA_CA = {
         ("Com s'afegeix l'IVA a un preu?",
          "Multiplica el preu sense IVA per 1,21, per 1,10 o per 1,04, segons el tipus. Per exemple, 100 € més el 21 % d'IVA són 121 €."),
         ("Quins tipus d'IVA hi ha a Espanya?",
-         f'El general del 21 %, el reduït del 10 %, que s\'aplica per exemple a l\'hostaleria o al transport de viatgers, i el superreduït del 4 %, que s\'aplica per exemple al pa, la llet, els llibres o els medicaments, segons els <a href="{BOE_IVA}">articles 90 i 91 de la Llei de l\'IVA</a>. A les Canàries no s\'aplica l\'IVA, sinó l\'IGIC, i a Ceuta i Melilla, l\'IPSI.'),
+         f'El general del 21 %, el reduït del 10 %, que s\'aplica per exemple a l\'hostaleria o al transport de viatgers, i el superreduït del 4 %, que s\'aplica per exemple al pa, la llet, els llibres o els medicaments, segons els <a href="{BOE_IVA}">articles 90 i 91 de la Llei de l\'IVA</a>. A les Canàries, Ceuta i Melilla no s\'aplica l\'IVA (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a3">article 3 de la Llei de l\'IVA</a>): a les Canàries s\'aplica l\'IGIC, i a Ceuta i Melilla, l\'IPSI.'),
         ("Què és la base imposable?",
          "És el preu sense IVA. Sobre aquesta base es calculen l'IVA i, a les factures dels professionals, la retenció d'IRPF."),
     ],

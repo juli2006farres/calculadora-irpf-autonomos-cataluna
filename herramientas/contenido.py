@@ -73,7 +73,7 @@ FACTURA_ES = {
         ("¿Qué retención de IRPF pongo en mis facturas?",
          f'Los profesionales aplican un 15 %. Si empiezas una actividad profesional, puedes aplicar un 7 % el año de inicio y los dos siguientes, siempre que no hayas ejercido ninguna actividad profesional el año anterior y se lo comuniques a tu cliente, según el <a href="{BOE_RIRPF}#a95">artículo 95.1 del Reglamento del IRPF</a>.'),
         ("¿Cuándo no hay que poner retención?",
-         "En general, cuando el cliente es un particular, porque los particulares no están obligados a retener, y en la mayoría de actividades empresariales, como el comercio o la hostelería. Retienen las empresas y los autónomos que pagan servicios profesionales."),
+         f"En general, cuando el cliente es un particular, porque los particulares no están obligados a retener (<a href=\"{BOE_RIRPF}#a76\">artículo 76 del Reglamento del IRPF</a>), y en la mayoría de actividades empresariales, como el comercio o la hostelería. Retienen las empresas y los autónomos que pagan servicios profesionales."),
         ("¿Qué tipo de IVA aplico?",
          "El general es del 21 %. Algunos bienes y servicios llevan el 10 % o el 4 %, y otros están exentos, como muchos servicios sanitarios o de enseñanza. Depende de lo que vendas, así que consúltalo si tienes dudas."),
         ("¿Cómo calculo cuánto facturar para cobrar una cantidad?",
@@ -84,7 +84,7 @@ FACTURA_ES = {
     "aviso": "es una estimación orientativa y no sustituye el consejo de un asesor fiscal. No incluye otros tipos de retención, como el 1 % de las actividades en módulos, ni el recargo de equivalencia. Fuentes:",
     "fuentes": [
         ("Ley 37/1992 del IVA, artículos 90 y 91 (BOE)", BOE_IVA),
-        ("Reglamento del IRPF, artículo 95 (BOE)", BOE_RIRPF + "#a95"),
+        ("Reglamento del IRPF, artículos 76 y 95 (BOE)", BOE_RIRPF + "#a95"),
     ],
 }
 
@@ -115,7 +115,7 @@ FACTURA_CA = {
         ("Quina retenció d'IRPF poso a les meves factures?",
          f'Els professionals apliquen un 15 %. Si comences una activitat professional, pots aplicar un 7 % l\'any d\'inici i els dos següents, sempre que no hagis exercit cap activitat professional l\'any anterior i ho comuniquis al teu client, segons l\'<a href="{BOE_RIRPF}#a95">article 95.1 del Reglament de l\'IRPF</a>.'),
         ("Quan no s'ha de posar retenció?",
-         "En general, quan el client és un particular, perquè els particulars no estan obligats a retenir, i en la majoria d'activitats empresarials, com el comerç o l'hostaleria. Retenen les empreses i els autònoms que paguen serveis professionals."),
+         f"En general, quan el client és un particular, perquè els particulars no estan obligats a retenir (<a href=\"{BOE_RIRPF}#a76\">article 76 del Reglament de l'IRPF</a>), i en la majoria d'activitats empresarials, com el comerç o l'hostaleria. Retenen les empreses i els autònoms que paguen serveis professionals."),
         ("Quin tipus d'IVA aplico?",
          "El general és del 21 %. Alguns béns i serveis porten el 10 % o el 4 %, i d'altres estan exempts, com molts serveis sanitaris o d'ensenyament. Depèn del que venguis, així que consulta-ho si tens dubtes."),
         ("Com calculo quant facturar per cobrar una quantitat?",

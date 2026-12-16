@@ -1,7 +1,8 @@
 // Datos fiscales públicos. Están aquí, y no en una API, porque Hacienda no ofrece
 // ninguna API abierta con estos valores. Si cambia la ley, solo se toca este archivo.
 // Comunidades de régimen común. El País Vasco y Navarra tienen su propio IRPF foral, y Ceuta
-// y Melilla no tienen escala autonómica: quedan fuera para no dar un cálculo erróneo.
+// y Melilla aplican la escala del art. 65 y la deducción del 60 % del art. 68.4 de la Ley del IRPF:
+// quedan fuera para no dar un cálculo erróneo.
 export const COMUNIDADES = [
     "andalucia",
     "aragon",

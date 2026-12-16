@@ -42,7 +42,7 @@ RUTAS = {
 }
 # ORDEN: tarjetas y sitemap. MENU_ORDEN: menú de arriba (el IRPF de Cataluña se enlaza desde las tarjetas).
 ORDEN = ["irpf_es", "irpf", "cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
-MENU_ORDEN = ["irpf_es", "cuota", "factura", "plantilla", "iva", "m303", "m130", "sueldo", "objetivo", "calendario"]
+MENU_ORDEN = ["irpf_es", "cuota", "cuota2027", "factura", "plantilla", "iva", "m303", "m130", "sueldo", "objetivo", "calendario"]
 MENU = {
     "es": {"irpf_es": "IRPF", "calendario": "Calendario", "irpf": "IRPF Cataluña", "cuota": "Cuota", "cuota2027": "Cuota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
            "objetivo": "Cuánto facturar", "m130": "Modelo 130", "m303": "Modelo 303", "plantilla": "Plantilla",

@@ -83,6 +83,10 @@ h2 { font-size: 1.22rem; line-height: 1.3; margin: 0 0 16px; letter-spacing: -0.
 .menu a:hover { background: var(--resalte); color: var(--texto); }
 .menu a[aria-current="page"] { background: var(--acento); color: var(--acento-texto); }
 .menu a.idioma { border: 1px solid var(--borde); margin-left: 4px; }
+/* Entre 901 y 1000 px el menú completo solo cabe en una línea con menos relleno. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .menu a { padding: 5px 6px; }
+}
 
 /* Portada de cada calculadora */
 .heroe {

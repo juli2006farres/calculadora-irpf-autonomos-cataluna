@@ -60,3 +60,4 @@
 ## Optional
 
 - [Cómo se financia esta web](https://calculadorasautonomos.es/transparencia/): enlaces de afiliado marcados y servidor MCP.
+- [Sobre esta web](https://calculadorasautonomos.es/sobre-esta-web/): quién la hace (Juli Farrés), de dónde salen los datos y cómo se comprueban.

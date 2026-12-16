@@ -37,6 +37,7 @@ RUTAS = {
     "guia130": {"es": "como-rellenar-modelo-130/", "ca": "ca/com-omplir-model-130/"},
     "guia303": {"es": "como-rellenar-modelo-303/", "ca": "ca/com-omplir-model-303/"},
     "transparencia": {"es": "transparencia/", "ca": "ca/transparencia/"},
+    "sobre": {"es": "sobre-esta-web/", "ca": "ca/sobre-aquest-web/"},
     "irpf_es": {"es": "calculadora-irpf-autonomos/", "ca": "ca/calculadora-irpf-autonoms/"},
     "calendario": {"es": "calendario-fiscal-autonomos-2027/", "ca": "ca/calendari-fiscal-autonoms-2027/"},
 }
@@ -128,6 +129,7 @@ REVISION = {
     "irpf": ("2026-11-25", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
     "cuota": ("2026-12-08", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
     "cuota2027": ("2026-12-16", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "sobre": ("2026-12-16", {"es": "", "ca": ""}),
     "tarifa": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "regularizacion": ("2026-12-08", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
     "insertar": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
@@ -284,13 +286,25 @@ AVISO_RDL43 = {
 }
 
 
+# Autor de la web (lo decidió el usuario el 16-12-2026: nombre y «diseña y programa la web», sin redes).
+AUTOR = "Juli Farrés"
+POR = {"es": "Por", "ca": "Per"}
+SOBRE = {"es": "Sobre esta web", "ca": "Sobre aquest web"}
+
+
+def persona(lang):
+    """El autor en los datos estructurados, con la página que explica quién es."""
+    return {"@type": "Person", "name": AUTOR, "url": BASE + RUTAS["sobre"][lang]}
+
+
 def linea_revision(lang, clave):
     iso, datos = REVISION[clave]
+    firma = f'{POR[lang]} <a href="{relativa(RUTAS[clave][lang], RUTAS["sobre"][lang])}">{AUTOR}</a> · '
     texto = T[lang]["revisado"].format(fecha=fecha_texto(iso, lang), datos=datos[lang])
     aviso = AVISO_RDL43[lang] if RDL43_PENDIENTE and PADRE.get(clave, clave) in CON_RDL43 else ""
     if RDL46_PENDIENTE and clave in CON_RDL46:
         aviso += AVISO_RDL46[lang]
-    return f'<p class="actualizado"><time datetime="{iso}">{texto}</time>{aviso}</p>'
+    return f'<p class="actualizado">{firma}<time datetime="{iso}">{texto}</time>{aviso}</p>'
 
 
 INICIO = {"es": "Inicio", "ca": "Inici"}
@@ -310,6 +324,8 @@ def pasos_migas(lang, clave):
         pasos.append((MIGA[(lang, clave)], RUTAS[clave][lang]))
     elif clave == "transparencia":
         pasos.append((TRANSPARENCIA[lang], RUTAS[clave][lang]))
+    elif clave == "sobre":
+        pasos.append((SOBRE[lang], RUTAS[clave][lang]))
     elif clave == "insertar":
         pasos.append((INSERTAR[lang]["titulo"], RUTAS[clave][lang]))
     else:
@@ -416,7 +432,7 @@ def pie(lang, clave):
     <div class="pie-legal">
       <p>{T[lang]["pie"]}</p>
       <p>{T[lang]["mcp"]}</p>
-      <p><a href="{enlace}">{TRANSPARENCIA[lang]}</a> · <a href="{relativa(ruta, RUTAS["insertar"][lang])}">{INSERTAR[lang]["titulo"]}</a></p>
+      <p><a href="{relativa(ruta, RUTAS["sobre"][lang])}">{SOBRE[lang]}</a> · <a href="{enlace}">{TRANSPARENCIA[lang]}</a> · <a href="{relativa(ruta, RUTAS["insertar"][lang])}">{INSERTAR[lang]["titulo"]}</a></p>
     </div>
   </div>
 </footer>"""
@@ -466,8 +482,6 @@ def recomendacion(lang, clave):
 
 
 def pagina_transparencia(lang):
-    ruta = RUTAS["transparencia"][lang]
-    raiz = "../" * ruta.count("/")
     if lang == "es":
         titulo, h1 = "Cómo se financia esta web · Calculadoras para autónomos", "Cómo se financia esta web"
         entradilla = "Las calculadoras son gratuitas y seguirán siéndolo. Esto es lo que hay detrás."
@@ -492,7 +506,14 @@ def pagina_transparencia(lang):
     <p>En prémer l'enllaç surts d'aquest web. Quipu i la seva plataforma d'afiliats, <a href="https://developers.rewardful.com/javascript-api/overview">Rewardful</a>, fan servir les seves pròpies galetes per saber que hi has arribat des d'aquí. Consulta la <a href="https://getquipu.com/es/politica-de-privacidad">política de privacitat de Quipu</a>.</p>
     <h2>Servidor MCP</h2>
     <p>Els mateixos càlculs estan disponibles com a <a href="{MCPIZE}">servidor MCP a MCPize</a> per a assistents d'IA, amb un pla gratuït i un altre de pagament.</p>"""
-    es, ca = BASE + RUTAS["transparencia"]["es"], BASE + RUTAS["transparencia"]["ca"]
+    return pagina_estatica(lang, "transparencia", titulo, h1, entradilla, cuerpo)
+
+
+def pagina_estatica(lang, clave, titulo, h1, entradilla, cuerpo, ld=""):
+    """Página de texto sin calculadora (transparencia, sobre esta web)."""
+    ruta = RUTAS[clave][lang]
+    raiz = "../" * ruta.count("/")
+    es, ca = BASE + RUTAS[clave]["es"], BASE + RUTAS[clave]["ca"]
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -508,17 +529,17 @@ def pagina_transparencia(lang):
   <meta property="og:title" content="{html.escape(h1)}">
   <meta property="og:description" content="{html.escape(entradilla)}">
   <meta property="og:url" content="{BASE + ruta}">
-  <meta property="og:locale" content="{T[lang]["locale"]}">{meta_imagen(lang, "transparencia", h1) or meta_imagen(lang, "irpf", h1)}
+  <meta property="og:locale" content="{T[lang]["locale"]}">{meta_imagen(lang, clave, h1) or meta_imagen(lang, "irpf", h1)}
   <link rel="icon" href="{ICONO}">
-  {migas_ld(lang, "transparencia")}{CONTADOR}
+  {ld}{migas_ld(lang, clave)}{CONTADOR}
   <link rel="stylesheet" href="{raiz}estilos.css?v={VERSION_CSS}">
 </head>
 <body>
-{cabecera(lang, "transparencia")}
+{cabecera(lang, clave)}
 <section class="heroe">
   <div class="contenedor">
-    {ilustracion("transparencia")}
-    {migas(lang, "transparencia")}<h1>{h1}</h1>
+    {ilustracion(clave)}
+    {migas(lang, clave)}<h1>{h1}</h1>
     <p class="entradilla">{entradilla}</p>
   </div>
 </section>
@@ -528,13 +549,75 @@ def pagina_transparencia(lang):
 {cuerpo}
   </section>
 
-  {mas_calculadoras(lang, "transparencia")}
+  {mas_calculadoras(lang, clave)}
 </div>
 </main>
-{pie(lang, "transparencia")}
+{pie(lang, clave)}
 </body>
 </html>
 """
+
+
+REPO = "https://github.com/juli2006farres/calculadora-irpf-autonomos-cataluna"
+
+
+def pagina_sobre(lang):
+    ruta = RUTAS["sobre"][lang]
+    transparencia = relativa(ruta, RUTAS["transparencia"][lang])
+    if lang == "es":
+        titulo = "Sobre esta web: quién la hace y cómo se comprueban los datos"
+        h1 = "Sobre esta web"
+        entradilla = "Quién hace estas calculadoras, de dónde salen los datos y cómo se comprueban los cálculos."
+        cuerpo = f"""    <h2>Quién hace esta web</h2>
+    <p>Soy {AUTOR}. Diseño y programo estas calculadoras y compruebo cada dato con el BOE, la Agencia Tributaria y la Seguridad Social.</p>
+    <p>Las calculadoras dan estimaciones orientativas: no sustituyen el consejo de un asesor fiscal o laboral, que puede tener en cuenta tu caso completo.</p>
+    <h2>De dónde salen los datos</h2>
+    <p>Solo de fuentes oficiales: leyes, reales decretos y órdenes publicados en el <a href="https://www.boe.es/">BOE</a>, y las instrucciones y los plazos de la <a href="https://sede.agenciatributaria.gob.es/">Agencia Tributaria</a> y de la <a href="https://www.seg-social.es/">Seguridad Social</a>. Cada calculadora enlaza sus fuentes al final de la página, y la lista de dónde sale cada dato de la web está en el archivo <a href="{REPO}/blob/main/FUENTES.md">FUENTES.md</a>.</p>
+    <h2>Cómo se comprueban los cálculos</h2>
+    <ul class="lista">
+      <li>Antes de publicar un cambio se pasan pruebas automáticas con ejemplos cuyo resultado se conoce de antemano.</li>
+      <li>Cada calculadora se compara con una segunda versión del cálculo, programada aparte, en miles de casos al azar: los resultados tienen que coincidir al céntimo.</li>
+      <li>Los importes se redondean al céntimo como en las tablas oficiales.</li>
+      <li>El código de la web es público en <a href="{REPO}">GitHub</a>, con licencia MIT: cualquiera puede revisarlo.</li>
+    </ul>
+    <h2>Cuándo se revisan</h2>
+    <p>Cada página indica la fecha de su última revisión y de qué año son sus datos. Cuando el BOE publica una norma que cambia un cálculo, se actualiza la página; si la norma aún tiene que convalidarla el Congreso, la página lo avisa.</p>
+    <h2>Si encuentras un error</h2>
+    <p>Puedes avisar abriendo una incidencia en <a href="{REPO}/issues">GitHub</a>. Se revisa con la fuente oficial y, si hay un error, se corrige y se cambia la fecha de revisión de la página.</p>
+    <h2>Cómo se financia</h2>
+    <p>Las calculadoras son gratuitas, sin registro y sin cookies. Lo que mantiene la web lo explicamos en <a href="{transparencia}">{TRANSPARENCIA[lang]}</a>.</p>"""
+    else:
+        titulo = "Sobre aquest web: qui el fa i com es comproven les dades"
+        h1 = "Sobre aquest web"
+        entradilla = "Qui fa aquestes calculadores, d'on surten les dades i com es comproven els càlculs."
+        cuerpo = f"""    <h2>Qui fa aquest web</h2>
+    <p>Soc {AUTOR}. Dissenyo i programo aquestes calculadores i comprovo cada dada amb el BOE, l'Agència Tributària i la Seguretat Social.</p>
+    <p>Les calculadores donen estimacions orientatives: no substitueixen el consell d'un assessor fiscal o laboral, que pot tenir en compte el teu cas complet.</p>
+    <h2>D'on surten les dades</h2>
+    <p>Només de fonts oficials: lleis, reials decrets i ordres publicats al <a href="https://www.boe.es/">BOE</a>, i les instruccions i els terminis de l'<a href="https://sede.agenciatributaria.gob.es/">Agència Tributària</a> i de la <a href="https://www.seg-social.es/">Seguretat Social</a>. Cada calculadora enllaça les seves fonts al final de la pàgina, i la llista d'on surt cada dada del web és a l'arxiu <a href="{REPO}/blob/main/FUENTES.md">FUENTES.md</a>, en castellà.</p>
+    <h2>Com es comproven els càlculs</h2>
+    <ul class="lista">
+      <li>Abans de publicar un canvi es passen proves automàtiques amb exemples dels quals ja se'n coneix el resultat.</li>
+      <li>Cada calculadora es compara amb una segona versió del càlcul, programada a part, en milers de casos a l'atzar: els resultats han de coincidir al cèntim.</li>
+      <li>Els imports s'arrodoneixen al cèntim com a les taules oficials.</li>
+      <li>El codi del web és públic a <a href="{REPO}">GitHub</a>, amb llicència MIT: qualsevol el pot revisar.</li>
+    </ul>
+    <h2>Quan es revisen</h2>
+    <p>Cada pàgina indica la data de la seva última revisió i de quin any són les seves dades. Quan el BOE publica una norma que canvia un càlcul, s'actualitza la pàgina; si la norma encara l'ha de convalidar el Congrés, la pàgina ho avisa.</p>
+    <h2>Si trobes un error</h2>
+    <p>Pots avisar obrint una incidència a <a href="{REPO}/issues">GitHub</a>. Es revisa amb la font oficial i, si hi ha un error, es corregeix i es canvia la data de revisió de la pàgina.</p>
+    <h2>Com es finança</h2>
+    <p>Les calculadores són gratuïtes, sense registre i sense galetes. El que manté el web ho expliquem a <a href="{transparencia}">{TRANSPARENCIA[lang]}</a>.</p>"""
+    datos = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": h1,
+        "url": BASE + ruta,
+        "inLanguage": lang,
+        "mainEntity": {**persona(lang), "description": entradilla},
+    }
+    ld = '<script type="application/ld+json">\n  ' + json.dumps(datos, ensure_ascii=False, indent=2).replace("\n", "\n  ") + "\n  </script>\n  "
+    return pagina_estatica(lang, "sobre", titulo, h1, entradilla, cuerpo, ld)
 
 
 def meta_imagen(lang, clave, titulo):
@@ -589,7 +672,7 @@ def pagina(p):
             "inLanguage": lang,
             "datePublished": PUBLICADO.get(clave, REVISION[clave][0]),
             "dateModified": REVISION[clave][0],
-            "author": organizacion,
+            "author": persona(lang),
             "publisher": organizacion,
         }
         imagen = (RUTAS[clave][lang].strip("/").replace("/", "-") or "inicio") + ".jpg"
@@ -604,6 +687,7 @@ def pagina(p):
             "operatingSystem": T[lang]["os"],
             "inLanguage": lang,
             "dateModified": REVISION[clave][0],
+            "author": persona(lang),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         }
     ld = {
@@ -737,6 +821,8 @@ def actualizar_existente(lang, clave):
     for nodo in datos["@graph"]:
         if nodo.get("@type") == "FAQPage":
             nodo["mainEntity"] = preguntas
+        if nodo.get("@type") == "WebApplication":
+            nodo["author"] = persona(lang)
     nuevo_ld = json.dumps(datos, ensure_ascii=False, indent=2).replace("\n", "\n  ")
     t = t[:bloque_ld.start(2)] + nuevo_ld + t[bloque_ld.end(2):]
     t = re.sub(r'\n  <meta (?:property="og:(?:site_name|image[^"]*)"|name="twitter:card") content="[^"]*">', "", t)
@@ -965,7 +1051,8 @@ def llms_txt(paginas):
     lineas += ["", "## En catalán", ""]
     for clave in ORDEN:
         lineas.append(f"- [{TARJETAS['ca'][clave][0]}]({BASE + RUTAS[clave]['ca']}): {descripcion('ca', clave)}")
-    lineas += ["", "## Optional", "", f"- [Cómo se financia esta web]({BASE + RUTAS['transparencia']['es']}): enlaces de afiliado marcados y servidor MCP."]
+    lineas += ["", "## Optional", "", f"- [Cómo se financia esta web]({BASE + RUTAS['transparencia']['es']}): enlaces de afiliado marcados y servidor MCP.",
+               f"- [Sobre esta web]({BASE + RUTAS['sobre']['es']}): quién la hace ({AUTOR}), de dónde salen los datos y cómo se comprueban."]
     (WEB / "llms.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
@@ -1065,7 +1152,7 @@ if __name__ == "__main__":
             MIGA[(p["lang"], p["clave"])] = p["miga"]
 
     PAGINAS = [*PAGINAS, *paginas_insertar()]
-    EXTRA_SITEMAP.extend(["insertar", "transparencia"])
+    EXTRA_SITEMAP.extend(["insertar", "transparencia", "sobre"])
     por_clave = {(p["lang"], p["clave"]): p for p in PAGINAS}
     for tipo, w in WIDGETS.items():
         for lang in ("es", "ca"):
@@ -1088,6 +1175,9 @@ if __name__ == "__main__":
         destino = WEB / RUTAS["transparencia"][lang] / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina_transparencia(lang), encoding="utf-8")
+        destino = WEB / RUTAS["sobre"][lang] / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina_sobre(lang), encoding="utf-8")
     # Plazos del calendario fiscal para añadirlos al calendario del móvil o del ordenador.
     from contenido_espana import ARCHIVO_ICS, OFRECER_ICS, calendario_ics
 

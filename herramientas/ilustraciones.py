@@ -200,6 +200,18 @@ DIBUJOS["cuota2027"] = (
     '<rect x="278" y="45" width="28" height="27" rx="4"/><path d="M278 54h28M285 40v8M299 40v8M286 62h12"/>',
 )
 
+# Sobre esta web: la lista de comprobaciones, con la lupa en el círculo.
+DIBUJOS["sobre"] = (
+    '<rect class="n" x="58" y="76" width="110" height="10" rx="5"/>'
+    + "".join(
+        f'<circle class="v" cx="70" cy="{116 + i * 34}" r="11"/><path class="w-s" d="M65 {116 + i * 34}l4 4 7-7"/>'
+        f'<rect class="n" x="92" y="{108 + i * 34}" width="{(150, 128, 140)[i]}" height="8" rx="4"/>'
+        f'<rect class="n" x="92" y="{122 + i * 34}" width="{(96, 110, 84)[i]}" height="6" rx="3"/>'
+        for i in range(3)
+    ),
+    '<circle cx="288" cy="54" r="11"/><path d="M296 62l9 9"/>',
+)
+
 # Las guías: pasos numerados y, al lado, un trozo del modelo.
 _PASOS = (
     "".join(

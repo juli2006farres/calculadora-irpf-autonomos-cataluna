@@ -21,10 +21,10 @@ def formulario(lang):
     t = {
         "es": ("Tus previsiones", "Ingresos anuales previstos (€)", "Lo que prevés facturar en un año, sin IVA.",
                "Gastos deducibles (€)", "Sin contar las cuotas de autónomo.", "Estimación en el IRPF",
-               "La que usas en el IRPF. La más habitual es la simplificada."),
+               "La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF)."),
         "ca": ("Les teves previsions", "Ingressos anuals previstos (€)", "El que preveus facturar en un any, sense IVA.",
                "Despeses deduïbles (€)", "Sense comptar les quotes d'autònom.", "Estimació a l'IRPF",
-               "La que fas servir a l'IRPF. La més habitual és la simplificada."),
+               "La que fas servir a l'IRPF. La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF)."),
     }[lang]
     cab, ing, ing_a, gas, gas_a, mod, mod_a = t
     return f"""    <h2>{cab}</h2>

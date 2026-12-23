@@ -1,6 +1,6 @@
 # Fuentes de los datos de calculadorasautonomos.es
 
-Auditoría del 16 de diciembre de 2026. Cada dato de la web se ha comparado con el texto oficial: el BOE (leído con su API de datos abiertos), la sede de la Agencia Tributaria, la Seguridad Social y el Ministerio de Hacienda. Lo que no tenía fuente se ha corregido o quitado. Lo que no se sabe, se dice.
+Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado las 106 páginas tres veces: cada dato con su norma, todos los cálculos con un programa aparte y una relectura página por página. Cada dato de la web se ha comparado con el texto oficial: el BOE (leído con su API de datos abiertos), la sede de la Agencia Tributaria, la Seguridad Social y el Ministerio de Hacienda. Lo que no tenía fuente se ha corregido o quitado. Lo que no se sabe, se dice.
 
 ## IRPF
 
@@ -11,7 +11,25 @@ Auditoría del 16 de diciembre de 2026. Cada dato de la web se ha comparado con 
 | Descendientes menores de 25 años que conviven; reparto a partes iguales entre progenitores | [Ley del IRPF, arts. 58 y 61](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a61) | Comprobado |
 | Las 15 escalas autonómicas de 2025 | [Manual de Renta 2025, cap. 15](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html) | Comprobado tramo a tramo y con las cuotas acumuladas |
 | Mínimos autonómicos de las comunidades que los tienen propios (las demás usan los estatales) | [Manual de Renta 2025, cap. 14](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html) | Comprobado |
+| Andalucía: escala y mínimos de 2026 | [Ley 5/2021, arts. 23 y 23 bis](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915) | Comprobado con el texto vigente el 23-12-2026 |
+| Aragón: escala y mínimos de 2026 | [Decreto Legislativo 1/2005, art. 110-1](https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006) | Comprobado con el texto vigente el 23-12-2026 |
+| Asturias: escala y mínimos de 2026 | [Decreto Legislativo 2/2014, arts. 2, 2 bis y 2 ter](https://www.boe.es/buscar/act.php?id=BOE-A-2015-945) | Comprobado con el texto vigente el 23-12-2026 |
+| Illes Balears: escala y mínimos de 2026 | [Decreto Legislativo 1/2014, arts. 1 y 2](https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925) | Comprobado con el texto vigente el 23-12-2026 |
+| Canarias: escala y mínimos de 2026 | [Decreto Legislativo 1/2009, arts. 18 bis y 18 quater](https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008) | Comprobado con el texto vigente el 23-12-2026 |
+| Cantabria: escala y mínimos de 2026 | [Decreto Legislativo 62/2008, art. 1](https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028) | Comprobado con el texto vigente el 23-12-2026 |
+| Castilla-La Mancha: escala y mínimos de 2026 | [Ley 8/2013, art. 13 bis](https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368) | Comprobado con el texto vigente el 23-12-2026 |
+| Castilla y León: escala y mínimos de 2026 | [Decreto Legislativo 1/2013, arts. 1 y 1 bis](https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254) | Comprobado con el texto vigente el 23-12-2026 |
+| Cataluña: escala y mínimos de 2026 | [Decreto Legislativo 1/2024, arts. 611-1 y 611-2](https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951) | Comprobado con el texto vigente el 23-12-2026 |
+| Extremadura: escala y mínimos de 2026 | [Decreto Legislativo 1/2018, art. 1](https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159) | Comprobado con el texto vigente el 23-12-2026 |
+| Galicia: escala y mínimos de 2026 | [Decreto Legislativo 1/2011, arts. 4 y 4 bis](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161) | Comprobado con el texto vigente el 23-12-2026 |
+| La Rioja: escala y mínimos de 2026 | [Ley 10/2017, arts. 31, 31 bis y 31 ter](https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750) | Comprobado con el texto vigente el 23-12-2026 |
+| Madrid: escala y mínimos de 2026 | [Decreto Legislativo 1/2010, arts. 1, 2 y 2 bis](https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068) | Comprobado con el texto vigente el 23-12-2026 |
+| Murcia: escala y mínimos de 2026 | [Decreto Legislativo 1/2010, art. 2](https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542) | Comprobado con el texto vigente el 23-12-2026 |
+| Comunitat Valenciana: escala y mínimos de 2026 | [Ley 13/1997, arts. 2 y 2 bis](https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202) | Comprobado con el texto vigente el 23-12-2026 |
 | En 2026 solo cambian las escalas de Extremadura (7,75 % y 9,75 %) y Valencia | [Hacienda, Tributación autonómica. Medidas 2026](https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf) | Comprobado |
+| Escala extremeña de 2026: los dos primeros tipos bajan al 7,75 % y al 9,75 % | [Ley 2/2026, disposición final 2.ª](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839) | Comprobado. Cita añadida |
+| Deducción del 60 % en La Palma en 2025 y 2026, y pago del 130 reducido en el 3T y el 4T de 2026 | [Ley del IRPF, disposición adicional 57.ª](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764) | Comprobado. Faltaba avisarlo |
+| Directa simplificada: hasta 600.000 € el año anterior y sin renuncia | [Reglamento del IRPF, art. 28](https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a28) | Comprobado. Cita añadida |
 | Escala valenciana de 2026 (8,8 % a 29,35 %) | [Ley 5/2026, art. 18](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331) | Comprobado tramo a tramo |
 | Escala catalana (art. 611-1 del Código tributario, 9,5 % a 25,5 %) | [Decreto-ley 5/2025](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-10270) | Comprobado |
 | Reducción del 20 % por inicio de actividad: año con beneficio y el siguiente, máximo 100.000 €, sin actividad el año anterior, no más del 50 % del antiguo empleador | [Ley del IRPF, art. 32.3](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a32) | Comprobado |
@@ -36,6 +54,8 @@ Auditoría del 16 de diciembre de 2026. Cada dato de la web se ha comparado con 
 |---|---|---|
 | Tipos del 21 %, 10 % (hostelería, transporte de viajeros) y 4 % (pan, leche, libros, medicamentos) | [Ley del IVA, arts. 90 y 91](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a90) | Comprobado |
 | En Canarias, Ceuta y Melilla no se aplica el IVA | [Ley del IVA, art. 3](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a3) | Comprobado. Cita añadida |
+| Turismos: se presumen afectos al 50 % para deducir el IVA | [Ley del IVA, art. 95](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a95) | Comprobado. Cita añadida |
+| IGIC en Canarias; IPSI en Ceuta y Melilla | [Ley 20/1991](https://www.boe.es/buscar/act.php?id=BOE-A-1991-14463) y [Ley 8/1991](https://www.boe.es/buscar/act.php?id=BOE-A-1991-7645) | Comprobado. Cita añadida |
 | Exentos la asistencia sanitaria y la enseñanza | [Ley del IVA, art. 20](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a20) | Comprobado |
 | Bienes de inversión desde 3.005,06 € (500.000 pesetas) | [Ley del IVA, art. 108](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a108) | Comprobado |
 | Devolución en el 4T | [Ley del IVA, art. 115](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a115) | Comprobado |
@@ -69,6 +89,8 @@ Auditoría del 16 de diciembre de 2026. Cada dato de la web se ha comparado con 
 
 | Dato de la web | Fuente | Estado |
 |---|---|---|
+| Un plazo que acaba en sábado, domingo o festivo pasa al siguiente día hábil | [Ley 39/2015, art. 30](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30) | Comprobado. Cita añadida |
+| El Congreso tiene 30 días para convalidar un decreto-ley | [Constitución, art. 86.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86) | Comprobado. Cita añadida |
 | 111 y 115 hasta el 20 de enero; 190 y 180 en enero | [Reglamento del IRPF, art. 108](https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a108) | Comprobado. Cita añadida |
 | 390 hasta el 1 de febrero de 2027 | [AEAT, plazos del 390](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-390-iva-declaracion-resumen-anual_/plazos-presentacion.html) | Comprobado. Cita añadida |
 | 347 hasta el 1 de marzo de 2027; más de 3.005,06 € con IVA | [AEAT, plazos del 347](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazos-presentacion.html) y [folleto 8.2](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/8-declaraciones-informativas/8_2-declaracion-anual-operaciones-terceros-347.html) | Comprobado. Cita añadida |
@@ -90,12 +112,21 @@ Auditoría del 16 de diciembre de 2026. Cada dato de la web se ha comparado con 
 
 ## Lo que no se sabe (y la web lo dice)
 
-- **Mínimos autonómicos de 2026.** El informe de Hacienda de 2026 dice qué comunidades los suben, pero no da los importes. La web supone los de 2025 y lo avisa. Si alguna los ha cambiado para 2026, no lo sé.
-- **Fechas de la renta de 2026.** Hacienda aún no las ha publicado; la web ya no da una fecha.
+- **Fechas de la renta de 2026.** Hacienda aún no las ha publicado; la web no da ninguna y el archivo del calendario tampoco.
 - **Cuota de la prórroga especial (36 meses) en 2026.** No se ha publicado; la web lo dice.
 - **Convalidación del Real Decreto-ley 43/2026.** A 16-12-2026 el BOE no recoge la convalidación; la web dice que está pendiente.
 
-## Corregido en esta auditoría
+## Corregido el 23 de diciembre de 2026
+
+1. Mínimos y escalas de 2026: la web decía que «se suponen» iguales a los de 2025. Se han comprobado con la ley vigente de cada comunidad y ahora cada página enlaza la suya.
+2. Renta de 2026: la tabla decía «de abril a junio» y el archivo del calendario ponía el 30 de junio de 2027. No está publicado, así que se ha quitado.
+3. La Palma: no se avisaba de la deducción del 60 %.
+4. Frases sobre lo «habitual» o lo que hace «la mayoría» de los autónomos: no tenían fuente. Quitadas o cambiadas por lo que dice la norma.
+5. Retención y clientes extranjeros: «normalmente sin retención» se ha cambiado por la regla de los artículos 76 y 95 del Reglamento del IRPF.
+6. Castilla y León: el sueldo de ejemplo salía redondeado a 2.066 € y son 2.067 € (2.066,50 €).
+7. «Cuánto facturar» pedía a veces 1 o 2 céntimos de más.
+
+## Corregido el 16 de diciembre de 2026
 
 1. Ceuta y Melilla: la web decía que no tienen escala autonómica. Sus residentes aplican la escala del art. 65 y una deducción del 60 %.
 2. Extremadura: «la más barata con ingresos bajos» no se cumple siempre. Ahora la web da el ejemplo concreto que se ha comprobado.

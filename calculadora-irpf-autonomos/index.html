@@ -32,7 +32,7 @@
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Cualquiera",
         "inLanguage": "es",
-        "dateModified": "2026-11-25",
+        "dateModified": "2026-12-23",
         "author": {
           "@type": "Person",
           "name": "Juli Farrés",
@@ -68,7 +68,7 @@
             "name": "¿Qué cambia en 2026?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Según el informe de Hacienda sobre las medidas autonómicas de 2026, solo cambian las escalas de Extremadura, que baja los dos primeros tipos, y de la Comunitat Valenciana, que baja todos según la Ley 5/2026. El resto aplica la misma escala que en 2025."
+              "text": "Según el informe de Hacienda sobre las medidas autonómicas de 2026, solo cambian las escalas de Extremadura, que baja los dos primeros tipos según la Ley 2/2026, y de la Comunitat Valenciana, que baja todos según la Ley 5/2026. El resto aplica la misma escala que en 2025."
             }
           },
           {
@@ -76,7 +76,7 @@
             "name": "¿Incluye las deducciones autonómicas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Cada comunidad tiene muchas deducciones propias, por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor."
+              "text": "No. Cada comunidad tiene deducciones propias, por ejemplo por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor."
             }
           },
           {
@@ -84,7 +84,7 @@
             "name": "¿Por qué no están el País Vasco ni Navarra?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye."
+              "text": "Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye. En 2025 y 2026, esa deducción vale también para quien vive en la isla de La Palma (disposición adicional 57.ª)."
             }
           }
         ]
@@ -144,7 +144,7 @@
     <h1>Calculadora de IRPF para autónomos en cada comunidad autónoma</h1>
     <p class="entradilla">Calcula cuánto IRPF te corresponde como autónomo con la escala estatal y la de tu comunidad, en 2025 o 2026, y mira cuánto pagarías con los mismos datos en las otras 14 comunidades.</p>
     <ul class="chips"><li>Gratis</li><li>Sin registro</li><li>Sin cookies</li><li>Datos oficiales</li></ul>
-    <p class="actualizado">Por <a href="../sobre-esta-web/">Juli Farrés</a> · <time datetime="2026-11-25">Revisado el 25 de noviembre de 2026 · datos de 2025 y 2026</time> · Incluye el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.</p>
+    <p class="actualizado">Por <a href="../sobre-esta-web/">Juli Farrés</a> · <time datetime="2026-12-23">Revisado el 23 de diciembre de 2026 · datos de 2025 y 2026</time> · Incluye el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.</p>
   </div>
 </section>
 <main>
@@ -197,7 +197,7 @@
         <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
       <div>
-        <label for="modalidad">Estimación<span class="ayuda">La que usas en el IRPF. La más habitual es la simplificada.</span></label>
+        <label for="modalidad">Estimación<span class="ayuda">La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF).</span></label>
         <select id="modalidad" name="modalidad">
           <option value="directa_simplificada" selected>Directa simplificada</option>
           <option value="directa_normal">Directa normal</option>
@@ -216,7 +216,7 @@
       <summary>Hijos y otros descendientes</summary>
       <div class="rejilla" style="margin-top:12px">
       <div>
-        <label for="hijos">Descendientes que dan derecho al mínimo<span class="ayuda" id="ayuda-hijos">En general, menores de 25 años que viven contigo.</span></label>
+        <label for="hijos">Descendientes que dan derecho al mínimo<span class="ayuda" id="ayuda-hijos">Menores de 25 años, o con discapacidad a cualquier edad, que viven contigo y no tienen rentas de más de 8.000 € al año (art. 58 de la Ley del IRPF).</span></label>
         <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       <div>
@@ -274,11 +274,11 @@
     <h3>¿En qué comunidad paga menos IRPF un autónomo?</h3>
     <p>Depende de lo que ganes. Con 40.000 € de ingresos, 5.000 € de gastos y 4.000 € de cuotas en 2026, la más baja es Madrid y la más alta, Cataluña, con unos 420 € de diferencia. Pero el orden cambia con lo que ganas: con 25.000 € de ingresos, 3.000 € de gastos y 3.800 € de cuotas, la más baja es Extremadura, y con 100.000 €, 10.000 € de gastos y 6.500 € de cuotas, la más alta es también Extremadura. La tabla del resultado ordena las 15 comunidades con tus datos.</p>
     <h3>¿Qué cambia en 2026?</h3>
-    <p>Según el <a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">informe de Hacienda sobre las medidas autonómicas de 2026</a>, solo cambian las escalas de Extremadura, que baja los dos primeros tipos, y de la Comunitat Valenciana, que baja todos según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331">Ley 5/2026</a>. El resto aplica la misma escala que en 2025.</p>
+    <p>Según el <a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">informe de Hacienda sobre las medidas autonómicas de 2026</a>, solo cambian las escalas de Extremadura, que baja los dos primeros tipos según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839">Ley 2/2026</a>, y de la Comunitat Valenciana, que baja todos según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331">Ley 5/2026</a>. El resto aplica la misma escala que en 2025.</p>
     <h3>¿Incluye las deducciones autonómicas?</h3>
-    <p>No. Cada comunidad tiene muchas deducciones propias, por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor.</p>
+    <p>No. Cada comunidad tiene deducciones propias, por ejemplo por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor.</p>
     <h3>¿Por qué no están el País Vasco ni Navarra?</h3>
-    <p>Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye.</p>
+    <p>Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye. En 2025 y 2026, esa deducción vale también para quien vive en la isla de La Palma (disposición adicional 57.ª).</p>
   </section>
 
   <section class="tarjeta ia">
@@ -312,8 +312,8 @@
   </section>
 
   <div class="aviso">
-    <strong>Aviso:</strong> es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. Las escalas de 2025 son las del Manual de Renta de la Agencia Tributaria y los mínimos autonómicos de 2026 se suponen iguales a los de 2025, porque el informe de Hacienda no recoge cambios. Fuentes:
-    <ul><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764">Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 (BOE)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html">Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331">Comunitat Valenciana: Ley 5/2026, artículo 18 (BOE)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)</a></li></ul>
+    <strong>Aviso:</strong> es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. Las escalas de 2025 son las del Manual de Renta de la Agencia Tributaria; las escalas y los mínimos de 2026 son los de la ley vigente de cada comunidad, consultada en el BOE el 23 de diciembre de 2026. Fuentes:
+    <ul><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764">Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 y disposiciones adicionales 32.ª y 57.ª (BOE)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html">Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331">Comunitat Valenciana: Ley 5/2026, artículo 18 (BOE)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839">Extremadura: Ley 2/2026, disposición final segunda (BOE)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915">Andalucía: Ley 5/2021, artículos 23 y 23 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006">Aragón: Decreto Legislativo 1/2005, artículo 110-1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-945">Asturias: Decreto Legislativo 2/2014, artículos 2, 2 bis y 2 ter (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925">Illes Balears: Decreto Legislativo 1/2014, artículos 1 y 2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008">Canarias: Decreto Legislativo 1/2009, artículos 18 bis y 18 quater (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028">Cantabria: Decreto Legislativo 62/2008, artículo 1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368">Castilla-La Mancha: Ley 8/2013, artículo 13 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254">Castilla y León: Decreto Legislativo 1/2013, artículos 1 y 1 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951">Cataluña: Decreto Legislativo 1/2024, artículos 611-1 y 611-2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159">Extremadura: Decreto Legislativo 1/2018, artículo 1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161">Galicia: Decreto Legislativo 1/2011, artículos 4 y 4 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750">La Rioja: Ley 10/2017, artículos 31 y 31 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068">Comunidad de Madrid: Decreto Legislativo 1/2010, artículos 1, 2 y 2 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542">Región de Murcia: Decreto Legislativo 1/2010, artículo 2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202">Comunitat Valenciana: Ley 13/1997, artículos 2 y 2 bis (BOE)</a></li></ul>
   </div>
 </div>
 </main>

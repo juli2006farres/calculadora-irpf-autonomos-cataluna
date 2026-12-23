@@ -11,6 +11,7 @@ AEAT_ESCALAS = "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos
 AEAT_MINIMOS = "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html"
 HACIENDA_2026 = "https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf"
 BOE_VALENCIA = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331"
+BOE_EXTREMADURA = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839"
 AEAT_PLAZO_303 = "https://sede.agenciatributaria.gob.es/Sede/iva/presentar-declaracion-iva-modelo-303/plazo-presentacion-modelo-303.html"
 AEAT_CALENDARIO = "https://sede.agenciatributaria.gob.es/Sede/presentacion-declaraciones-calendario-contribuyente.html"
 BOE_LGT = "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a27"
@@ -56,13 +57,13 @@ def formulario_irpf(lang):
     t = {
         "es": ("Tus datos del año", "Ejercicio", "El año que quieres calcular.", "Ingresos anuales (€)", "Lo facturado en el año, sin IVA.",
                "Gastos deducibles (€)", "Sin contar las cuotas de autónomo.", "Cuotas de autónomo pagadas (€)", "Total del año a la Seguridad Social.",
-               "Retenciones y pagos a cuenta (€)", "Lo ya adelantado a Hacienda en el año.", "Estimación", "La que usas en el IRPF. La más habitual es la simplificada.",
-               "Hijos y otros descendientes", "Descendientes que dan derecho al mínimo", "En general, menores de 25 años que viven contigo.",
+               "Retenciones y pagos a cuenta (€)", "Lo ya adelantado a Hacienda en el año.", "Estimación", "La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF).",
+               "Hijos y otros descendientes", "Descendientes que dan derecho al mínimo", "Menores de 25 años, o con discapacidad a cualquier edad, que viven contigo y no tienen rentas de más de 8.000 € al año (art. 58 de la Ley del IRPF).",
                "De ellos, menores de 3 años", "Cuéntalos también en la casilla anterior.", "El otro progenitor también aplica el mínimo", "En ese caso se reparte a partes iguales."),
         "ca": ("Les teves dades de l'any", "Exercici", "L'any que vols calcular.", "Ingressos anuals (€)", "El que has facturat durant l'any, sense IVA.",
                "Despeses deduïbles (€)", "Sense comptar les quotes d'autònom.", "Quotes d'autònom pagades (€)", "Total de l'any a la Seguretat Social.",
-               "Retencions i pagaments a compte (€)", "El que ja has avançat a Hisenda durant l'any.", "Estimació", "La que fas servir a l'IRPF. La més habitual és la simplificada.",
-               "Fills i altres descendents", "Descendents que donen dret al mínim", "En general, menors de 25 anys que conviuen amb tu.",
+               "Retencions i pagaments a compte (€)", "El que ja has avançat a Hisenda durant l'any.", "Estimació", "La que fas servir a l'IRPF. La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF).",
+               "Fills i altres descendents", "Descendents que donen dret al mínim", "Menors de 25 anys, o amb discapacitat a qualsevol edat, que conviuen amb tu i no tenen rendes de més de 8.000 € l'any (art. 58 de la Llei de l'IRPF).",
                "D'aquests, menors de 3 anys", "Compta'ls també a la casella anterior.", "L'altre progenitor també aplica el mínim", "En aquest cas es reparteix a parts iguals."),
     }[lang]
     (cab, anio, anio_a, ing, ing_a, gas, gas_a, cuo, cuo_a, pag, pag_a, mod, mod_a, hijos_t, hijos, hijos_a, men, men_a, comp, comp_a) = t
@@ -93,13 +94,33 @@ def formulario_irpf(lang):
 
 
 FUENTES_IRPF = [
-    ("Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 (BOE)", BOE_LIRPF),
+    ("Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 y disposiciones adicionales 32.ª y 57.ª (BOE)", BOE_LIRPF),
     ("Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)", AEAT_ESCALAS),
     ("Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)", AEAT_MINIMOS),
     ("Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)", HACIENDA_2026),
     ("Comunitat Valenciana: Ley 5/2026, artículo 18 (BOE)", BOE_VALENCIA),
+    ("Extremadura: Ley 2/2026, disposición final segunda (BOE)", BOE_EXTREMADURA),
     FUENTE_RDL_43,
 ]
+
+# Ley de cada comunidad con su escala y sus mínimos (texto consolidado en el BOE, leído el 23-12-2026).
+LEYES = {
+    "andalucia": ("Andalucía: Ley 5/2021, artículos 23 y 23 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915"),
+    "aragon": ("Aragón: Decreto Legislativo 1/2005, artículo 110-1 (BOE)", "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006"),
+    "asturias": ("Asturias: Decreto Legislativo 2/2014, artículos 2, 2 bis y 2 ter (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945"),
+    "baleares": ("Illes Balears: Decreto Legislativo 1/2014, artículos 1 y 2 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925"),
+    "canarias": ("Canarias: Decreto Legislativo 1/2009, artículos 18 bis y 18 quater (BOE)", "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008"),
+    "cantabria": ("Cantabria: Decreto Legislativo 62/2008, artículo 1 (BOE)", "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028"),
+    "castilla_la_mancha": ("Castilla-La Mancha: Ley 8/2013, artículo 13 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368"),
+    "castilla_y_leon": ("Castilla y León: Decreto Legislativo 1/2013, artículos 1 y 1 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254"),
+    "cataluna": ("Cataluña: Decreto Legislativo 1/2024, artículos 611-1 y 611-2 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951"),
+    "extremadura": ("Extremadura: Decreto Legislativo 1/2018, artículo 1 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159"),
+    "galicia": ("Galicia: Decreto Legislativo 1/2011, artículos 4 y 4 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161"),
+    "la_rioja": ("La Rioja: Ley 10/2017, artículos 31 y 31 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750"),
+    "madrid": ("Comunidad de Madrid: Decreto Legislativo 1/2010, artículos 1, 2 y 2 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068"),
+    "murcia": ("Región de Murcia: Decreto Legislativo 1/2010, artículo 2 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542"),
+    "valenciana": ("Comunitat Valenciana: Ley 13/1997, artículos 2 y 2 bis (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202"),
+}
 
 IRPF_ES = {
     "lang": "es",
@@ -118,14 +139,14 @@ IRPF_ES = {
         ("¿En qué comunidad paga menos IRPF un autónomo?",
          "Depende de lo que ganes. Con 40.000 € de ingresos, 5.000 € de gastos y 4.000 € de cuotas en 2026, la más baja es Madrid y la más alta, Cataluña, con unos 420 € de diferencia. Pero el orden cambia con lo que ganas: con 25.000 € de ingresos, 3.000 € de gastos y 3.800 € de cuotas, la más baja es Extremadura, y con 100.000 €, 10.000 € de gastos y 6.500 € de cuotas, la más alta es también Extremadura. La tabla del resultado ordena las 15 comunidades con tus datos."),
         ("¿Qué cambia en 2026?",
-         f'Según el <a href="{HACIENDA_2026}">informe de Hacienda sobre las medidas autonómicas de 2026</a>, solo cambian las escalas de Extremadura, que baja los dos primeros tipos, y de la Comunitat Valenciana, que baja todos según la <a href="{BOE_VALENCIA}">Ley 5/2026</a>. El resto aplica la misma escala que en 2025.'),
+         f'Según el <a href="{HACIENDA_2026}">informe de Hacienda sobre las medidas autonómicas de 2026</a>, solo cambian las escalas de Extremadura, que baja los dos primeros tipos según la <a href="{BOE_EXTREMADURA}">Ley 2/2026</a>, y de la Comunitat Valenciana, que baja todos según la <a href="{BOE_VALENCIA}">Ley 5/2026</a>. El resto aplica la misma escala que en 2025.'),
         ("¿Incluye las deducciones autonómicas?",
-         "No. Cada comunidad tiene muchas deducciones propias, por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor."),
+         "No. Cada comunidad tiene deducciones propias, por ejemplo por alquiler, hijos o donativos, que dependen de tu situación. La calculadora aplica la escala y los mínimos, así que el resultado real puede ser algo menor."),
         ("¿Por qué no están el País Vasco ni Navarra?",
-         "Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye."),
+         "Porque tienen su propio IRPF foral, con normas distintas. Ceuta y Melilla tampoco están: sus residentes aplican la escala del artículo 65 de la Ley del IRPF y una deducción del 60 % de la cuota (artículo 68.4), que esta calculadora no incluye. En 2025 y 2026, esa deducción vale también para quien vive en la isla de La Palma (disposición adicional 57.ª)."),
     ],
-    "aviso": "es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. Las escalas de 2025 son las del Manual de Renta de la Agencia Tributaria y los mínimos autonómicos de 2026 se suponen iguales a los de 2025, porque el informe de Hacienda no recoge cambios. Fuentes:",
-    "fuentes": FUENTES_IRPF,
+    "aviso": "es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. Las escalas de 2025 son las del Manual de Renta de la Agencia Tributaria; las escalas y los mínimos de 2026 son los de la ley vigente de cada comunidad, consultada en el BOE el 23 de diciembre de 2026. Fuentes:",
+    "fuentes": [*FUENTES_IRPF, *LEYES.values()],
 }
 
 IRPF_CA = {
@@ -145,14 +166,14 @@ IRPF_CA = {
         ("A quina comunitat paga menys IRPF un autònom?",
          "Depèn del que guanyis. Amb 40.000 € d'ingressos, 5.000 € de despeses i 4.000 € de quotes el 2026, la més baixa és Madrid i la més alta, Catalunya, amb uns 420 € de diferència. Però l'ordre canvia amb el que guanyes: amb 25.000 € d'ingressos, 3.000 € de despeses i 3.800 € de quotes, la més baixa és Extremadura, i amb 100.000 €, 10.000 € de despeses i 6.500 € de quotes, la més alta també és Extremadura. La taula del resultat ordena les 15 comunitats amb les teves dades."),
         ("Què canvia el 2026?",
-         f'Segons l\'<a href="{HACIENDA_2026}">informe d\'Hisenda sobre les mesures autonòmiques del 2026</a>, només canvien les escales d\'Extremadura, que baixa els dos primers tipus, i de la Comunitat Valenciana, que els baixa tots segons la <a href="{BOE_VALENCIA}">Llei 5/2026</a>. La resta aplica la mateixa escala que el 2025.'),
+         f'Segons l\'<a href="{HACIENDA_2026}">informe d\'Hisenda sobre les mesures autonòmiques del 2026</a>, només canvien les escales d\'Extremadura, que baixa els dos primers tipus segons la <a href="{BOE_EXTREMADURA}">Llei 2/2026</a>, i de la Comunitat Valenciana, que els baixa tots segons la <a href="{BOE_VALENCIA}">Llei 5/2026</a>. La resta aplica la mateixa escala que el 2025.'),
         ("Inclou les deduccions autonòmiques?",
-         "No. Cada comunitat té moltes deduccions pròpies, per lloguer, fills o donatius, que depenen de la teva situació. La calculadora aplica l'escala i els mínims, així que el resultat real pot ser una mica menor."),
+         "No. Cada comunitat té deduccions pròpies, per exemple per lloguer, fills o donatius, que depenen de la teva situació. La calculadora aplica l'escala i els mínims, així que el resultat real pot ser una mica menor."),
         ("Per què no hi són el País Basc ni Navarra?",
-         "Perquè tenen el seu propi IRPF foral, amb normes diferents. Ceuta i Melilla tampoc no hi són: els seus residents apliquen l'escala de l'article 65 de la Llei de l'IRPF i una deducció del 60 % de la quota (article 68.4), que aquesta calculadora no inclou."),
+         "Perquè tenen el seu propi IRPF foral, amb normes diferents. Ceuta i Melilla tampoc no hi són: els seus residents apliquen l'escala de l'article 65 de la Llei de l'IRPF i una deducció del 60 % de la quota (article 68.4), que aquesta calculadora no inclou. El 2025 i el 2026, aquesta deducció val també per a qui viu a l'illa de La Palma (disposició addicional 57a)."),
     ],
-    "aviso": "és una estimació orientativa i no substitueix la declaració ni el consell d'un assessor fiscal. Les escales del 2025 són les del Manual de Renda de l'Agència Tributària i els mínims autonòmics del 2026 se suposen iguals als del 2025, perquè l'informe d'Hisenda no en recull canvis. Fonts, en castellà:",
-    "fuentes": FUENTES_IRPF,
+    "aviso": "és una estimació orientativa i no substitueix la declaració ni el consell d'un assessor fiscal. Les escales del 2025 són les del Manual de Renda de l'Agència Tributària; les escales i els mínims del 2026 són els de la llei vigent de cada comunitat, consultada al BOE el 23 de desembre de 2026. Fonts, en castellà:",
+    "fuentes": [*FUENTES_IRPF, *LEYES.values()],
 }
 
 # ---------------------------------------------------------------- Calendario fiscal 2027
@@ -165,7 +186,7 @@ FILAS_CALENDARIO = {
         ("Hasta el 1 de febrero", "Modelos 190 y 180: resúmenes anuales de retenciones", "Si presentas los modelos 111 o 115.", None),
         ("Hasta el 1 de marzo", "Modelo 347: operaciones con terceros", "Si superas 3.005,06 € con un mismo cliente o proveedor en 2026. Plazo de febrero, que acaba en domingo.", None),
         ("Del 1 al 20 de abril", "Modelos 303, 130, 111 y 115 del 1T de 2027", "", "m303"),
-        ("De abril a junio", "Renta 2026 (modelo 100)", "Hacienda publica las fechas exactas cada año. Normalmente acaba el 30 de junio.", "irpf_es"),
+        ("Fechas sin publicar", "Renta 2026 (modelo 100)", "Hacienda aún no ha publicado las fechas de 2027. La renta de 2025 se presentó del 8 de abril al 30 de junio de 2026.", "irpf_es"),
         ("Del 1 al 20 de julio", "Modelos 303, 130, 111 y 115 del 2T de 2027", "", "m130"),
         ("Del 1 al 20 de octubre", "Modelos 303, 130, 111 y 115 del 3T de 2027", "", "m303"),
         ("Hasta el 20 de enero de 2028", "Modelos 111 y 115 del 4T de 2027", "Solo si tienes trabajadores, pagas a profesionales con retención o alquilas un local.", None),
@@ -179,7 +200,7 @@ FILAS_CALENDARIO = {
         ("Fins a l'1 de febrer", "Models 190 i 180: resums anuals de retencions", "Si presentes els models 111 o 115.", None),
         ("Fins a l'1 de març", "Model 347: operacions amb tercers", "Si superes 3.005,06 € amb un mateix client o proveïdor el 2026. Termini de febrer, que acaba en diumenge.", None),
         ("De l'1 al 20 d'abril", "Models 303, 130, 111 i 115 del 1T del 2027", "", "m303"),
-        ("D'abril a juny", "Renda 2026 (model 100)", "Hisenda publica les dates exactes cada any. Normalment acaba el 30 de juny.", "irpf_es"),
+        ("Dates sense publicar", "Renda 2026 (model 100)", "Hisenda encara no ha publicat les dates del 2027. La renda del 2025 es va presentar del 8 d'abril al 30 de juny del 2026.", "irpf_es"),
         ("De l'1 al 20 de juliol", "Models 303, 130, 111 i 115 del 2T del 2027", "", "m130"),
         ("De l'1 al 20 d'octubre", "Models 303, 130, 111 i 115 del 3T del 2027", "", "m303"),
         ("Fins al 20 de gener del 2028", "Models 111 i 115 del 4T del 2027", "Només si tens treballadors, pagues professionals amb retenció o lloges un local.", None),
@@ -187,10 +208,11 @@ FILAS_CALENDARIO = {
     ],
 }
 # Último día de cada fila de la tabla, en el mismo orden (lo comprueba la verificación del calendario).
-# La renta no tiene fecha fija: se pone el 30 de junio, su final habitual, y el aviso lo dice.
+# La renta de 2026 no tiene fechas publicadas: va con None y no entra en el archivo del calendario.
+# Cuando salga la orden, pon aquí el último día y las fechas en la tabla.
 FECHAS_CALENDARIO = [
     "2027-01-20", "2027-02-01", "2027-02-01", "2027-02-01", "2027-02-01", "2027-03-01",
-    "2027-04-20", "2027-06-30", "2027-07-20", "2027-10-20", "2028-01-20", "2028-01-31",
+    "2027-04-20", None, "2027-07-20", "2027-10-20", "2028-01-20", "2028-01-31",
 ]
 assert all(len(FECHAS_CALENDARIO) == len(f) for f in FILAS_CALENDARIO.values())
 ARCHIVO_ICS = {"es": "plazos-fiscales-2027.ics", "ca": "terminis-fiscals-2027.ics"}
@@ -202,7 +224,6 @@ TEXTOS_ICS = {
     "es": {
         "nombre": "Plazos fiscales del autónomo 2027",
         "ultimo": "Último día: {que}",
-        "renta": "Renta 2026 (modelo 100): final habitual del plazo",
         "confirma": "Confirma la fecha en el calendario del contribuyente de la Agencia Tributaria.",
         "mas": "Calendario y calculadoras gratis: {url}",
         "aviso": "Dentro de 5 días acaba un plazo fiscal: {que}",
@@ -211,7 +232,6 @@ TEXTOS_ICS = {
     "ca": {
         "nombre": "Terminis fiscals de l'autònom 2027",
         "ultimo": "Últim dia: {que}",
-        "renta": "Renda 2026 (model 100): final habitual del termini",
         "confirma": "Confirma la data al calendari del contribuent de l'Agència Tributària.",
         "mas": "Calendari i calculadores gratuïtes: {url}",
         "aviso": "D'aquí a 5 dies acaba un termini fiscal: {que}",
@@ -244,10 +264,12 @@ def calendario_ics(lang, url):
     lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Calculadoras para autonomos//Calendario fiscal 2027//" + lang.upper(),
               "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + _escapar_ics(t["nombre"]), "X-WR-TIMEZONE:Europe/Madrid"]
     for n, ((plazo, que, detalle, _), fecha) in enumerate(zip(FILAS_CALENDARIO[lang], FECHAS_CALENDARIO), 1):
+        if fecha is None:
+            continue
         dia = fecha.replace("-", "")
         siguiente = (datetime.date.fromisoformat(fecha) + datetime.timedelta(days=1)).strftime("%Y%m%d")
         que_minuscula = que[0].lower() + que[1:] if que.startswith("Model") else que
-        resumen = t["renta"] if que.startswith(("Renta", "Renda")) else t["ultimo"].format(que=que_minuscula)
+        resumen = t["ultimo"].format(que=que_minuscula)
         novedad = t["novedad"] if "2027" in que and ("303" in que or "130" in que) else ""
         descripcion = " ".join(x for x in (f"{plazo}.", detalle, novedad, t["confirma"]) if x) + "\n" + t["mas"].format(url=url)
         lineas += [
@@ -289,11 +311,11 @@ def cuerpo_calendario(lang):
     enlace_txt = {"es": "Calcular", "ca": "Calcular"}[lang]
     titulo, intro, nota = {
         "es": ("Plazos de 2027 para autónomos",
-               "Estos son los plazos habituales de un autónomo en estimación directa que presenta el IVA y el IRPF cada trimestre.",
-               "Si domicilias el pago, el plazo para hacerlo acaba unos días antes. Si un plazo termina en sábado, domingo o festivo nacional, pasa al siguiente día hábil."),
+               "Estos son los plazos de un autónomo en estimación directa que presenta el IVA y el IRPF cada trimestre.",
+               "Si domicilias el pago, el plazo para hacerlo acaba unos días antes. Si un plazo termina en sábado, domingo o festivo, pasa al siguiente día hábil (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">artículo 30 de la Ley 39/2015</a>)."),
         "ca": ("Terminis del 2027 per a autònoms",
-               "Aquests són els terminis habituals d'un autònom en estimació directa que presenta l'IVA i l'IRPF cada trimestre.",
-               "Si domicilies el pagament, el termini per fer-ho acaba uns dies abans. Si un termini acaba en dissabte, diumenge o festiu nacional, passa al dia hàbil següent."),
+               "Aquests són els terminis d'un autònom en estimació directa que presenta l'IVA i l'IRPF cada trimestre.",
+               "Si domicilies el pagament, el termini per fer-ho acaba uns dies abans. Si un termini acaba en dissabte, diumenge o festiu, passa al dia hàbil següent (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">article 30 de la Llei 39/2015</a>)."),
     }[lang]
     filas = []
     for plazo, que, detalle, calc in FILAS_CALENDARIO[lang]:
@@ -303,10 +325,10 @@ def cuerpo_calendario(lang):
     cuerpo = "\n".join(filas)
     boton, ayuda = {
         "es": ("Añadir los plazos a mi calendario",
-               f"Descarga un archivo con los {len(FECHAS_CALENDARIO)} plazos de la tabla, cada uno con un aviso 5 días antes si tu calendario lo admite. "
+               f"Descarga un archivo con los {sum(f is not None for f in FECHAS_CALENDARIO)} plazos de la tabla que ya tienen fecha, cada uno con un aviso 5 días antes si tu calendario lo admite. "
                "En iPhone, Mac y Outlook se abre con tu calendario; en Google Calendar, impórtalo desde el ordenador en Configuración › Importar y exportar."),
         "ca": ("Afegeix els terminis al meu calendari",
-               f"Descarrega un fitxer amb els {len(FECHAS_CALENDARIO)} terminis de la taula, cadascun amb un avís 5 dies abans si el teu calendari ho admet. "
+               f"Descarrega un fitxer amb els {sum(f is not None for f in FECHAS_CALENDARIO)} terminis de la taula que ja tenen data, cadascun amb un avís 5 dies abans si el teu calendari ho admet. "
                "A l'iPhone, al Mac i a l'Outlook s'obre amb el teu calendari; a Google Calendar, importa'l des de l'ordinador a Configuració › Importa i exporta."),
     }[lang]
     icono = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -353,9 +375,9 @@ CALENDARIO_ES = {
         ("¿Qué es el modelo 347?",
          "Es la declaración de operaciones con terceros. Hay que presentarla en febrero si en el año has facturado o comprado más de 3.005,06 €, IVA incluido, a una misma persona o empresa, salvo que esas operaciones ya estén en otros modelos."),
         ("¿Estas fechas son oficiales?",
-         f'Son los plazos habituales que fija la normativa, aplicados a 2027 con la regla de que un plazo que acaba en día inhábil pasa al siguiente día hábil. La Agencia Tributaria publica cada año su <a href="{AEAT_CALENDARIO}">calendario del contribuyente</a>: compruébalo cuando salga.'),
+         f'Son los plazos que fija la normativa, aplicados a 2027 con la regla de que un plazo que acaba en día inhábil pasa al siguiente día hábil. La Agencia Tributaria publica cada año su <a href="{AEAT_CALENDARIO}">calendario del contribuyente</a>: compruébalo cuando salga.'),
     ],
-    "aviso": "es un resumen orientativo de los plazos más habituales y no incluye todos los modelos ni los plazos de las haciendas forales. Confirma las fechas en el calendario oficial de la Agencia Tributaria. Fuentes:",
+    "aviso": "es un resumen orientativo de los plazos de un autónomo en estimación directa y no incluye todos los modelos ni los plazos de las haciendas forales. Confirma las fechas en el calendario oficial de la Agencia Tributaria. Fuentes:",
     "fuentes": [
         ("Plazos de presentación del modelo 303 (Agencia Tributaria)", AEAT_PLAZO_303),
         ("Calendario del contribuyente (Agencia Tributaria)", AEAT_CALENDARIO),
@@ -363,6 +385,8 @@ CALENDARIO_ES = {
         ("Plazos del modelo 347 en 2027: hasta el 1 de marzo (Agencia Tributaria)", "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazos-presentacion.html"),
         ("Modelo 347: más de 3.005,06 € con IVA incluido (Agencia Tributaria)", "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/8-declaraciones-informativas/8_2-declaracion-anual-operaciones-terceros-347.html"),
         ("Reglamento del IRPF, artículo 108: plazos de los modelos 111, 115, 180 y 190 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a108"),
+        ("Orden HAC/277/2026: fechas de la renta de 2025 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7041"),
+        ("Ley 39/2015, artículo 30: plazos que acaban en día inhábil (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30"),
         ("Ley General Tributaria, artículo 27 (BOE)", BOE_LGT),
         ("Real Decreto-ley 43/2026: pagos del IVA y del IRPF desde 2027 (BOE)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"),
     ],
@@ -389,14 +413,14 @@ CALENDARIO_CA = {
         ("Què és el model 347?",
          "És la declaració d'operacions amb tercers. S'ha de presentar al febrer si durant l'any has facturat o comprat més de 3.005,06 €, IVA inclòs, a una mateixa persona o empresa, llevat que aquestes operacions ja figurin en altres models."),
         ("Aquestes dates són oficials?",
-         f'Són els terminis habituals que fixa la normativa, aplicats al 2027 amb la regla que un termini que acaba en dia inhàbil passa al dia hàbil següent. L\'Agència Tributària publica cada any el seu <a href="{AEAT_CALENDARIO}">calendari del contribuent</a>: comprova-ho quan surti.'),
+         f'Són els terminis que fixa la normativa, aplicats al 2027 amb la regla que un termini que acaba en dia inhàbil passa al dia hàbil següent. L\'Agència Tributària publica cada any el seu <a href="{AEAT_CALENDARIO}">calendari del contribuent</a>: comprova-ho quan surti.'),
     ],
-    "aviso": "és un resum orientatiu dels terminis més habituals i no inclou tots els models ni els terminis de les hisendes forals. Confirma les dates al calendari oficial de l'Agència Tributària. Fonts, en castellà:",
+    "aviso": "és un resum orientatiu dels terminis d'un autònom en estimació directa i no inclou tots els models ni els terminis de les hisendes forals. Confirma les dates al calendari oficial de l'Agència Tributària. Fonts, en castellà:",
     "fuentes": CALENDARIO_ES["fuentes"],
 }
 
 # ---------------------------------------------------------------- Sueldo neto y cuánto facturar para toda España
-FUENTES_SUELDO = [("Cuota de autónomos: Orden PJC/297/2026 (BOE)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296"), *FUENTES_IRPF[:3], FUENTE_RDL_43]
+FUENTES_SUELDO = [("Cuota de autónomos: Orden PJC/297/2026 (BOE)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296"), *FUENTES_IRPF[:4], FUENTE_RDL_43]
 
 
 def a_toda_espana(p):

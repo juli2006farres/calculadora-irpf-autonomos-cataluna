@@ -142,25 +142,6 @@ TRIGGER:-P4DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plazo-20270630-08-ca@juli2006farres.github.io
-DTSTAMP:20261125T000000Z
-DTSTART;VALUE=DATE:20270630
-DTEND;VALUE=DATE:20270701
-SUMMARY:Renda 2026 (model 100): final habitual del termini
-DESCRIPTION:D'abril a juny. Hisenda publica les dates exactes cada any. Nor
- malment acaba el 30 de juny. Confirma la data al calendari del contribuent
-  de l'Agència Tributària.\nCalendari i calculadores gratuïtes: https://
- calculadorasautonomos.es/ca/calendari-fiscal-autonoms-2027/
-URL:https://calculadorasautonomos.es/ca/calendari-fiscal-autonoms-2027/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:D'aquí a 5 dies acaba un termini fiscal: Renda 2026 (model 100
- )
-TRIGGER:-P4DT15H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plazo-20270720-09-ca@juli2006farres.github.io
 DTSTAMP:20261125T000000Z
 DTSTART;VALUE=DATE:20270720

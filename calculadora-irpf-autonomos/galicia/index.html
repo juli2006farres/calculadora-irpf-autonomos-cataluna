@@ -32,7 +32,7 @@
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Cualquiera",
         "inLanguage": "es",
-        "dateModified": "2026-11-25",
+        "dateModified": "2026-12-23",
         "author": {
           "@type": "Person",
           "name": "Juli Farrés",
@@ -92,7 +92,7 @@
             "name": "¿Sirve si estoy en módulos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. La calculadora es para la estimación directa, la que usa la mayoría de autónomos. En módulos (estimación objetiva), el rendimiento no sale de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, y el pago trimestral se hace con el modelo 131."
+              "text": "No. La calculadora es para la estimación directa. En módulos (estimación objetiva), el rendimiento no sale de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, y el pago trimestral se hace con el modelo 131."
             }
           },
           {
@@ -174,7 +174,7 @@
     <h1>Calculadora de IRPF para autónomos en Galicia</h1>
     <p class="entradilla">Calcula el IRPF de tu actividad con la escala estatal y la de Galicia, en 2025 o 2026, y mira cuánto pagarías con los mismos datos en las otras 14 comunidades.</p>
     <ul class="chips"><li>Gratis</li><li>Sin registro</li><li>Sin cookies</li><li>Datos oficiales</li></ul>
-    <p class="actualizado">Por <a href="../../sobre-esta-web/">Juli Farrés</a> · <time datetime="2026-11-25">Revisado el 25 de noviembre de 2026 · datos de 2025 y 2026</time> · Incluye el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.</p>
+    <p class="actualizado">Por <a href="../../sobre-esta-web/">Juli Farrés</a> · <time datetime="2026-12-23">Revisado el 23 de diciembre de 2026 · datos de 2025 y 2026</time> · Incluye el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.</p>
   </div>
 </section>
 <main>
@@ -227,7 +227,7 @@
         <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
       </div>
       <div>
-        <label for="modalidad">Estimación<span class="ayuda">La que usas en el IRPF. La más habitual es la simplificada.</span></label>
+        <label for="modalidad">Estimación<span class="ayuda">La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF).</span></label>
         <select id="modalidad" name="modalidad">
           <option value="directa_simplificada" selected>Directa simplificada</option>
           <option value="directa_normal">Directa normal</option>
@@ -246,7 +246,7 @@
       <summary>Hijos y otros descendientes</summary>
       <div class="rejilla" style="margin-top:12px">
       <div>
-        <label for="hijos">Descendientes que dan derecho al mínimo<span class="ayuda" id="ayuda-hijos">En general, menores de 25 años que viven contigo.</span></label>
+        <label for="hijos">Descendientes que dan derecho al mínimo<span class="ayuda" id="ayuda-hijos">Menores de 25 años, o con discapacidad a cualquier edad, que viven contigo y no tienen rentas de más de 8.000 € al año (art. 58 de la Ley del IRPF).</span></label>
         <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
       </div>
       <div>
@@ -367,7 +367,7 @@
     <h3>¿Y si facturo a través de una sociedad (SL)?</h3>
     <p>Entonces la sociedad no paga IRPF, sino el Impuesto sobre Sociedades, y esta calculadora no sirve para ese caso. Lo que la sociedad te pague a ti sí tributa en tu IRPF, pero con otras reglas.</p>
     <h3>¿Sirve si estoy en módulos?</h3>
-    <p>No. La calculadora es para la estimación directa, la que usa la mayoría de autónomos. En módulos (estimación objetiva), el rendimiento no sale de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, y el pago trimestral se hace con el modelo 131.</p>
+    <p>No. La calculadora es para la estimación directa. En módulos (estimación objetiva), el rendimiento no sale de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, y el pago trimestral se hace con el modelo 131.</p>
     <h3>¿Incluye las deducciones autonómicas de Galicia?</h3>
     <p>No. Las deducciones por alquiler, hijos, donativos y otras dependen de tu situación y no entran en el cálculo, así que el resultado real puede ser algo menor.</p>
     <h3>¿La cuota de autónomos también cambia según la comunidad?</h3>
@@ -406,8 +406,8 @@
   </section>
 
   <div class="aviso">
-    <strong>Aviso:</strong> es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. No incluye las deducciones autonómicas. Los mínimos autonómicos de 2026 se suponen iguales a los de 2025, porque el informe de Hacienda no recoge cambios. Fuentes:
-    <ul><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764">Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 (BOE)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html">Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)</a></li></ul>
+    <strong>Aviso:</strong> es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. No incluye las deducciones autonómicas. La escala y los mínimos de 2026 son los de la ley vigente de la comunidad, consultada en el BOE el 23 de diciembre de 2026. Fuentes:
+    <ul><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764">Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 y disposiciones adicionales 32.ª y 57.ª (BOE)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html">Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161">Galicia: Decreto Legislativo 1/2011, artículos 4 y 4 bis (BOE)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)</a></li></ul>
   </div>
 </div>
 </main>

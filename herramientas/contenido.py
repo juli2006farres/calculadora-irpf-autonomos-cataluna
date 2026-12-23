@@ -73,7 +73,7 @@ FACTURA_ES = {
         ("¿Qué retención de IRPF pongo en mis facturas?",
          f'Los profesionales aplican un 15 %. Si empiezas una actividad profesional, puedes aplicar un 7 % el año de inicio y los dos siguientes, siempre que no hayas ejercido ninguna actividad profesional el año anterior y se lo comuniques a tu cliente, según el <a href="{BOE_RIRPF}#a95">artículo 95.1 del Reglamento del IRPF</a>.'),
         ("¿Cuándo no hay que poner retención?",
-         f"En general, cuando el cliente es un particular, porque los particulares no están obligados a retener (<a href=\"{BOE_RIRPF}#a76\">artículo 76 del Reglamento del IRPF</a>), y en la mayoría de actividades empresariales, como el comercio o la hostelería. Retienen las empresas y los autónomos que pagan servicios profesionales."),
+         f"En general, cuando el cliente es un particular, porque los particulares no están obligados a retener (<a href=\"{BOE_RIRPF}#a76\">artículo 76 del Reglamento del IRPF</a>), y en las actividades empresariales, como el comercio o la hostelería. Las agrícolas, ganaderas y forestales y algunas en módulos sí llevan retención, con sus propios porcentajes (<a href=\"{BOE_RIRPF}#a95\">artículo 95</a>). Retienen las empresas y los autónomos que pagan servicios profesionales."),
         ("¿Qué tipo de IVA aplico?",
          "El general es del 21 %. Algunos bienes y servicios llevan el 10 % o el 4 %, y otros están exentos, como muchos servicios sanitarios o de enseñanza. Depende de lo que vendas, así que consúltalo si tienes dudas."),
         ("¿Cómo calculo cuánto facturar para cobrar una cantidad?",
@@ -115,7 +115,7 @@ FACTURA_CA = {
         ("Quina retenció d'IRPF poso a les meves factures?",
          f'Els professionals apliquen un 15 %. Si comences una activitat professional, pots aplicar un 7 % l\'any d\'inici i els dos següents, sempre que no hagis exercit cap activitat professional l\'any anterior i ho comuniquis al teu client, segons l\'<a href="{BOE_RIRPF}#a95">article 95.1 del Reglament de l\'IRPF</a>.'),
         ("Quan no s'ha de posar retenció?",
-         f"En general, quan el client és un particular, perquè els particulars no estan obligats a retenir (<a href=\"{BOE_RIRPF}#a76\">article 76 del Reglament de l'IRPF</a>), i en la majoria d'activitats empresarials, com el comerç o l'hostaleria. Retenen les empreses i els autònoms que paguen serveis professionals."),
+         f"En general, quan el client és un particular, perquè els particulars no estan obligats a retenir (<a href=\"{BOE_RIRPF}#a76\">article 76 del Reglament de l'IRPF</a>), i en les activitats empresarials, com el comerç o l'hostaleria. Les agrícoles, ramaderes i forestals i algunes en mòduls sí que porten retenció, amb els seus propis percentatges (<a href=\"{BOE_RIRPF}#a95\">article 95</a>). Retenen les empreses i els autònoms que paguen serveis professionals."),
         ("Quin tipus d'IVA aplico?",
          "El general és del 21 %. Alguns béns i serveis porten el 10 % o el 4 %, i d'altres estan exempts, com molts serveis sanitaris o d'ensenyament. Depèn del que venguis, així que consulta-ho si tens dubtes."),
         ("Com calculo quant facturar per cobrar una quantitat?",
@@ -143,7 +143,7 @@ SUELDO_ES = {
 {campo("ingresos", "Ingresos anuales (€)", "Lo que prevés facturar en el año, sin IVA.", "40000")}
 {campo("gastos", "Gastos deducibles (€)", "Sin contar las cuotas de autónomo.", "5000")}
 {campo("cuota", "Cuota de autónomos al mes (€)", "Déjala vacía para usar la cuota mínima de tu tramo.", "", ' placeholder="Mínima de tu tramo"')}
-{seleccion("modalidad", "Estimación en el IRPF", MODALIDAD["es"], "La que usas en el IRPF. La más habitual es la simplificada.")}
+{seleccion("modalidad", "Estimación en el IRPF", MODALIDAD["es"], "La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF).")}
     </div>
 {casilla("inicio", "Acabo de empezar como autónomo", "Reducción del 20 % del IRPF (art. 32.3 de la Ley del IRPF). Márcala solo si no tuviste actividad económica el año anterior al inicio, es tu primer o segundo año con beneficios y no facturas más del 50 % a quien te pagó como asalariado ese año anterior.")}
 {casilla("cliente", "Cumplo los requisitos de la reducción para autónomos dependientes", "Art. 32.2.2.º de la Ley del IRPF: entre otros, un único cliente no vinculado y gastos que no superen el 30 % de los ingresos.")}""",
@@ -183,7 +183,7 @@ SUELDO_CA = {
 {campo("ingresos", "Ingressos anuals (€)", "El que preveus facturar durant l'any, sense IVA.", "40000")}
 {campo("gastos", "Despeses deduïbles (€)", "Sense comptar les quotes d'autònom.", "5000")}
 {campo("cuota", "Quota d'autònoms al mes (€)", "Deixa-la buida per fer servir la quota mínima del teu tram.", "", ' placeholder="Mínima del teu tram"')}
-{seleccion("modalidad", "Estimació a l'IRPF", MODALIDAD["ca"], "La que fas servir a l'IRPF. La més habitual és la simplificada.")}
+{seleccion("modalidad", "Estimació a l'IRPF", MODALIDAD["ca"], "La que fas servir a l'IRPF. La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF).")}
     </div>
 {casilla("inicio", "Acabo de començar com a autònom", "Reducció del 20 % de l'IRPF (art. 32.3 de la Llei de l'IRPF). Marca-la només si no vas tenir activitat econòmica l'any anterior a l'inici, és el teu primer o segon any amb beneficis i no factures més del 50 % a qui et va pagar com a assalariat aquell any anterior.")}
 {casilla("cliente", "Compleixo els requisits de la reducció per a autònoms dependents", "Art. 32.2.2n de la Llei de l'IRPF: entre d'altres, un únic client no vinculat i despeses que no superin el 30 % dels ingressos.")}""",
@@ -230,7 +230,7 @@ M130_ES = {
     "og_titulo": "Calculadora del modelo 130",
     "og_descripcion": "Cuánto pagar en cada modelo 130 del año, trimestre a trimestre.",
     "h1": "Calculadora del modelo 130: el pago trimestral del IRPF",
-    "entradilla": "Calcula cuánto pagar en cada modelo 130 del año. Escribe los ingresos, gastos y retenciones de cada trimestre y verás las casillas principales. Vale para toda España salvo el País Vasco y Navarra, que tienen sus propios modelos, y Ceuta y Melilla, donde el pago se reduce un 60 %.",
+    "entradilla": "Calcula cuánto pagar en cada modelo 130 del año. Escribe los ingresos, gastos y retenciones de cada trimestre y verás las casillas principales. Vale para toda España salvo el País Vasco y Navarra, que tienen sus propios modelos, y Ceuta y Melilla, donde el pago se reduce un 60 %. En el 3T y el 4T de 2026, esa reducción vale también para La Palma.",
     "formulario": f"""    <h2>Tus datos del año</h2>
     <div class="rejilla">
 {seleccion("modalidad", "Estimación directa", MODALIDAD["es"], "En simplificada se suman los gastos de difícil justificación.")}
@@ -270,7 +270,7 @@ M130_CA = {
     "og_titulo": "Calculadora del model 130",
     "og_descripcion": "Quant pagar en cada model 130 de l'any, trimestre a trimestre.",
     "h1": "Calculadora del model 130: el pagament trimestral de l'IRPF",
-    "entradilla": "Calcula quant pagar en cada model 130 de l'any. Escriu els ingressos, les despeses i les retencions de cada trimestre i veuràs les caselles principals. Serveix per a tot Espanya excepte el País Basc i Navarra, que tenen els seus propis models, i Ceuta i Melilla, on el pagament es redueix un 60 %.",
+    "entradilla": "Calcula quant pagar en cada model 130 de l'any. Escriu els ingressos, les despeses i les retencions de cada trimestre i veuràs les caselles principals. Serveix per a tot Espanya excepte el País Basc i Navarra, que tenen els seus propis models, i Ceuta i Melilla, on el pagament es redueix un 60 %. El 3T i el 4T del 2026, aquesta reducció val també per a La Palma.",
     "formulario": f"""    <h2>Les teves dades de l'any</h2>
     <div class="rejilla">
 {seleccion("modalidad", "Estimació directa", MODALIDAD["ca"], "En simplificada se sumen les despeses de difícil justificació.")}

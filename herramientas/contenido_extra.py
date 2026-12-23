@@ -35,8 +35,12 @@ IVA_ES = {
         ("¿Qué es la base imponible?",
          "Es el precio sin IVA. Sobre ella se calculan el IVA y, en las facturas de los profesionales, la retención de IRPF."),
     ],
-    "aviso": "es una estimación orientativa. El tipo que corresponde depende de cada producto o servicio, así que consúltalo si tienes dudas. Fuente:",
-    "fuentes": [("Ley 37/1992 del IVA, artículos 3, 90 y 91 (BOE)", BOE_IVA)],
+    "aviso": "es una estimación orientativa. El tipo que corresponde depende de cada producto o servicio, así que consúltalo si tienes dudas. Fuentes:",
+    "fuentes": [
+        ("Ley 37/1992 del IVA, artículos 3, 90 y 91 (BOE)", BOE_IVA),
+        ("IGIC de Canarias: Ley 20/1991 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14463"),
+        ("IPSI de Ceuta y Melilla: Ley 8/1991 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-1991-7645"),
+    ],
 }
 
 IVA_CA = {
@@ -71,7 +75,7 @@ IVA_CA = {
         ("Què és la base imposable?",
          "És el preu sense IVA. Sobre aquesta base es calculen l'IVA i, a les factures dels professionals, la retenció d'IRPF."),
     ],
-    "aviso": "és una estimació orientativa. El tipus que correspon depèn de cada producte o servei, així que consulta-ho si tens dubtes. Font, en castellà:",
+    "aviso": "és una estimació orientativa. El tipus que correspon depèn de cada producte o servei, així que consulta-ho si tens dubtes. Fonts, en castellà:",
     "fuentes": IVA_ES["fuentes"],
 }
 
@@ -100,7 +104,7 @@ OBJETIVO_ES = {
 {campo("neto", "Sueldo neto que quieres al mes (€)", "Lo que quieres que te quede limpio, en 12 pagas.", "2000")}
 {campo("gastos", "Gastos de la actividad al año (€)", "Sin contar las cuotas de autónomo.", "5000")}
 {campo("horas", "Horas que facturas al mes", "Solo las que cobras a clientes, no las de gestión.", "120")}
-{seleccion("modalidad", "Estimación en el IRPF", MODALIDAD["es"], "La que usas en el IRPF. La más habitual es la simplificada.")}
+{seleccion("modalidad", "Estimación en el IRPF", MODALIDAD["es"], "La que usas en el IRPF. La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF).")}
     </div>
 {casilla("inicio", *INICIO["es"])}
 {casilla("cliente", *CLIENTE["es"])}""",
@@ -135,7 +139,7 @@ OBJETIVO_CA = {
 {campo("neto", "Sou net que vols al mes (€)", "El que vols que et quedi net, en 12 pagues.", "2000")}
 {campo("gastos", "Despeses de l'activitat a l'any (€)", "Sense comptar les quotes d'autònom.", "5000")}
 {campo("horas", "Hores que factures al mes", "Només les que cobres als clients, no les de gestió.", "120")}
-{seleccion("modalidad", "Estimació a l'IRPF", MODALIDAD["ca"], "La que fas servir a l'IRPF. La més habitual és la simplificada.")}
+{seleccion("modalidad", "Estimació a l'IRPF", MODALIDAD["ca"], "La que fas servir a l'IRPF. La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF).")}
     </div>
 {casilla("inicio", *INICIO["ca"])}
 {casilla("cliente", *CLIENTE["ca"])}""",

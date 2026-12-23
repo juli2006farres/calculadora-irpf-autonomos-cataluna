@@ -74,11 +74,11 @@ def formulario_rendimiento(lang):
         "es": ("Tus datos de 2026", "Ingresos anuales (€)", "Lo que facturas en el año, sin IVA.",
                "Gastos deducibles (€)", "Sin IVA y sin contar las cuotas de autónomo.",
                "Cuota de autónomos al mes (€)", "Déjala vacía para usar la cuota mínima de tu tramo.", "Mínima de tu tramo",
-               "Estimación en el IRPF", "La más habitual es la simplificada."),
+               "Estimación en el IRPF", "La simplificada se aplica si el año anterior facturaste como máximo 600.000 € y no has renunciado a ella (art. 28 del Reglamento del IRPF)."),
         "ca": ("Les teves dades del 2026", "Ingressos anuals (€)", "El que factures en l'any, sense IVA.",
                "Despeses deduïbles (€)", "Sense IVA i sense comptar les quotes d'autònom.",
                "Quota d'autònoms al mes (€)", "Deixa-la buida per fer servir la quota mínima del teu tram.", "Mínima del teu tram",
-               "Estimació a l'IRPF", "La més habitual és la simplificada."),
+               "Estimació a l'IRPF", "La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF)."),
     }[lang]
     cab, ing, ing_a, gas, gas_a, cuo, cuo_a, cuo_p, mod, mod_a = t
     return f"""    <h2>{cab}</h2>
@@ -243,10 +243,10 @@ def cuerpo_guia_130(lang):
             "Aplicar en el cuarto trimestre de 2026 el 5 % de gastos de difícil justificación en lugar del 10 %.",
             "Pensar que un resultado negativo del cuarto trimestre pasa al año siguiente: se presenta como «negativa» y lo pagado de más se descuenta en la renta.",
         ])
-        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso, baja el pago al 19 % para muchos autónomos, '
+        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso, baja el pago al 19 % si en 2025 facturaste menos de 250.000 €, '
                    f'deja de exigir el modelo 130 a algunos y permite que Hacienda calcule el pago y lo cargue en tu cuenta. Compruébalo en la '
                    f'<a href="{r["m130_2027"]}">calculadora del modelo 130 en 2027</a>. Todos los plazos del año están en el <a href="{r["calendario"]}">calendario fiscal 2027</a>.')
-        titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: los cuatro trimestres de 2026", "Errores frecuentes", "¿Y en 2027?")
+        titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: los cuatro trimestres de 2026", "Errores que hay que evitar", "¿Y en 2027?")
     else:
         intro_casillas = ("El model té tres apartats: el I per a les activitats en estimació directa, el II per a les agrícoles i el III amb el resultat. "
                           "La columna de la dreta és l'exemple de més avall.")
@@ -265,10 +265,10 @@ def cuerpo_guia_130(lang):
             "Aplicar al quart trimestre del 2026 el 5 % de despeses de difícil justificació en lloc del 10 %.",
             "Pensar que un resultat negatiu del quart trimestre passa a l'any següent: es presenta com a «negativa» i el que s'ha pagat de més es descompta a la renda.",
         ])
-        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés, abaixa el pagament al 19 % per a molts autònoms, '
+        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés, abaixa el pagament al 19 % si el 2025 vas facturar menys de 250.000 €, '
                    f'deixa d\'exigir el model 130 a alguns i permet que Hisenda calculi el pagament i el carregui al teu compte. Comprova-ho a la '
                    f'<a href="{r["m130_2027"]}">calculadora del model 130 el 2027</a>. Tots els terminis de l\'any són al <a href="{r["calendario"]}">calendari fiscal 2027</a>.')
-        titulos = ("Abans de començar", "Casella a casella", "Exemple: els quatre trimestres del 2026", "Errors freqüents", "I el 2027?")
+        titulos = ("Abans de començar", "Casella a casella", "Exemple: els quatre trimestres del 2026", "Errors que cal evitar", "I el 2027?")
     ejemplo2, presentar, corregir = secciones("guia130", lang)
     return "\n\n  ".join([
         tarjeta(titulos[0], antes),
@@ -295,11 +295,11 @@ GUIA130_ES = {
     "articulo": True,
     "cuerpo": cuerpo_guia_130("es"),
     "titulo": "Cómo rellenar el modelo 130 casilla a casilla · 4T 2026",
-    "descripcion": "Cómo rellenar el modelo 130 del 4T de 2026: qué va en cada casilla, dos ejemplos con números, cómo presentarlo y corregirlo, y los errores más comunes.",
+    "descripcion": "Cómo rellenar el modelo 130 del 4T de 2026: qué va en cada casilla, dos ejemplos con números, cómo presentarlo y corregirlo, y qué errores evitar.",
     "og_titulo": "Cómo rellenar el modelo 130: guía casilla a casilla",
     "og_descripcion": "Qué va en cada casilla del modelo 130, con un ejemplo de los cuatro trimestres de 2026.",
     "h1": "Cómo rellenar el modelo 130: guía casilla a casilla",
-    "entradilla": "Qué va en cada casilla del pago trimestral del IRPF, con dos ejemplos de los cuatro trimestres de 2026, cómo presentarlo en la sede de la Agencia Tributaria, cómo corregirlo si te equivocas y los errores que más se repiten.",
+    "entradilla": "Qué va en cada casilla del pago trimestral del IRPF, con dos ejemplos de los cuatro trimestres de 2026, cómo presentarlo en la sede de la Agencia Tributaria, cómo corregirlo si te equivocas y los errores que hay que evitar.",
     "faq": [
         ("¿Cuándo se presenta el modelo 130 del cuarto trimestre de 2026?",
          "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, el plazo para hacerlo acaba unos días antes."),
@@ -324,11 +324,11 @@ GUIA130_CA = {
     "articulo": True,
     "cuerpo": cuerpo_guia_130("ca"),
     "titulo": "Com omplir el model 130 casella a casella · 4T 2026",
-    "descripcion": "Com omplir el model 130 del 4T del 2026: què hi va a cada casella, dos exemples amb números, com presentar-lo i corregir-lo, i els errors més comuns.",
+    "descripcion": "Com omplir el model 130 del 4T del 2026: què hi va a cada casella, dos exemples amb números, com presentar-lo i corregir-lo, i quins errors cal evitar.",
     "og_titulo": "Com omplir el model 130: guia casella a casella",
     "og_descripcion": "Què hi va a cada casella del model 130, amb un exemple dels quatre trimestres del 2026.",
     "h1": "Com omplir el model 130: guia casella a casella",
-    "entradilla": "Què hi va a cada casella del pagament trimestral de l'IRPF, amb dos exemples dels quatre trimestres del 2026, com presentar-lo a la seu de l'Agència Tributària, com corregir-lo si t'equivoques i els errors que més es repeteixen.",
+    "entradilla": "Què hi va a cada casella del pagament trimestral de l'IRPF, amb dos exemples dels quatre trimestres del 2026, com presentar-lo a la seu de l'Agència Tributària, com corregir-lo si t'equivoques i els errors que cal evitar.",
     "faq": [
         ("Quan es presenta el model 130 del quart trimestre del 2026?",
          "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, el termini per fer-ho acaba uns dies abans."),
@@ -370,7 +370,7 @@ CASILLAS_303 = [  # (casilla, es, ca, ejemplo o None, fuerte)
     ("110", "IVA a compensar que te quedaba de trimestres anteriores.", "IVA a compensar que et quedava de trimestres anteriors.", "150,00", False),
     ("78", "La parte de la casilla 110 que aplicas en este trimestre.", "La part de la casella 110 que apliques en aquest trimestre.", "150,00", False),
     ("87", "Lo que sigue pendiente para más adelante: casilla 110 menos casilla 78.", "El que queda pendent per a més endavant: casella 110 menys casella 78.", "0,00", False),
-    ("69", "Resultado: 66 + 77 − 78 + 68 + 108. En el caso habitual, la 66 menos la 78.", "Resultat: 66 + 77 − 78 + 68 + 108. En el cas habitual, la 66 menys la 78.", "1.782,00", False),
+    ("69", "Resultado: 66 + 77 − 78 + 68 + 108. Si no usas las casillas 77, 68 ni 108, es la 66 menos la 78.", "Resultat: 66 + 77 − 78 + 68 + 108. Si no fas servir les caselles 77, 68 ni 108, és la 66 menys la 78.", "1.782,00", False),
     ("71", "Resultado de la liquidación: 69 − 70 + 109. Las casillas 70 y 109 solo se usan en las rectificativas.",
      "Resultat de la liquidació: 69 − 70 + 109. Les caselles 70 i 109 només es fan servir en les rectificatives.", "1.782,00", True),
     ("59", "Información: servicios y entregas a empresas de otros países de la UE, sin IVA.",
@@ -402,7 +402,7 @@ def cuerpo_guia_303(lang):
             fuertes.append(i)
     casillas = tabla(("Casilla" if es else "Casella", "Qué va" if es else "Què hi va", "Ejemplo 4T" if es else "Exemple 4T"), filas, fuertes=tuple(fuertes), clase="tabla-ancha calendario casillas")
     if es:
-        intro_casillas = ("Estas son las casillas que usa la mayoría de autónomos en el régimen general. Las del recargo de equivalencia, el régimen simplificado "
+        intro_casillas = ("Estas son las casillas principales del régimen general. Las del recargo de equivalencia, el régimen simplificado "
                           "y otros casos especiales se dejan en blanco. La columna de la derecha es el ejemplo de más abajo.")
         intro_ej = ("Un fotógrafo factura en el cuarto trimestre 12.000 € más el 21 % de IVA, 2.520 €. Sus gastos del trimestre, con facturas a su nombre, "
                     "suman 2.800 € más 588 € de IVA. Del tercer trimestre le quedaron 150 € a compensar.")
@@ -426,9 +426,9 @@ def cuerpo_guia_303(lang):
         en_2027 = (f'Desde 2027, quien facture hasta 85.000 € al año puede cambiar los cuatro modelos 303 por una declaración anual del IVA, según el '
                    f'<a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso. Comprueba si puedes y cuánto pagarías en la '
                    f'<a href="{r["iva_anual"]}">calculadora del IVA anual</a>. Todos los plazos del año están en el <a href="{r["calendario"]}">calendario fiscal 2027</a>.')
-        titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: el cuarto trimestre de 2026", "Errores frecuentes", "¿Y en 2027?")
+        titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: el cuarto trimestre de 2026", "Errores que hay que evitar", "¿Y en 2027?")
     else:
-        intro_casillas = ("Aquestes són les caselles que fa servir la majoria d'autònoms en el règim general. Les del recàrrec d'equivalència, el règim simplificat "
+        intro_casillas = ("Aquestes són les caselles principals del règim general. Les del recàrrec d'equivalència, el règim simplificat "
                           "i altres casos especials es deixen en blanc. La columna de la dreta és l'exemple de més avall.")
         intro_ej = ("Un fotògraf factura el quart trimestre 12.000 € més el 21 % d'IVA, 2.520 €. Les seves despeses del trimestre, amb factures al seu nom, "
                     "sumen 2.800 € més 588 € d'IVA. Del tercer trimestre li van quedar 150 € a compensar.")
@@ -452,7 +452,7 @@ def cuerpo_guia_303(lang):
         en_2027 = (f'Des del 2027, qui factura fins a 85.000 € l\'any pot canviar els quatre models 303 per una declaració anual de l\'IVA, segons el '
                    f'<a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés. Comprova si pots i quant pagaries a la '
                    f'<a href="{r["iva_anual"]}">calculadora de l\'IVA anual</a>. Tots els terminis de l\'any són al <a href="{r["calendario"]}">calendari fiscal 2027</a>.')
-        titulos = ("Abans de començar", "Casella a casella", "Exemple: el quart trimestre del 2026", "Errors freqüents", "I el 2027?")
+        titulos = ("Abans de començar", "Casella a casella", "Exemple: el quart trimestre del 2026", "Errors que cal evitar", "I el 2027?")
     ejemplo_ue, corregir = secciones("guia303", lang)
     return "\n\n  ".join([
         tarjeta(titulos[0], antes),
@@ -479,11 +479,11 @@ GUIA303_ES = {
     "articulo": True,
     "cuerpo": cuerpo_guia_303("es"),
     "titulo": "Cómo rellenar el modelo 303 casilla a casilla · 4T 2026",
-    "descripcion": "Guía para rellenar el modelo 303 del 4T de 2026: qué va en cada casilla del IVA, dos ejemplos con números, cómo corregirlo y los errores comunes.",
+    "descripcion": "Guía para rellenar el modelo 303 del 4T de 2026: qué va en cada casilla del IVA, dos ejemplos con números, cómo corregirlo y qué errores evitar.",
     "og_titulo": "Cómo rellenar el modelo 303: guía casilla a casilla",
     "og_descripcion": "Qué va en cada casilla del modelo 303 del IVA, con un ejemplo del cuarto trimestre de 2026.",
     "h1": "Cómo rellenar el modelo 303: guía casilla a casilla",
-    "entradilla": "Qué va en cada casilla de la declaración trimestral del IVA, con dos ejemplos del cuarto trimestre de 2026, uno con clientes y gastos de otros países de la UE, el plazo de enero de 2027, cómo corregirlo y los errores que más se repiten.",
+    "entradilla": "Qué va en cada casilla de la declaración trimestral del IVA, con dos ejemplos del cuarto trimestre de 2026, uno con clientes y gastos de otros países de la UE, el plazo de enero de 2027, cómo corregirlo y los errores que hay que evitar.",
     "faq": [
         ("¿Cuándo se presenta el modelo 303 del cuarto trimestre de 2026?",
          "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, el plazo para hacerlo acaba unos días antes."),
@@ -494,7 +494,7 @@ GUIA303_ES = {
         ("¿Tengo que presentar también el modelo 390?",
          "En general, sí: es el resumen anual del IVA y se presenta del 1 al 30 de enero, en 2027 hasta el 1 de febrero. No lo presentan, entre otros, quienes solo tienen actividades en el régimen simplificado del IVA o de alquiler de inmuebles urbanos, que rellenan a cambio un apartado más en el 303 del cuarto trimestre."),
         ("¿Qué IVA de mis gastos puedo deducir?",
-         "Solo el de gastos relacionados con tu actividad y con factura a tu nombre. Algunos gastos tienen reglas especiales, como los vehículos, así que consúltalo si tienes dudas."),
+         "Solo el de gastos relacionados con tu actividad y con factura a tu nombre. Algunos gastos tienen reglas especiales: los turismos, por ejemplo, se presumen afectos a la actividad al 50 %, con excepciones, según el <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a95\">artículo 95 de la Ley del IVA</a>."),
         ("¿Qué pasa si lo presento tarde?",
          f'Si lo presentas tarde por tu cuenta, sin que Hacienda te lo haya pedido, pagas un recargo del 1 % más un 1 % por cada mes completo de retraso, y a partir de los 12 meses un 15 % más intereses, según el <a href="{BOE_LGT}">artículo 27 de la Ley General Tributaria</a>. Si te lo reclama Hacienda, puede haber además una sanción.'),
     ],
@@ -508,11 +508,11 @@ GUIA303_CA = {
     "articulo": True,
     "cuerpo": cuerpo_guia_303("ca"),
     "titulo": "Com omplir el model 303 casella a casella · 4T 2026",
-    "descripcion": "Guia per omplir el model 303 del 4T del 2026: què hi va a cada casella de l'IVA, dos exemples amb números, com corregir-lo i els errors comuns.",
+    "descripcion": "Guia per omplir el model 303 del 4T del 2026: què hi va a cada casella de l'IVA, dos exemples amb números, com corregir-lo i quins errors cal evitar.",
     "og_titulo": "Com omplir el model 303: guia casella a casella",
     "og_descripcion": "Què hi va a cada casella del model 303 de l'IVA, amb un exemple del quart trimestre del 2026.",
     "h1": "Com omplir el model 303: guia casella a casella",
-    "entradilla": "Què hi va a cada casella de la declaració trimestral de l'IVA, amb dos exemples del quart trimestre del 2026, un amb clients i despeses d'altres països de la UE, el termini del gener del 2027, com corregir-lo i els errors que més es repeteixen.",
+    "entradilla": "Què hi va a cada casella de la declaració trimestral de l'IVA, amb dos exemples del quart trimestre del 2026, un amb clients i despeses d'altres països de la UE, el termini del gener del 2027, com corregir-lo i els errors que cal evitar.",
     "faq": [
         ("Quan es presenta el model 303 del quart trimestre del 2026?",
          "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, el termini per fer-ho acaba uns dies abans."),
@@ -523,7 +523,7 @@ GUIA303_CA = {
         ("He de presentar també el model 390?",
          "En general, sí: és el resum anual de l'IVA i es presenta de l'1 al 30 de gener, el 2027 fins a l'1 de febrer. No el presenten, entre d'altres, els qui només tenen activitats en el règim simplificat de l'IVA o de lloguer d'immobles urbans, que omplen a canvi un apartat més al 303 del quart trimestre."),
         ("Quin IVA de les meves despeses puc deduir?",
-         "Només el de despeses relacionades amb la teva activitat i amb factura al teu nom. Algunes despeses tenen regles especials, com els vehicles, així que consulta-ho si tens dubtes."),
+         "Només el de despeses relacionades amb la teva activitat i amb factura al teu nom. Algunes despeses tenen regles especials: els turismes, per exemple, es presumeixen afectes a l'activitat al 50 %, amb excepcions, segons l'<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a95\">article 95 de la Llei de l'IVA</a>."),
         ("Què passa si el presento tard?",
          f'Si el presentes tard pel teu compte, sense que Hisenda te l\'hagi demanat, pagues un recàrrec de l\'1 % més un 1 % per cada mes complet de retard, i a partir dels 12 mesos un 15 % més interessos, segons l\'<a href="{BOE_LGT}">article 27 de la Llei general tributària</a>. Si t\'ho reclama Hisenda, hi pot haver a més una sanció.'),
     ],

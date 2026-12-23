@@ -7,10 +7,11 @@ import copy
 import json
 import posixpath
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from contenido import BOE_CUOTA, BOE_LIRPF
-from contenido_espana import (AEAT_ESCALAS, AEAT_MINIMOS, BOE_VALENCIA, FUENTES_IRPF, HACIENDA_2026,
+from contenido_espana import (AEAT_ESCALAS, AEAT_MINIMOS, BOE_EXTREMADURA, BOE_VALENCIA, FUENTES_IRPF, LEYES,
                               IRPF_CA, IRPF_ES, SUELDO_CA, SUELDO_ES, orden_alfabetico, reemplazar_faq)
 from contenido_tarifa import PAGINAS as PAGINAS_ANTERIORES
 
@@ -122,7 +123,7 @@ def faq_comunes_irpf(lang, c):
              "Entonces la sociedad no paga IRPF, sino el Impuesto sobre Sociedades, y esta calculadora no sirve para ese caso. "
              "Lo que la sociedad te pague a ti sí tributa en tu IRPF, pero con otras reglas."),
             ("¿Sirve si estoy en módulos?",
-             "No. La calculadora es para la estimación directa, la que usa la mayoría de autónomos. En módulos (estimación objetiva), el rendimiento no sale "
+             "No. La calculadora es para la estimación directa. En módulos (estimación objetiva), el rendimiento no sale "
              "de los ingresos menos los gastos, sino de unos módulos por actividad (personal, superficie del local y otros) que fija Hacienda cada año, "
              "y el pago trimestral se hace con el modelo 131."),
         ]
@@ -134,7 +135,7 @@ def faq_comunes_irpf(lang, c):
          "Aleshores la societat no paga IRPF, sinó l'impost sobre societats, i aquesta calculadora no serveix per a aquest cas. "
          "El que la societat et pagui a tu sí que tributa al teu IRPF, però amb altres regles."),
         ("Serveix si estic en mòduls?",
-         "No. La calculadora és per a l'estimació directa, la que fa servir la majoria d'autònoms. En mòduls (estimació objectiva), el rendiment no surt "
+         "No. La calculadora és per a l'estimació directa. En mòduls (estimació objectiva), el rendiment no surt "
          "dels ingressos menys les despeses, sinó d'uns mòduls per activitat (personal, superfície del local i altres) que fixa Hisenda cada any, "
          "i el pagament trimestral es fa amb el model 131."),
     ]
@@ -181,6 +182,11 @@ def numero(valor, decimales=None):
         decimales = 0 if float(valor).is_integer() else 2
     texto = f"{valor:,.{decimales}f}"
     return texto.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+
+
+def euros_enteros(valor):
+    """Redondea al euro con los 50 céntimos hacia arriba (round() de Python los lleva al número par)."""
+    return int(Decimal(str(valor)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 def eur(valor, decimales=None):
@@ -235,9 +241,9 @@ def lista_comunidades(lang, tipo, desde, actual=None):
             continue
         e = ref(c)
         if tipo == "irpf":
-            dato = {"es": f"{eur(round(e['irpf']))} de IRPF con 40.000 €", "ca": f"{eur(round(e['irpf']))} d'IRPF amb 40.000 €"}[lang]
+            dato = {"es": f"{eur(euros_enteros(e['irpf']))} de IRPF con 40.000 €", "ca": f"{eur(euros_enteros(e['irpf']))} d'IRPF amb 40.000 €"}[lang]
         else:
-            dato = {"es": f"{eur(round(e['neto_mensual']))} al mes con 40.000 €", "ca": f"{eur(round(e['neto_mensual']))} al mes amb 40.000 €"}[lang]
+            dato = {"es": f"{eur(euros_enteros(e['neto_mensual']))} al mes con 40.000 €", "ca": f"{eur(euros_enteros(e['neto_mensual']))} al mes amb 40.000 €"}[lang]
         items.append(f'<li><a href="{relativa(desde, ruta(tipo, c, lang))}">{NOMBRES[lang][c][0]}<span>{dato}</span></a></li>')
     cuota = eur(ref(ORDEN_COMUNIDADES[0])["cuota_mensual"])
     nota = {
@@ -353,6 +359,13 @@ def tabla_marginal(lang, c):
     </div>"""
 
 
+# La Rioja solo sube el mínimo por discapacidad de los descendientes, que la calculadora no pide.
+RIOJA = {
+    "es": " La Rioja solo sube, un 10 %, el mínimo por discapacidad de los descendientes (artículo 31 bis de la Ley 10/2017), que esta calculadora no incluye.",
+    "ca": " La Rioja només apuja, un 10 %, el mínim per discapacitat dels descendents (article 31 bis de la Llei 10/2017), que aquesta calculadora no inclou.",
+}
+
+
 def bloque_minimos(lang, c):
     d = DATOS["comunidades"][c]
     m, est = d["minimos"], DATOS["minimos_estatales"]
@@ -362,11 +375,11 @@ def bloque_minimos(lang, c):
             return (f"<p>Para la parte autonómica del IRPF, la escala {de} se aplica con los mismos mínimos que la estatal: "
                     f"{eur(est['contribuyente'])} por contribuyente, {eur(est['descendientes'][0])} por el primer hijo, "
                     f"{eur(est['descendientes'][1])} por el segundo, {eur(est['descendientes'][2])} por el tercero, "
-                    f"{eur(est['descendientes'][3])} por el cuarto y siguientes, y {eur(est['menor3'])} más por cada hijo menor de 3 años.</p>")
+                    f"{eur(est['descendientes'][3])} por el cuarto y siguientes, y {eur(est['menor3'])} más por cada hijo menor de 3 años.{RIOJA[lang] if c == 'la_rioja' else ''}</p>")
         return (f"<p>Per a la part autonòmica de l'IRPF, l'escala {de} s'aplica amb els mateixos mínims que l'estatal: "
                 f"{eur(est['contribuyente'])} per contribuent, {eur(est['descendientes'][0])} pel primer fill, "
                 f"{eur(est['descendientes'][1])} pel segon, {eur(est['descendientes'][2])} pel tercer, "
-                f"{eur(est['descendientes'][3])} pel quart i següents, i {eur(est['menor3'])} més per cada fill menor de 3 anys.</p>")
+                f"{eur(est['descendientes'][3])} pel quart i següents, i {eur(est['menor3'])} més per cada fill menor de 3 anys.{RIOJA[lang] if c == 'la_rioja' else ''}</p>")
     conceptos = {
         "es": ["Contribuyente", "Primer hijo", "Segundo hijo", "Tercer hijo", "Cuarto hijo y siguientes", "Por cada hijo menor de 3 años"],
         "ca": ["Contribuent", "Primer fill", "Segon fill", "Tercer fill", "Quart fill i següents", "Per cada fill menor de 3 anys"],
@@ -405,8 +418,10 @@ def cambio_2026(lang, c):
         raise SystemExit(f"En {c} no cambian solo los primeros tramos: hay que redactar el cambio a mano")
     if c == "valenciana":
         fuente = {"es": f'la <a href="{BOE_VALENCIA}">Ley 5/2026</a>', "ca": f'la <a href="{BOE_VALENCIA}">Llei 5/2026</a>'}[lang]
+    elif c == "extremadura":
+        fuente = {"es": f'la <a href="{BOE_EXTREMADURA}">Ley 2/2026</a>', "ca": f'la <a href="{BOE_EXTREMADURA}">Llei 2/2026</a>'}[lang]
     else:
-        fuente = {"es": f'el <a href="{HACIENDA_2026}">informe de Hacienda de 2026</a>', "ca": f"l'<a href=\"{HACIENDA_2026}\">informe d'Hisenda del 2026</a>"}[lang]
+        raise SystemExit(f"Falta la ley que cambia la escala de {c} en 2026")
     if lang == "es":
         if len(cambios) == len(antes):
             que = (f"bajan los tipos de todos los tramos: el primero pasa del {pct(cambios[0][0])} al {pct(cambios[0][1])} "
@@ -501,6 +516,15 @@ def extra_irpf(lang, c):
   """
 
 
+BOE_LA_PALMA = "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+LA_PALMA = {
+    "es": ("¿Y si vivo en La Palma?",
+           f'Entonces puede que pagues menos de lo que sale aquí. En 2025 y 2026, quien reside en la isla de La Palma puede aplicar la deducción del 60 % de la cuota prevista para Ceuta y Melilla, con los mismos requisitos (<a href="{BOE_LA_PALMA}">artículo 68.4 y disposición adicional 57.ª de la Ley del IRPF</a>). Esta calculadora no la incluye.'),
+    "ca": ("I si visc a La Palma?",
+           f'Aleshores potser pagaràs menys del que surt aquí. El 2025 i el 2026, qui resideix a l\'illa de La Palma pot aplicar la deducció del 60 % de la quota prevista per a Ceuta i Melilla, amb els mateixos requisits (<a href="{BOE_LA_PALMA}">article 68.4 i disposició addicional 57a de la Llei de l\'IRPF</a>). Aquesta calculadora no la inclou.'),
+}
+
+
 def faq_irpf(lang, c):
     d = DATOS["comunidades"][c]
     corto, en, de = NOMBRES[lang][c]
@@ -519,18 +543,20 @@ def faq_irpf(lang, c):
     if lang == "es":
         faq = [
             (f"¿Cuánto IRPF paga un autónomo {en}?",
-             f"Depende de lo que gane. Con 40.000 € de facturación, 5.000 € de gastos y la cuota mínima de su tramo en 2026, unos {eur(round(e['irpf']))} al año, "
-             f"un tipo medio del {pct(e['tipo_medio'])}, y le quedan unos {eur(round(e['neto_mensual']))} al mes. {puesto}"),
+             f"Depende de lo que gane. Con 40.000 € de facturación, 5.000 € de gastos y la cuota mínima de su tramo en 2026, unos {eur(euros_enteros(e['irpf']))} al año, "
+             f"un tipo medio del {pct(e['tipo_medio'])}, y le quedan unos {eur(euros_enteros(e['neto_mensual']))} al mes. {puesto}"),
             (f"¿Cuáles son los tipos del IRPF {en} en 2026?",
              f"La escala autonómica va del {pct(d['tipo_minimo'])} al {pct(d['tipo_maximo'])}. Sumada a la estatal, el tipo marginal empieza en el {pct(primero)} "
              f"y llega al {pct(maximo)} a partir de {eur(umbral)} de base liquidable."),
             (f"¿{'Tienen' if plural(lang, c) else 'Tiene'} {sujeto(lang, c)} mínimos personales propios?",
              (f"Sí. Por ejemplo, {CONCEPTO_MINIMO[lang][concepto]} es de {eur(autonomico)} para la parte autonómica, frente a los {eur(estatal)} estatales. La calculadora los aplica."
               if d["minimos_propios"] else
-              f"No. Para la parte autonómica usa los mismos mínimos que el Estado, como los {eur(DATOS['minimos_estatales']['contribuyente'])} del contribuyente.")),
+              f"No. Para la parte autonómica usa los mismos mínimos que el Estado, como los {eur(DATOS['minimos_estatales']['contribuyente'])} del contribuyente.{RIOJA[lang] if c == 'la_rioja' else ''}")),
         ]
         if d["escala_2025"]:
             faq.append(("¿Qué cambia en 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
+        if c == "canarias":
+            faq.append(LA_PALMA[lang])
         faq += faq_comunes_irpf(lang, c)
         faq += [
             (f"¿Incluye las deducciones autonómicas {de}?",
@@ -541,18 +567,20 @@ def faq_irpf(lang, c):
         return faq
     faq = [
         (f"Quant IRPF paga un autònom {en}?",
-         f"Depèn del que guanyi. Amb 40.000 € de facturació, 5.000 € de despeses i la quota mínima del seu tram el 2026, uns {eur(round(e['irpf']))} l'any, "
-         f"un tipus mitjà del {pct(e['tipo_medio'])}, i li queden uns {eur(round(e['neto_mensual']))} al mes. {puesto}"),
+         f"Depèn del que guanyi. Amb 40.000 € de facturació, 5.000 € de despeses i la quota mínima del seu tram el 2026, uns {eur(euros_enteros(e['irpf']))} l'any, "
+         f"un tipus mitjà del {pct(e['tipo_medio'])}, i li queden uns {eur(euros_enteros(e['neto_mensual']))} al mes. {puesto}"),
         (f"Quins són els tipus de l'IRPF {en} el 2026?",
          f"L'escala autonòmica va del {pct(d['tipo_minimo'])} al {pct(d['tipo_maximo'])}. Sumada a l'estatal, el tipus marginal comença al {pct(primero)} "
          f"i arriba al {pct(maximo)} a partir de {eur(umbral)} de base liquidable."),
         (f"{sujeto(lang, c, True)} {'tenen' if plural(lang, c) else 'té'} mínims personals propis?",
          (f"Sí. Per exemple, {CONCEPTO_MINIMO[lang][concepto]} és de {eur(autonomico)} per a la part autonòmica, davant els {eur(estatal)} estatals. La calculadora els aplica."
           if d["minimos_propios"] else
-          f"No. Per a la part autonòmica fa servir els mateixos mínims que l'Estat, com els {eur(DATOS['minimos_estatales']['contribuyente'])} del contribuent.")),
+          f"No. Per a la part autonòmica fa servir els mateixos mínims que l'Estat, com els {eur(DATOS['minimos_estatales']['contribuyente'])} del contribuent.{RIOJA[lang] if c == 'la_rioja' else ''}")),
     ]
     if d["escala_2025"]:
         faq.append(("Què canvia el 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
+    if c == "canarias":
+        faq.append(LA_PALMA[lang])
     faq += faq_comunes_irpf(lang, c)
     faq += [
         (f"Inclou les deduccions autonòmiques {de}?",
@@ -565,8 +593,11 @@ def faq_irpf(lang, c):
 
 def fuentes_irpf(c):
     fuentes = [FUENTES_IRPF[0], FUENTES_IRPF[1], FUENTES_IRPF[2], FUENTES_IRPF[3]]
+    fuentes.append(LEYES[c])
     if c == "valenciana":
         fuentes.append(FUENTES_IRPF[4])
+    if c == "extremadura":
+        fuentes.append(FUENTES_IRPF[5])
     fuentes.append(FUENTES_IRPF[-1])
     return fuentes
 
@@ -598,7 +629,7 @@ def pagina_irpf(lang, c):
             "og_descripcion": f"El IRPF de un autónomo {en}, con su escala, sus mínimos y ejemplos.",
             "h1": f"Calculadora de IRPF para autónomos {en}",
             "entradilla": f"Calcula el IRPF de tu actividad con la escala estatal y la {de}, en 2025 o 2026, y mira cuánto pagarías con los mismos datos en las otras 14 comunidades.",
-            "aviso": "es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. No incluye las deducciones autonómicas. Los mínimos autonómicos de 2026 se suponen iguales a los de 2025, porque el informe de Hacienda no recoge cambios. Fuentes:",
+            "aviso": "es una estimación orientativa y no sustituye la declaración ni el consejo de un asesor fiscal. No incluye las deducciones autonómicas. La escala y los mínimos de 2026 son los de la ley vigente de la comunidad, consultada en el BOE el 23 de diciembre de 2026. Fuentes:",
         })
     else:
         titulo = ajustar(f"Calculadora IRPF autònoms {corto} 2026 · Gratuïta", 70, [f"IRPF autònoms {corto} 2026 · Calculadora"])
@@ -615,7 +646,7 @@ def pagina_irpf(lang, c):
             "og_descripcion": f"L'IRPF d'un autònom {en}, amb la seva escala, els seus mínims i exemples.",
             "h1": f"Calculadora d'IRPF per a autònoms {en}",
             "entradilla": f"Calcula l'IRPF de la teva activitat amb l'escala estatal i la {de}, el 2025 o el 2026, i mira quant pagaries amb les mateixes dades a les altres 14 comunitats.",
-            "aviso": "és una estimació orientativa i no substitueix la declaració ni el consell d'un assessor fiscal. No inclou les deduccions autonòmiques. Els mínims autonòmics del 2026 se suposen iguals als del 2025, perquè l'informe d'Hisenda no en recull canvis. Fonts, en castellà:",
+            "aviso": "és una estimació orientativa i no substitueix la declaració ni el consell d'un assessor fiscal. No inclou les deduccions autonòmiques. L'escala i els mínims del 2026 són els de la llei vigent de la comunitat, consultada al BOE el 23 de desembre de 2026. Fonts, en castellà:",
         })
     p["clave"] = clave("irpf", c)
     p["miga"] = corto
@@ -632,11 +663,11 @@ def extra_sueldo(lang, c):
     desde = ruta("sueldo", c, lang)
     e = ref(c)
     irpf = relativa(desde, ruta("irpf", c, lang))
-    diferencia = round(e["irpf"] - e["irpf_mas_barata"])
+    diferencia = euros_enteros(round(e["irpf"] - e["irpf_mas_barata"], 2))
     if lang == "es":
         cif = cifras([
-            (eur(round(e["neto_mensual"])), "Al mes con 40.000 € de facturación y 5.000 € de gastos"),
-            (eur(round(e["irpf"])), f"De IRPF en el año {en}"),
+            (eur(euros_enteros(e["neto_mensual"])), "Al mes con 40.000 € de facturación y 5.000 € de gastos"),
+            (eur(euros_enteros(e["irpf"])), f"De IRPF en el año {en}"),
             (f"{e['puesto']} de 15", "Puesto de la comunidad, de más a menos sueldo neto"),
         ])
         frase = (f"{NOMBRES[lang][c][1][0].upper() + NOMBRES[lang][c][1][1:]} es donde más le queda a un autónomo con 40.000 € de facturación."
@@ -657,8 +688,8 @@ def extra_sueldo(lang, c):
 
   """
     cif = cifras([
-        (eur(round(e["neto_mensual"])), "Al mes amb 40.000 € de facturació i 5.000 € de despeses"),
-        (eur(round(e["irpf"])), f"D'IRPF a l'any {en}"),
+        (eur(euros_enteros(e["neto_mensual"])), "Al mes amb 40.000 € de facturació i 5.000 € de despeses"),
+        (eur(euros_enteros(e["irpf"])), f"D'IRPF a l'any {en}"),
         (f"{e['puesto']} de 15", "Posició de la comunitat, de més a menys sou net"),
     ])
     frase = (f"{NOMBRES[lang][c][1][0].upper() + NOMBRES[lang][c][1][1:]} és on més li queda a un autònom amb 40.000 € de facturació."
@@ -700,7 +731,7 @@ def faq_sueldo(lang, c):
     if lang == "es":
         return [
             (f"¿Cuánto le queda a un autónomo {en} que factura 40.000 € al año?",
-             f"En 2026, con 5.000 € de gastos y la cuota mínima de su tramo ({eur(e['cuota_mensual'])} al mes), paga unos {eur(round(e['irpf']))} de IRPF y le quedan unos {eur(round(e['neto_mensual']))} al mes en 12 pagas."),
+             f"En 2026, con 5.000 € de gastos y la cuota mínima de su tramo ({eur(e['cuota_mensual'])} al mes), paga unos {eur(euros_enteros(e['irpf']))} de IRPF y le quedan unos {eur(euros_enteros(e['neto_mensual']))} al mes en 12 pagas."),
             ("¿En qué comunidad le queda más dinero a un autónomo?",
              f"Con 40.000 € de facturación, donde más le queda es {NOMBRES[lang][barata][1]}, y donde menos, {NOMBRES[lang][cara][1]}.{posicion(lang, c)} El orden cambia con los ingresos: la tabla de ejemplos lo muestra con otras cifras."),
             (f"¿La cuota de autónomos es distinta {en}?",
@@ -712,7 +743,7 @@ def faq_sueldo(lang, c):
         ]
     return [
         (f"Quant li queda a un autònom {en} que factura 40.000 € l'any?",
-         f"El 2026, amb 5.000 € de despeses i la quota mínima del seu tram ({eur(e['cuota_mensual'])} al mes), paga uns {eur(round(e['irpf']))} d'IRPF i li queden uns {eur(round(e['neto_mensual']))} al mes en 12 pagues."),
+         f"El 2026, amb 5.000 € de despeses i la quota mínima del seu tram ({eur(e['cuota_mensual'])} al mes), paga uns {eur(euros_enteros(e['irpf']))} d'IRPF i li queden uns {eur(euros_enteros(e['neto_mensual']))} al mes en 12 pagues."),
         ("A quina comunitat li queden més diners a un autònom?",
          f"Amb 40.000 € de facturació, on més li queda és {NOMBRES[lang][barata][1]}, i on menys, {NOMBRES[lang][cara][1]}.{posicion(lang, c)} L'ordre canvia amb els ingressos: la taula d'exemples ho mostra amb altres xifres."),
         (f"La quota d'autònoms és diferent {en}?",
@@ -754,7 +785,8 @@ def pagina_sueldo(lang, c):
     p["miga"] = corto
     p["formulario"] = preseleccionar(p["formulario"], c)
     p["extra"] = extra_sueldo(lang, c)
-    p["faq"] = faq_sueldo(lang, c)
+    p["faq"] = faq_sueldo(lang, c) + ([LA_PALMA[lang]] if c == "canarias" else [])
+    p["fuentes"] = [*p["fuentes"][:-1], LEYES[c], p["fuentes"][-1]]
     return p
 
 

@@ -212,7 +212,8 @@ const ESCALA_VALENCIANA_2026 = [
 ];
 // En 2026 solo cambian Extremadura y la Comunitat Valenciana, según el informe de Hacienda
 // "Tributación autonómica. Medidas 2026" (23-9-2026). Valencia: art. 18 de la Ley 5/2026
-// (BOE-A-2026-19331). Extremadura: los dos primeros tipos pasan del 8 % y el 10 % al 7,75 % y el 9,75 %.
+// (BOE-A-2026-19331). Extremadura: disposición final 2.ª de la Ley 2/2026 (BOE-A-2026-17839), los dos
+// primeros tipos pasan del 8 % y el 10 % al 7,75 % y el 9,75 %.
 const ESCALAS_2025 = {
     andalucia: ESCALA_ANDALUCIA_2025,
     aragon: ESCALA_ARAGON_2025,
@@ -236,9 +237,9 @@ const ESCALAS_2026 = {
     valenciana: ESCALA_VALENCIANA_2026,
 };
 // Mínimo personal y familiar para el cálculo de la cuota autonómica (solo las partidas que usa
-// este cálculo), según el cuadro del Manual práctico de Renta 2025 de la AEAT (cap. 14). El informe
-// de Hacienda de 2026 no recoge cambios en estas partidas; las comunidades que no aparecen usan
-// los importes estatales.
+// este cálculo), según el cuadro del Manual práctico de Renta 2025 de la AEAT (cap. 14). Los de
+// 2026 son los mismos: comprobado el 23-12-2026 con la ley vigente de cada comunidad en el BOE. Las
+// comunidades que no aparecen usan los importes estatales.
 export const MINIMOS_AUTONOMICOS = {
     andalucia: { contribuyente: 5_790, descendientes: [2_510, 2_820, 4_170, 4_700], menor3: 2_920 },
     aragon: MINIMOS_ESTATALES,

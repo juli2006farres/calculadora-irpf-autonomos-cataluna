@@ -21,14 +21,14 @@ def formulario_130(lang):
             ("directa", "Estimación directa (normal o simplificada)"),
             ("objetiva", "Estimación objetiva (módulos)"),
             ("agraria", "Actividad agrícola, ganadera, forestal o pesquera"),
-        ], "La mayoría de autónomos está en directa simplificada.")
+        ], "El método con el que declaras tu actividad en la renta.")
         inicio = seleccion("inicio", "Cuándo empezaste la actividad", [
             ("antes", "Antes de 2025"), ("2025", "Durante 2025"), ("despues", "En 2026 o después"),
         ])
         fecha_html = fecha("fecha", "Día en que empezaste", "Para elevar al año lo que facturaste en 2025.", "2025-03-01", "2025-01-01", "2025-12-31")
         cifra = campo("cifra", "Ingresos de la actividad en 2025 (€)", "Tu cifra de negocios: lo que facturaste en 2025, sin IVA.", "30000")
         signo = seleccion("signo", "Resultado de tu renta de 2025", [("devolver", "A devolver"), ("pagar", "A pagar"), ("cero", "Cero")])
-        cuota = campo("cuota", "Cuota diferencial (€)", "En la declaración aparece como «Cuota diferencial». Suele coincidir con el resultado, salvo si cobras deducciones por maternidad, familia numerosa o discapacidad.", "600")
+        cuota = campo("cuota", "Cuota diferencial (€)", "En la declaración aparece como «Cuota diferencial». No es siempre el resultado final: las deducciones por maternidad, familia numerosa o discapacidad se restan después.", "600")
         pagos = campo("pagos", "Pagos del modelo 130 de 2025 (€)", "La suma de lo que ingresaste en los cuatro trimestres de 2025.", "400")
         prof = casilla("profesional", "Soy profesional y en 2026 al menos el 70 % de mis ingresos tuvo retención", "En ese caso ya no tenías que presentar el modelo 130, y sigue igual.")
         opcional = ("Para el pago domiciliado (opcional)", "Rendimiento neto de la actividad en 2025 (€)", "Lo que te quedó en 2025 tras los gastos, según tu declaración.",
@@ -39,14 +39,14 @@ def formulario_130(lang):
             ("directa", "Estimació directa (normal o simplificada)"),
             ("objetiva", "Estimació objectiva (mòduls)"),
             ("agraria", "Activitat agrícola, ramadera, forestal o pesquera"),
-        ], "La majoria d'autònoms és en directa simplificada.")
+        ], "El mètode amb què declares la teva activitat a la renda.")
         inicio = seleccion("inicio", "Quan vas començar l'activitat", [
             ("antes", "Abans del 2025"), ("2025", "Durant el 2025"), ("despues", "El 2026 o després"),
         ])
         fecha_html = fecha("fecha", "Dia que vas començar", "Per elevar a l'any el que vas facturar el 2025.", "2025-03-01", "2025-01-01", "2025-12-31")
         cifra = campo("cifra", "Ingressos de l'activitat el 2025 (€)", "La teva xifra de negocis: el que vas facturar el 2025, sense IVA.", "30000")
         signo = seleccion("signo", "Resultat de la teva renda del 2025", [("devolver", "A retornar"), ("pagar", "A pagar"), ("cero", "Zero")])
-        cuota = campo("cuota", "Quota diferencial (€)", "A la declaració apareix com a «Quota diferencial». Sol coincidir amb el resultat, llevat que cobris deduccions per maternitat, família nombrosa o discapacitat.", "600")
+        cuota = campo("cuota", "Quota diferencial (€)", "A la declaració apareix com a «Quota diferencial». No és sempre el resultat final: les deduccions per maternitat, família nombrosa o discapacitat es resten després.", "600")
         pagos = campo("pagos", "Pagaments del model 130 del 2025 (€)", "La suma del que vas ingressar els quatre trimestres del 2025.", "400")
         prof = casilla("profesional", "Soc professional i el 2026 almenys el 70 % dels meus ingressos va tenir retenció", "En aquest cas ja no havies de presentar el model 130, i continua igual.")
         opcional = ("Per al pagament domiciliat (opcional)", "Rendiment net de l'activitat el 2025 (€)", "El que et va quedar el 2025 després de les despeses, segons la teva declaració.",
@@ -82,8 +82,8 @@ FUENTES_130 = [
     ("Reglamento del IRPF, artículos 109 y 110: dispensa y cálculo de los pagos fraccionados (BOE)", BOE_RIRPF + "#a109"),
 ]
 
-CONVALIDACION_ES = f'Es una norma del <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026. El Congreso tiene que convalidarlo en los 30 días siguientes; si no lo hiciera, estas novedades decaerían. Actualizaremos esta página en cuanto se publique la decisión en el BOE.'
-CONVALIDACION_CA = f'És una norma del <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, en vigor des del 26 de novembre de 2026. El Congrés l\'ha de convalidar en els 30 dies següents; si no ho fes, aquestes novetats decaurien. Actualitzarem aquesta pàgina tan aviat com es publiqui la decisió al BOE.'
+CONVALIDACION_ES = f'Es una norma del <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026. El Congreso tiene que convalidarlo en los 30 días siguientes (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86">artículo 86.2 de la Constitución</a>); si no lo hiciera, estas novedades decaerían. Actualizaremos esta página en cuanto se publique la decisión en el BOE.'
+CONVALIDACION_CA = f'És una norma del <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, en vigor des del 26 de novembre de 2026. El Congrés l\'ha de convalidar en els 30 dies següents (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86">article 86.2 de la Constitució</a>); si no ho fes, aquestes novetats decaurien. Actualitzarem aquesta pàgina tan aviat com es publiqui la decisió al BOE.'
 
 M130_2027_ES = {
     "lang": "es",
@@ -95,7 +95,7 @@ M130_2027_ES = {
     "og_titulo": "Modelo 130 en 2027: dispensa, 19 % y pago domiciliado",
     "og_descripcion": "Si en 2027 tienes que presentar el modelo 130 y con qué porcentaje, según tu renta de 2025.",
     "h1": "Modelo 130 en 2027: ¿tienes que presentarlo y con qué porcentaje?",
-    "entradilla": "Desde 2027 muchos autónomos en estimación directa pagan el 19 % en vez del 20 %, y algunos ya no tienen que presentar el modelo 130. Con los datos de tu renta de 2025 te digo qué te toca.",
+    "entradilla": "Desde 2027, los autónomos en estimación directa que en 2025 facturaron menos de 250.000 € pagan el 19 % en vez del 20 %, y algunos ya no tienen que presentar el modelo 130. Con los datos de tu renta de 2025 te digo qué te toca.",
     "faq": [
         ("¿Qué cambia en el modelo 130 en 2027?",
          f'Con el <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, desde 2027 el pago fraccionado de la estimación directa baja del 20 % al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €; si en 2025 no tenías la actividad, también es el 19 %, y si la empezaste en 2025, la cifra se eleva al año también para este límite. Además, algunos autónomos dejan de estar obligados a presentarlo y otros pueden pedir que Hacienda les cargue una cantidad fija cada trimestre.'),
@@ -123,7 +123,7 @@ M130_2027_CA = {
     "og_titulo": "Model 130 el 2027: dispensa, 19 % i pagament domiciliat",
     "og_descripcion": "Si el 2027 has de presentar el model 130 i amb quin percentatge, segons la teva renda del 2025.",
     "h1": "Model 130 el 2027: l'has de presentar i amb quin percentatge?",
-    "entradilla": "Des del 2027 molts autònoms en estimació directa paguen el 19 % en lloc del 20 %, i alguns ja no han de presentar el model 130. Amb les dades de la teva renda del 2025 et dic què et toca.",
+    "entradilla": "Des del 2027, els autònoms en estimació directa que el 2025 van facturar menys de 250.000 € paguen el 19 % en lloc del 20 %, i alguns ja no han de presentar el model 130. Amb les dades de la teva renda del 2025 et dic què et toca.",
     "faq": [
         ("Què canvia en el model 130 el 2027?",
          f'Amb el <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, des del 2027 el pagament fraccionat de l\'estimació directa baixa del 20 % al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €; si el 2025 no tenies l\'activitat, també és el 19 %, i si la vas començar el 2025, la xifra s\'eleva a l\'any també per a aquest límit. A més, alguns autònoms deixen d\'estar obligats a presentar-lo i d\'altres poden demanar que Hisenda els carregui una quantitat fixa cada trimestre.'),
@@ -157,7 +157,7 @@ def formulario_iva(lang):
             ("redeme_voluntario", "Devolución mensual (REDEME)"),
             ("simplificado", "Régimen simplificado (módulos)"),
             ("recargo", "Recargo de equivalencia (comercio minorista)"),
-        ], "Casi todos los autónomos están en el régimen general.")
+        ], "Es el general si no estás en ningún régimen especial del IVA.")
         fecha_html = fecha("fecha", "Día en que empezaste", "Para elevar al año lo que facturaste en 2026.", "2026-03-01", "2026-01-01", "2026-12-31")
         volumen = campo("volumen", "Lo que facturaste en 2026, sin IVA (€)", "Tu volumen de operaciones del año.", "40000")
         repercutido = campo("repercutido", "IVA cobrado en 2026 (€)", "El IVA de tus facturas, sumando los cuatro modelos 303.", "8400")
@@ -177,7 +177,7 @@ def formulario_iva(lang):
             ("redeme_voluntario", "Devolució mensual (REDEME)"),
             ("simplificado", "Règim simplificat (mòduls)"),
             ("recargo", "Recàrrec d'equivalència (comerç minorista)"),
-        ], "Gairebé tots els autònoms són en el règim general.")
+        ], "És el general si no ets en cap règim especial de l'IVA.")
         fecha_html = fecha("fecha", "Dia que vas començar", "Per elevar a l'any el que vas facturar el 2026.", "2026-03-01", "2026-01-01", "2026-12-31")
         volumen = campo("volumen", "El que vas facturar el 2026, sense IVA (€)", "El teu volum d'operacions de l'any.", "40000")
         repercutido = campo("repercutido", "IVA cobrat el 2026 (€)", "L'IVA de les teves factures, sumant els quatre models 303.", "8400")
@@ -230,7 +230,7 @@ IVA_ANUAL_ES = {
         ("¿Cuándo y cómo se pide?",
          "Para 2027, durante el mes de marzo de 2027, con la declaración censal e indicando la cuenta bancaria para los cargos. Después, en diciembre para el año siguiente o al darte de alta. Se mantiene cada año hasta que renuncies; la renuncia se hace en diciembre y dura al menos tres años. Si un año pasas de 85.000 €, sales del régimen al año siguiente."),
         ("¿Me conviene?",
-         "A favor: haces una declaración en vez de cuatro y los pagos son fijos y automáticos. En contra: los pagos se basan en el año anterior aunque este año factures menos (lo recuperas en enero), no se pueden aplazar ni fraccionar, la renuncia dura al menos tres años y, si estabas en el criterio de caja o en la devolución mensual, pierdes sus ventajas. Si tu IVA suele salir a devolver, tus pagos a cuenta serían cero."),
+         "A favor: haces una declaración en vez de cuatro y los pagos son fijos y automáticos. En contra: los pagos se basan en el año anterior aunque este año factures menos (lo recuperas en enero), no se pueden aplazar ni fraccionar, la renuncia dura al menos tres años y, si estabas en el criterio de caja o en la devolución mensual, pierdes sus ventajas. Si tu IVA de 2026 salió a devolver, tus pagos a cuenta serían cero."),
         ("¿Esto ya es definitivo?", CONVALIDACION_ES),
     ],
     "aviso": "es una estimación orientativa y no sustituye a la Agencia Tributaria ni a un asesor. Toma como IVA de 2026 lo cobrado menos lo deducible de tus modelos 303; Hacienda calculará el importe exacto. Fuentes:",
@@ -258,7 +258,7 @@ IVA_ANUAL_CA = {
         ("Quan i com es demana?",
          "Per al 2027, durant el mes de març del 2027, amb la declaració censal i indicant el compte bancari per als càrrecs. Després, el desembre per a l'any següent o quan et donis d'alta. Es manté cada any fins que hi renunciïs; la renúncia es fa el desembre i dura almenys tres anys. Si un any passes de 85.000 €, surts del règim l'any següent."),
         ("Em convé?",
-         "A favor: fas una declaració en lloc de quatre i els pagaments són fixos i automàtics. En contra: els pagaments es basen en l'any anterior encara que aquest any facturis menys (ho recuperes el gener), no es poden ajornar ni fraccionar, la renúncia dura almenys tres anys i, si eres en el criteri de caixa o en la devolució mensual, en perds els avantatges. Si el teu IVA sol sortir a retornar, els teus pagaments a compte serien zero."),
+         "A favor: fas una declaració en lloc de quatre i els pagaments són fixos i automàtics. En contra: els pagaments es basen en l'any anterior encara que aquest any facturis menys (ho recuperes el gener), no es poden ajornar ni fraccionar, la renúncia dura almenys tres anys i, si eres en el criteri de caixa o en la devolució mensual, en perds els avantatges. Si el teu IVA del 2026 va sortir a retornar, els teus pagaments a compte serien zero."),
         ("Això ja és definitiu?", CONVALIDACION_CA),
     ],
     "aviso": "és una estimació orientativa i no substitueix l'Agència Tributària ni un assessor. Pren com a IVA del 2026 el cobrat menys el deduïble dels teus models 303; Hisenda calcularà l'import exacte. Fonts, en castellà:",

@@ -17,7 +17,7 @@ const MAXIMO = 10_000_000;
 // alcanza el objetivo, se busca por bisección el mínimo, redondeado al céntimo hacia arriba.
 // Devuelve null si el objetivo no se alcanza ni con la facturación máxima admitida.
 export function facturacionParaNeto({ netoMensual, gastos, modalidad, cumpleRequisitosArt32, inicioActividad, comunidad = "cataluna" }) {
-  const objetivo = netoMensual * 12;
+  const objetivo = aCentimos(netoMensual * 12);
   const calculo = (ingresos) =>
     calcularSueldoNeto({ ingresos, gastos, cuotaMensual: null, modalidad, cumpleRequisitosArt32, inicioActividad, comunidad });
   const neto = (ingresos) => calculo(ingresos).netoAnual;

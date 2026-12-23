@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 WEB = Path(sys.argv[1]).resolve()
+SOLO = set(sys.argv[2:])  # claves sueltas: python -I herramientas/imagenes.py . irpf_cataluna
 sys.argv = [sys.argv[0], str(WEB)]
 sys.path.insert(0, str(Path(__file__).parent))
 import generar  # noqa: E402
@@ -68,14 +69,14 @@ def main():
     # Edge puede tardar en soltar los archivos de su perfil: si no se pueden borrar, se dejan.
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for clave, por_idioma in rutas.items():
-            if clave == "transparencia":
+            if clave == "transparencia" or (SOLO and clave not in SOLO):
                 continue
             icono = generar.ICONOS[PADRE_COMUNIDADES.get(clave, clave)]
             for lang, ruta in por_idioma.items():
                 pagina = WEB / ruta / "index.html"
                 texto = pagina.read_text(encoding="utf-8")
                 # Las portadas se comparten como la web entera: su imagen lleva el título de la vista previa
-                # (og:title), no el h1 de la calculadora de Cataluña que muestran.
+                # (og:title), no el h1 de su calculadora.
                 if ruta in ("", "ca/"):
                     origen_titulo = re.search(r'<meta property="og:title" content="(.*?)">', texto).group(1)
                 else:

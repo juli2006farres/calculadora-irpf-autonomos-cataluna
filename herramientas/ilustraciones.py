@@ -10,8 +10,8 @@ A2 = 'class="a2"'
 
 # Lo que va dentro de la tarjeta principal (x 58-260, y 76-210) y el dibujo del círculo (centro 292,58).
 DIBUJOS = {
-    # Portada (IRPF de Cataluña): la ilustración de siempre.
-    "irpf": (
+    # Portada: la ilustración de siempre.
+    "inicio": (
         '<rect class="n" x="58" y="76" width="90" height="10" rx="5"/>'
         f'<rect {G} x="58" y="96" width="150" height="24" rx="8"/>'
         '<rect class="a1" x="58" y="176" width="22" height="42" rx="5"/>'

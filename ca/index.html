@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculadora IRPF autònoms Catalunya 2026 · Gratuïta</title>
-  <meta name="description" content="Calcula gratis l&#x27;IRPF d&#x27;un autònom a Catalunya el 2025 i el 2026, amb l&#x27;escala catalana, la reducció per inici d&#x27;activitat i el mínim per fills.">
+  <title>Calculadora d'autònoms: quota, IRPF i sou net · Gratuïta</title>
+  <meta name="description" content="Calculadora d&#x27;autònoms gratuïta per a tot Espanya: la teva quota del 2026 i el 2027, l&#x27;IRPF de la teva comunitat i el que et queda al mes.">
   <link rel="canonical" href="https://calculadorasautonomos.es/ca/">
+  <link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/">
+  <link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/">
+  <link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Calculadores gratuïtes per a autònoms: IRPF, IVA, quota i més">
-  <meta property="og:description" content="IRPF per comunitat, IVA, quota d'autònoms, models 130 i 303 i sou net. Gratuït, sense registre i sense galetes.">
+  <meta property="og:description" content="IRPF per comunitat, IVA, quota d&#x27;autònoms, models 130 i 303 i sou net. Gratuït, sense registre i sense galetes.">
   <meta property="og:url" content="https://calculadorasautonomos.es/ca/">
   <meta property="og:locale" content="ca_ES">
   <meta property="og:site_name" content="Calculadores per a autònoms">
@@ -23,22 +26,28 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "Calculadores per a autònoms",
+        "url": "https://calculadorasautonomos.es/ca/",
+        "inLanguage": "ca"
+      },
+      {
         "@type": "WebApplication",
-        "name": "Calculadora IRPF autònoms Catalunya",
+        "name": "Calculadora d'autònoms",
         "url": "https://calculadorasautonomos.es/ca/",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Qualsevol",
         "inLanguage": "ca",
-        "dateModified": "2026-11-25",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        },
+        "dateModified": "2026-12-23",
         "author": {
           "@type": "Person",
           "name": "Juli Farrés",
           "url": "https://calculadorasautonomos.es/ca/sobre-aquest-web/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
         }
       },
       {
@@ -46,26 +55,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Quina escala s'aplica a Catalunya el 2026?",
+            "name": "Quant paga un autònom al mes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Se sumen l'escala estatal de l'article 63 de la Llei de l'IRPF i l'escala catalana de l'article 611-1 del Codi tributari de Catalunya, segons el Decret llei 5/2025. La catalana té vuit trams, del 9,5 % al 25,5 %, i s'aplica des del 2025."
+              "text": "De quota d'autònoms, segons el que guanyi, entre 205,88 € i 607,35 € al mes el 2026 amb la base mínima de cada tram, i entre 206,53 € i 609,28 € el 2027. Pots triar una base més alta i pagar més. Tens la taula dels 15 trams a la quota del 2026 i a la quota del 2027. A part es paga l'IRPF, que depèn del que guanyes i de la teva comunitat."
             }
           },
           {
             "@type": "Question",
-            "name": "Què són les despeses de difícil justificació?",
+            "name": "Quant li queda net a un autònom que factura 40.000 € l'any?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En estimació directa simplificada es resta un percentatge del rendiment per cobrir despeses difícils de documentar: el 2025, un 5 % amb un màxim de 2.000 € l'any, i el 2026, un 10 % amb un màxim de 3.000 €, segons el Reial decret llei 43/2026. No s'aplica si fas servir la reducció per a autònoms dependents."
+              "text": "El 2026, amb 5.000 € de despeses i la quota mínima del seu tram (427,21 € al mes), entre uns 2.055 € al mes a Catalunya i uns 2.087 € a la Comunitat de Madrid, en 12 pagues. Per posar-hi la teva pròpia quota, fes servir la calculadora de sou net."
             }
           },
           {
             "@type": "Question",
-            "name": "Els autònoms que comencen paguen menys?",
+            "name": "I si em dono d'alta per primera vegada?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Poden reduir un 20 % el rendiment net positiu durant el primer any amb beneficis i el següent, sobre un màxim de 100.000 €, si compleixen els requisits de l'article 32.3 de la Llei de l'IRPF."
+              "text": "Si compleixes els requisits de la tarifa plana, el 2026 pagues 88,64 € al mes durant els primers 12 mesos, segons la guia de la Seguretat Social. Aquesta calculadora fa servir la quota normal: mira els requisits i l'estalvi a la calculadora de la tarifa plana."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quins impostos paga un autònom?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'IRPF, pel que guanya. Si és en estimació directa, l'avança cada trimestre amb el model 130, excepte els professionals que l'any anterior van tenir retenció en almenys el 70 % dels seus ingressos (article 109 del Reglament de l'IRPF), i l'ajusta a la declaració de la renda. Si les seves factures porten IVA, l'ingressa amb el model 303 després de restar el de les seves despeses. A les Canàries s'aplica l'IGIC, i a Ceuta i Melilla, l'IPSI. La quota d'autònoms va a part: és la cotització a la Seguretat Social."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Per què canvia el resultat segons la comunitat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Perquè una part de l'IRPF la fixa cada comunitat amb la seva pròpia escala. La quota d'autònoms és igual a tot Espanya. El País Basc i Navarra no hi són perquè tenen el seu propi IRPF foral, i Ceuta i Melilla tampoc, perquè els seus residents apliquen una altra escala i una deducció del 60 % (article 68.4 de la Llei de l'IRPF)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Serveix per al 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La quota del 2027 sí: el resultat la mostra al costat de la del 2026. Amb les mateixes dades pots passar a un tram més alt, perquè en estimació directa simplificada les despeses de difícil justificació baixen del 10 % al 5 % (article 30 del Reglament de l'IRPF). L'IRPF i el que et queda al mes es calculen amb les normes del 2026."
             }
           },
           {
@@ -73,7 +106,7 @@
             "name": "Què no inclou aquesta calculadora?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Altres rendes, com un sou, lloguers o inversions. Deduccions, aportacions a plans de pensions, ascendents, edat, discapacitat i tributació conjunta. Altres comunitats autònomes: per a aquestes, fes servir la calculadora d'IRPF per comunitat."
+              "text": "La tarifa plana i altres bonificacions, altres rendes com un sou o lloguers, el mínim per fills, les deduccions i la tributació conjunta. La calculadora d'IRPF per comunitat sí que té en compte els fills i les retencions."
             }
           },
           {
@@ -89,11 +122,8 @@
     ]
   }
   </script>
-  <link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/">
-  <link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/">
-  <link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/">
   <script data-goatcounter="https://calculadoras-autonomos.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-  <link rel="stylesheet" href="../estilos.css?v=14b698e354">
+  <link rel="stylesheet" href="../estilos.css?v=1cdf61b46e">
 </head>
 <body>
 <header class="cabecera">
@@ -120,82 +150,71 @@
 <section class="heroe">
   <div class="contenedor">
     <svg class="ilustracion" viewBox="0 0 360 280" aria-hidden="true" focusable="false"><defs><linearGradient id="ilus-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b64a0"/><stop offset="1" stop-color="#1f8a5b"/></linearGradient><filter id="ilus-s" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow class="sd" dx="0" dy="10" stdDeviation="12" flood-color="#102030"/></filter></defs><rect class="b" x="76" y="16" width="240" height="170" rx="18" filter="url(#ilus-s)"/><rect class="p" x="34" y="52" width="250" height="190" rx="20" filter="url(#ilus-s)"/><rect class="n" x="58" y="76" width="90" height="10" rx="5"/><rect fill="url(#ilus-g)" x="58" y="96" width="150" height="24" rx="8"/><rect class="a1" x="58" y="176" width="22" height="42" rx="5"/><rect class="a2" x="90" y="158" width="22" height="60" rx="5"/><rect fill="url(#ilus-g)" x="122" y="142" width="22" height="76" rx="5"/><rect class="v" x="154" y="166" width="22" height="52" rx="5"/><rect class="n" x="196" y="146" width="64" height="8" rx="4"/><rect class="n" x="196" y="164" width="46" height="8" rx="4"/><rect class="n" x="196" y="182" width="56" height="8" rx="4"/><circle cx="292" cy="58" r="34" fill="url(#ilus-g)" filter="url(#ilus-s)"/><g class="i"><path d="M302 44a17 17 0 1 0 0 28M276 54h20M276 63h20"/></g><rect class="p" x="190" y="212" width="126" height="42" rx="21" filter="url(#ilus-s)"/><circle class="ok" cx="213" cy="233" r="12"/><path class="w-s" d="M207 233l4.2 4.2 7.3-8"/><rect class="v" x="233" y="229" width="66" height="8" rx="4"/></svg>
-    <h1>Calculadora d'IRPF per a autònoms a Catalunya (2025 i 2026)</h1>
-    <p class="entradilla">Calcula quant IRPF et correspon com a autònom resident a Catalunya, amb l'escala estatal i la catalana vigents. Gratuïta, sense registre i sense enviar les teves dades: el càlcul es fa al teu navegador.</p>
+    <h1>Calculadora d'autònoms: quota, IRPF i sou net</h1>
+    <p class="entradilla">Escriu el que factures i el que gastes, i mira quant pagues de quota d'autònoms i d'IRPF a la teva comunitat i quant et queda al mes.</p>
     <ul class="chips"><li>Gratuït</li><li>Sense registre</li><li>Sense galetes</li><li>Dades oficials</li></ul>
-    <p class="actualizado">Per <a href="sobre-aquest-web/">Juli Farrés</a> · <time datetime="2026-12-23">Revisat el 23 de desembre de 2026 · dades del 2025 i el 2026</time> · Inclou el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés.</p>
+    <p class="actualizado">Per <a href="sobre-aquest-web/">Juli Farrés</a> · <time datetime="2026-12-23">Revisat el 23 de desembre de 2026 · dades del 2026 i quota del 2027</time> · Inclou els Reials decrets llei <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">43/2026</a> i <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373">46/2026</a>, pendents de convalidació pel Congrés.</p>
   </div>
 </section>
 <main>
 <div class="contenedor">
-
   <div class="calculadora">
   <form id="formulario" class="tarjeta" novalidate>
-    <h2>Les teves dades de l'any</h2>
-    <p class="nota aviso-comunidad">No vius a Catalunya? Fes servir la <a href="calculadora-irpf-autonoms/">calculadora d'IRPF per a totes les comunitats</a>.</p>
+    <h2>Les teves dades</h2>
     <div class="rejilla">
       <div>
-        <label for="anio">Exercici<span class="ayuda">L'any que vols calcular.</span></label>
-        <select id="anio" name="anio">
-          <option value="2026" selected>2026</option>
-          <option value="2025">2025</option>
+        <label for="comunidad">Comunitat autònoma<span class="ayuda">On vius. No inclou el País Basc, Navarra, Ceuta ni Melilla.</span></label>
+        <select id="comunidad" name="comunidad">
+          <option value="andalucia">Andalusia</option>
+          <option value="aragon">Aragó</option>
+          <option value="canarias">Canàries</option>
+          <option value="cantabria">Cantàbria</option>
+          <option value="castilla_y_leon">Castella i Lleó</option>
+          <option value="castilla_la_mancha">Castella-la Manxa</option>
+          <option value="cataluna" selected>Catalunya</option>
+          <option value="madrid">Comunitat de Madrid</option>
+          <option value="valenciana">Comunitat Valenciana</option>
+          <option value="extremadura">Extremadura</option>
+          <option value="galicia">Galícia</option>
+          <option value="baleares">Illes Balears</option>
+          <option value="la_rioja">La Rioja</option>
+          <option value="asturias">Principat d'Astúries</option>
+          <option value="murcia">Regió de Múrcia</option>
         </select>
       </div>
       <div>
-        <label for="ingresos">Ingressos anuals (€)<span class="ayuda">El que has facturat durant l'any, sense IVA.</span></label>
+        <label for="ingresos">Ingressos anuals (€)<span class="ayuda" id="ayuda-ingresos">El que factures durant l'any, sense IVA.</span></label>
         <input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" value="40000">
       </div>
       <div>
-        <label for="gastos">Despeses deduïbles (€)<span class="ayuda">Sense comptar les quotes d'autònom.</span></label>
+        <label for="gastos">Despeses deduïbles (€)<span class="ayuda" id="ayuda-gastos">Sense comptar les quotes d'autònom.</span></label>
         <input id="gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" value="5000">
       </div>
+    </div>
+    <details>
+      <summary>Més opcions</summary>
+      <div class="rejilla" style="margin-top:12px">
       <div>
-        <label for="cuotas">Quotes d'autònom pagades (€)<span class="ayuda">Total de l'any a la Seguretat Social.</span></label>
-        <input id="cuotas" name="cuotas" type="text" inputmode="decimal" autocomplete="off" value="4000">
-      </div>
-      <div>
-        <label for="pagos">Retencions i pagaments a compte (€)<span class="ayuda">El que ja has avançat a Hisenda durant l'any.</span></label>
-        <input id="pagos" name="pagos" type="text" inputmode="decimal" autocomplete="off" value="0">
-      </div>
-      <div>
-        <label for="modalidad">Estimació<span class="ayuda">La que fas servir a l'IRPF. La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF).</span></label>
+        <label for="modalidad">Estimació a l'IRPF<span class="ayuda">La simplificada s'aplica si l'any anterior vas facturar com a màxim 600.000 € i no hi has renunciat (art. 28 del Reglament de l'IRPF).</span></label>
         <select id="modalidad" name="modalidad">
           <option value="directa_simplificada" selected>Directa simplificada</option>
           <option value="directa_normal">Directa normal</option>
         </select>
       </div>
-    </div>
-
+      </div>
     <div class="casilla">
       <input id="inicio" name="inicio" type="checkbox">
-      <label for="inicio">Acabo de començar com a autònom<span class="ayuda">Reducció del 20 % (art. 32.3 de la Llei de l'IRPF). Marca-la només si no vas tenir activitat econòmica l'any anterior a l'inici, és el teu primer o segon any amb beneficis i no factures més del 50 % a qui et va pagar com a assalariat aquell any anterior.</span></label>
+      <label for="inicio">Acabo de començar com a autònom<span class="ayuda">Reducció del 20 % de l'IRPF (art. 32.3 de la Llei de l'IRPF). Marca-la només si no vas tenir activitat econòmica l'any anterior a l'inici, és el teu primer o segon any amb beneficis i no factures més del 50 % a qui et va pagar com a assalariat aquell any anterior.</span></label>
     </div>
     <div class="casilla">
       <input id="cliente" name="cliente" type="checkbox">
-      <label for="cliente">Compleixo els requisits de la reducció per a autònoms dependents<span class="ayuda">Art. 32.2.2n de la Llei de l'IRPF, entre d'altres: un únic client no vinculat i despeses que no superin el 30 % dels ingressos. Marca-la només si compleixes tots els requisits.</span></label>
+      <label for="cliente">Compleixo els requisits de la reducció per a autònoms dependents<span class="ayuda">Art. 32.2.2n de la Llei de l'IRPF: entre d'altres, un únic client no vinculat i despeses que no superin el 30 % dels ingressos.</span></label>
     </div>
-
-    <details>
-      <summary>Fills i altres descendents</summary>
-      <div class="rejilla" style="margin-top:12px">
-        <div>
-          <label for="hijos">Descendents que donen dret al mínim<span class="ayuda">Menors de 25 anys, o amb discapacitat a qualsevol edat, que conviuen amb tu i no tenen rendes de més de 8.000 € l'any (art. 58 de la Llei de l'IRPF).</span></label>
-          <input id="hijos" name="hijos" type="text" inputmode="numeric" autocomplete="off" value="0">
-        </div>
-        <div>
-          <label for="menores3">D'aquests, menors de 3 anys<span class="ayuda">Compta'ls també a la casella anterior.</span></label>
-          <input id="menores3" name="menores3" type="text" inputmode="numeric" autocomplete="off" value="0">
-        </div>
-      </div>
-      <div class="casilla">
-        <input id="compartido" name="compartido" type="checkbox">
-        <label for="compartido">L'altre progenitor també aplica el mínim<span class="ayuda">En aquest cas, es reparteix a parts iguals.</span></label>
-      </div>
     </details>
   </form>
 
   <section class="tarjeta resultado" aria-live="polite">
-    <h2>Resultat estimat</h2>
+    <h2>Resultat</h2>
     <div id="resultado"><p>Omple les teves dades per veure el càlcul.</p></div>
   </section>
   </div>
@@ -207,66 +226,118 @@
     <p class="nota">Enllaç d'afiliat: si contractes Quipu des d'aquí, aquest web rep una comissió i a tu no et costa més. Així aquestes calculadores continuen sent gratuïtes. <a href="transparencia/">Com es finança aquest web</a></p>
   </section>
 
-  <section class="tarjeta ia">
-    <h2>Fas servir Claude, ChatGPT o Cursor?</h2>
-    <p>Aquest mateix càlcul està disponible com a servidor MCP, perquè el teu assistent d'IA calculi l'IRPF dins de la conversa i consulti dades públiques d'empreses catalanes (BORME i Generalitat). Té un pla gratuït de 50 consultes al mes. La pàgina del servei està en anglès i el servei respon en castellà.</p>
-    <a class="boton" href="https://mcpize.com/mcp/irpf-pymes-cat-mcp">Prova'l gratis a MCPize</a>
-  </section>
-
-  <section class="tarjeta faq">
-    <h2>Preguntes freqüents</h2>
-    <h3>Quina escala s'aplica a Catalunya el 2026?</h3>
-    <p>Se sumen l'escala estatal de l'article 63 de la Llei de l'IRPF i l'escala catalana de l'article 611-1 del Codi tributari de Catalunya, segons el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-10270">Decret llei 5/2025</a>. La catalana té vuit trams, del 9,5 % al 25,5 %, i s'aplica des del 2025.</p>
-    <h3>Què són les despeses de difícil justificació?</h3>
-    <p>En estimació directa simplificada es resta un percentatge del rendiment per cobrir despeses difícils de documentar: el 2025, un 5 % amb un màxim de 2.000 € l'any, i el 2026, un 10 % amb un màxim de 3.000 €, segons el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Reial decret llei 43/2026</a>. No s'aplica si fas servir la reducció per a autònoms dependents.</p>
-    <h3>Els autònoms que comencen paguen menys?</h3>
-    <p>Poden reduir un 20 % el rendiment net positiu durant el primer any amb beneficis i el següent, sobre un màxim de 100.000 €, si compleixen els requisits de l'article 32.3 de la Llei de l'IRPF.</p>
-    <h3>Què no inclou aquesta calculadora?</h3>
-    <ul>
-      <li>Altres rendes, com un sou, lloguers o inversions.</li>
-      <li>Deduccions, aportacions a plans de pensions, ascendents, edat, discapacitat i tributació conjunta.</li>
-      <li>Altres comunitats autònomes: per a aquestes, fes servir la <a href="calculadora-irpf-autonoms/">calculadora d'IRPF per comunitat</a>.</li>
-    </ul>
-    <h3>Deseu les meves dades?</h3>
-    <p>No. La pàgina no té registre ni galetes, i els imports que escrius no surten del teu navegador. Només comptem les visites de manera anònima amb GoatCounter, sense galetes: <a href="transparencia/">com es finança aquest web</a>.</p>
-  </section>
-
   <section class="tarjeta">
-    <h2>Més calculadores per a autònoms</h2>
+    <h2>Totes les calculadores per a autònoms</h2>
+    <h3 class="subtitulo">Impostos</h3>
     <ul class="otras">
       <li><a href="calculadora-irpf-autonoms/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><div><strong>IRPF per comunitat autònoma</strong><span>El teu IRPF a la teva comunitat i quant pagaries a les altres.</span></div></a></li>
-      <li><a href="quota-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4 3 10z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20h18"/></svg></span><div><strong>Quota d'autònoms 2026</strong><span>El teu tram i la teva quota mensual segons el que guanyes.</span></div></a></li>
-      <li><a href="quota-autonoms-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20v-4h3v-4h3v-4h3v-4h3v16"/></svg></span><div><strong>Quota d'autònoms 2027</strong><span>El teu tram i la teva quota del 2027, amb la taula oficial i el que puja.</span></div></a></li>
-      <li><a href="tarifa-plana-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14.5c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/></svg></span><div><strong>Tarifa plana 2026</strong><span>Quant t'estalvies el primer any i si la pots allargar.</span></div></a></li>
-      <li><a href="regularitzacio-quota-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><div><strong>Regularització de la quota</strong><span>Si la Seguretat Social et retornarà o et cobrarà la diferència del 2026.</span></div></a></li>
-      <li><a href="rendiment-net-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l4-4 3 3 5-6"/><path d="M14 9h4v4"/></svg></span><div><strong>Rendiment net</strong><span>El que declares a la renda i el que decideix el teu tram de quota.</span></div></a></li>
-      <li><a href="factura-autonoms/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><strong>Factura amb IVA i IRPF</strong><span>El total de la factura, o quant facturar per cobrar una quantitat.</span></div></a></li>
-      <li><a href="plantilla-factura-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7V3z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><strong>Plantilla de factura</strong><span>Excel i Word gratis, amb l'IVA i la retenció calculats.</span></div></a></li>
-      <li><a href="calculadora-iva/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div><strong>Calculadora d'IVA</strong><span>Afegeix o treu l'IVA del 21 %, 10 % o 4 % a qualsevol preu.</span></div></a></li>
+      <li><a href="calculadora-irpf-autonoms/catalunya/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg></span><div><strong>IRPF d'autònoms a Catalunya</strong><span>Quant pagaràs a la renda, amb l'escala catalana.</span></div></a></li>
       <li><a href="model-303/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18h.01M12 18h.01M16 15v3"/></svg></span><div><strong>Model 303</strong><span>L'IVA de cada trimestre: el que cobres menys el que pagues.</span></div></a></li>
       <li><a href="com-omplir-model-303/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/><path d="M6.5 8h2.5M6.5 12h2.5M15.5 8h2"/></svg></span><div><strong>Com omplir el model 303</strong><span>Guia casella a casella de l'IVA, amb un exemple del quart trimestre.</span></div></a></li>
       <li><a href="iva-anual-autonoms-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><div><strong>IVA anual el 2027</strong><span>Si pots canviar els quatre 303 per una declaració a l'any.</span></div></a></li>
       <li><a href="model-130/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg></span><div><strong>Model 130</strong><span>Els teus pagaments trimestrals de l'IRPF, trimestre a trimestre.</span></div></a></li>
       <li><a href="com-omplir-model-130/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/><path d="M6.5 8h2.5M15.5 8h2M15.5 12h2"/></svg></span><div><strong>Com omplir el model 130</strong><span>Guia casella a casella, amb un exemple dels quatre trimestres.</span></div></a></li>
       <li><a href="model-130-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 17l6-5M9.5 13h.01M14.5 16.5h.01"/></svg></span><div><strong>Model 130 el 2027</strong><span>Si et lliures del 130, si pagues el 19 % i el pagament domiciliat.</span></div></a></li>
+      <li><a href="calendari-fiscal-autonoms-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><div><strong>Calendari fiscal 2027</strong><span>Tots els terminis de l'any: models 303, 130, 390 i renda.</span></div></a></li>
+    </ul>
+    <h3 class="subtitulo">Quota i sou</h3>
+    <ul class="otras">
+      <li><a href="quota-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4 3 10z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20h18"/></svg></span><div><strong>Quota d'autònoms 2026</strong><span>El teu tram i la teva quota mensual segons el que guanyes.</span></div></a></li>
+      <li><a href="quota-autonoms-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20v-4h3v-4h3v-4h3v-4h3v16"/></svg></span><div><strong>Quota d'autònoms 2027</strong><span>El teu tram i la teva quota del 2027, amb la taula oficial i el que puja.</span></div></a></li>
+      <li><a href="tarifa-plana-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14.5c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/></svg></span><div><strong>Tarifa plana 2026</strong><span>Quant t'estalvies el primer any i si la pots allargar.</span></div></a></li>
+      <li><a href="regularitzacio-quota-autonoms-2026/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><div><strong>Regularització de la quota</strong><span>Si la Seguretat Social et retornarà o et cobrarà la diferència del 2026.</span></div></a></li>
+      <li><a href="rendiment-net-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l4-4 3 3 5-6"/><path d="M14 9h4v4"/></svg></span><div><strong>Rendiment net</strong><span>El que declares a la renda i el que decideix el teu tram de quota.</span></div></a></li>
       <li><a href="sou-net-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V7z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg></span><div><strong>Sou net d'autònom</strong><span>El que et queda al mes després de despeses, quota i IRPF.</span></div></a></li>
       <li><a href="quant-facturar-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg></span><div><strong>Quant facturar</strong><span>La facturació i el preu per hora per guanyar el net que vols.</span></div></a></li>
-      <li><a href="calendari-fiscal-autonoms-2027/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><div><strong>Calendari fiscal 2027</strong><span>Tots els terminis de l'any: models 303, 130, 390 i renda.</span></div></a></li>
+    </ul>
+    <h3 class="subtitulo">Factures</h3>
+    <ul class="otras">
+      <li><a href="factura-autonoms/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><strong>Factura amb IVA i IRPF</strong><span>El total de la factura, o quant facturar per cobrar una quantitat.</span></div></a></li>
+      <li><a href="plantilla-factura-autonom/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7V3z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><strong>Plantilla de factura</strong><span>Excel i Word gratis, amb l'IVA i la retenció calculats.</span></div></a></li>
+      <li><a href="calculadora-iva/"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div><strong>Calculadora d'IVA</strong><span>Afegeix o treu l'IVA del 21 %, 10 % o 4 % a qualsevol preu.</span></div></a></li>
     </ul>
   </section>
 
-  <div class="aviso">
-    <strong>Avís:</strong> és una estimació orientativa i no substitueix la declaració ni el consell d'un assessor fiscal. Taules revisades el <span id="fecha-revision">23 de desembre de 2026</span>. Fonts, en castellà:
-    <ul id="fuentes"></ul>
-  </div>
+  <section class="tarjeta">
+    <h2>Quant paga un autònom: exemples</h2>
+    <ul class="cifras"><li><strong>205,88 € – 607,35 €</strong><span>Quota mínima al mes el 2026, del tram més baix al més alt</span></li><li><strong>206,53 € – 609,28 €</strong><span>Quota mínima al mes el 2027, del tram més baix al més alt</span></li><li><strong>88,64 €</strong><span>Al mes amb la tarifa plana el 2026</span></li></ul>
+    <p>La quota depèn del que guanyes i és igual a tot Espanya. L'IRPF canvia amb la comunitat: la taula dona el més baix i el més alt de les 15 comunitats de règim comú el 2026.</p>
+    <div class="tabla-ancha">
+    <table>
+      <thead><tr><th>Factures a l'any</th><th>Despeses</th><th>Quota 2026</th><th>Quota 2027</th><th>IRPF de l'any</th><th>Et queda al mes</th></tr></thead>
+      <tbody>
+        <tr><td>20.000 €</td><td>3.000 €</td><td>299,56 €</td><td>300,51 €</td><td>1.124 – 1.252 €</td><td>1.013 – 1.023 €</td></tr>
+        <tr><td>30.000 €</td><td>4.000 €</td><td>360,29 €</td><td>382,09 €</td><td>2.726 – 3.039 €</td><td>1.553 – 1.579 €</td></tr>
+        <tr><td>40.000 €</td><td>5.000 €</td><td>427,21 €</td><td>428,56 €</td><td>4.830 – 5.218 €</td><td>2.055 – 2.087 €</td></tr>
+        <tr><td>60.000 €</td><td>8.000 €</td><td>504,41 €</td><td>506,01 €</td><td>9.913 – 10.766 €</td><td>2.932 – 3.003 €</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="nota">Autònom en estimació directa simplificada, sense fills, sense la reducció per inici d'activitat i pagant la quota mínima del seu tram. L'IRPF i el que queda al mes, en 12 pagues, són del 2026. La quota del 2027 puja més amb 30.000 € perquè les despeses de difícil justificació baixen del 10 % al 5 % i aquest exemple passa a un tram més alt.</p>
+  </section>
 
+  <section class="tarjeta">
+    <h2>L'IRPF d'un autònom a cada comunitat</h2>
+    <p>Tria la teva comunitat per veure'n l'escala, els tipus i més exemples.</p>
+    <ul class="comunidades">
+      <li><a href="calculadora-irpf-autonoms/andalusia/">Andalusia<span>5.113 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/arago/">Aragó<span>5.131 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/asturies/">Astúries<span>5.075 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/illes-balears/">Balears<span>5.155 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/canaries/">Canàries<span>5.019 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/cantabria/">Cantàbria<span>4.955 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/castella-i-lleo/">Castella i Lleó<span>5.075 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/castella-la-manxa/">Castella-la Manxa<span>5.177 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/catalunya/">Catalunya<span>5.218 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/comunitat-valenciana/">Comunitat Valenciana<span>4.991 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/extremadura/">Extremadura<span>4.989 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/galicia/">Galícia<span>5.045 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/la-rioja/">La Rioja<span>4.871 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/madrid/">Madrid<span>4.830 € d'IRPF amb 40.000 €</span></a></li>
+      <li><a href="calculadora-irpf-autonoms/murcia/">Múrcia<span>5.001 € d'IRPF amb 40.000 €</span></a></li>
+    </ul>
+    <p class="nota">Xifres d'un autònom amb 40.000 € de facturació, 5.000 € de despeses i la quota mínima del seu tram (427,21 € al mes), el 2026.</p>
+  </section>
+
+  <section class="tarjeta faq">
+    <h2>Preguntes freqüents</h2>
+    <h3>Quant paga un autònom al mes?</h3>
+    <p>De quota d'autònoms, segons el que guanyi, entre 205,88 € i 607,35 € al mes el 2026 amb la base mínima de cada tram, i entre 206,53 € i 609,28 € el 2027. Pots triar una base més alta i pagar més. Tens la taula dels 15 trams a la <a href="quota-autonoms-2026/">quota del 2026</a> i a la <a href="quota-autonoms-2027/">quota del 2027</a>. A part es paga l'IRPF, que depèn del que guanyes i de la teva comunitat.</p>
+    <h3>Quant li queda net a un autònom que factura 40.000 € l'any?</h3>
+    <p>El 2026, amb 5.000 € de despeses i la quota mínima del seu tram (427,21 € al mes), entre uns 2.055 € al mes a Catalunya i uns 2.087 € a la Comunitat de Madrid, en 12 pagues. Per posar-hi la teva pròpia quota, fes servir la <a href="sou-net-autonom/">calculadora de sou net</a>.</p>
+    <h3>I si em dono d'alta per primera vegada?</h3>
+    <p>Si compleixes els requisits de la tarifa plana, el 2026 pagues 88,64 € al mes durant els primers 12 mesos, segons la <a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia">guia de la Seguretat Social</a>. Aquesta calculadora fa servir la quota normal: mira els requisits i l'estalvi a la <a href="tarifa-plana-autonoms-2026/">calculadora de la tarifa plana</a>.</p>
+    <h3>Quins impostos paga un autònom?</h3>
+    <p>L'IRPF, pel que guanya. Si és en estimació directa, l'avança cada trimestre amb el <a href="model-130/">model 130</a>, excepte els professionals que l'any anterior van tenir retenció en almenys el 70 % dels seus ingressos (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a109">article 109 del Reglament de l'IRPF</a>), i l'ajusta a la declaració de la renda. Si les seves factures porten IVA, l'ingressa amb el <a href="model-303/">model 303</a> després de restar el de les seves despeses. A les Canàries s'aplica l'IGIC, i a Ceuta i Melilla, l'IPSI. La quota d'autònoms va a part: és la cotització a la Seguretat Social.</p>
+    <h3>Per què canvia el resultat segons la comunitat?</h3>
+    <p>Perquè una part de l'IRPF la fixa cada comunitat amb la seva pròpia escala. La quota d'autònoms és igual a tot Espanya. El País Basc i Navarra no hi són perquè tenen el seu propi IRPF foral, i Ceuta i Melilla tampoc, perquè els seus residents apliquen una altra escala i una deducció del 60 % (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a68">article 68.4 de la Llei de l'IRPF</a>).</p>
+    <h3>Serveix per al 2027?</h3>
+    <p>La quota del 2027 sí: el resultat la mostra al costat de la del 2026. Amb les mateixes dades pots passar a un tram més alt, perquè en estimació directa simplificada les despeses de difícil justificació baixen del 10 % al 5 % (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a30">article 30 del Reglament de l'IRPF</a>). L'IRPF i el que et queda al mes es calculen amb les normes del 2026.</p>
+    <h3>Què no inclou aquesta calculadora?</h3>
+    <p>La tarifa plana i altres bonificacions, altres rendes com un sou o lloguers, el mínim per fills, les deduccions i la tributació conjunta. La <a href="calculadora-irpf-autonoms/">calculadora d'IRPF per comunitat</a> sí que té en compte els fills i les retencions.</p>
+    <h3>Deseu les meves dades?</h3>
+    <p>No. La pàgina no té registre ni galetes, i els imports que escrius no surten del teu navegador. Només comptem les visites de manera anònima amb GoatCounter, sense galetes: <a href="transparencia/">com es finança aquest web</a>.</p>
+  </section>
+
+  <section class="tarjeta ia">
+    <h2>Fas servir Claude, ChatGPT o Cursor?</h2>
+    <p>Les calculadores d'IRPF, quota d'autònoms, factura i models 130 i 303 estan disponibles com a servidor MCP, perquè el teu assistent d'IA faci aquests càlculs dins de la conversa. Té un pla gratuït de 50 consultes al mes. La pàgina del servei està en anglès i el servei respon en castellà.</p>
+    <a class="boton" href="https://mcpize.com/mcp/irpf-pymes-cat-mcp">Prova'l gratis a MCPize</a>
+  </section>
+
+  
+
+  <div class="aviso">
+    <strong>Avís:</strong> és una estimació orientativa i no substitueix el consell d'un assessor fiscal o laboral. Suposa un any sencer d'alta i només rendiments de la teva activitat com a autònom persona física. No inclou les deduccions autonòmiques de l'IRPF. Fonts, en castellà:
+    <ul><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296">Cuota de autónomos: Orden PJC/297/2026 (BOE)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373">Cuota de 2027: Real Decreto-ley 46/2026, artículo 3 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308">Ley General de la Seguridad Social, artículo 308: rendimientos que cuentan para la cuota (BOE)</a></li><li><a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia">Tarifa plana: guía de trabajo autónomo (Seguridad Social)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764">Ley del IRPF, artículos 57, 58, 63, 65 y 68.4 y disposiciones adicionales 32.ª y 57.ª (BOE)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Escalas autonómicas, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html">Mínimos autonómicos, Manual de Renta 2025 (Agencia Tributaria)</a></li><li><a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026 (Ministerio de Hacienda)</a></li><li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915">Andalucía: Ley 5/2021, artículos 23 y 23 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006">Aragón: Decreto Legislativo 1/2005, artículo 110-1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-945">Asturias: Decreto Legislativo 2/2014, artículos 2, 2 bis y 2 ter (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925">Illes Balears: Decreto Legislativo 1/2014, artículos 1 y 2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008">Canarias: Decreto Legislativo 1/2009, artículos 18 bis y 18 quater (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028">Cantabria: Decreto Legislativo 62/2008, artículo 1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368">Castilla-La Mancha: Ley 8/2013, artículo 13 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254">Castilla y León: Decreto Legislativo 1/2013, artículos 1 y 1 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951">Cataluña: Decreto Legislativo 1/2024, artículos 611-1 y 611-2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159">Extremadura: Decreto Legislativo 1/2018, artículo 1 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161">Galicia: Decreto Legislativo 1/2011, artículos 4 y 4 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750">La Rioja: Ley 10/2017, artículos 31 y 31 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068">Comunidad de Madrid: Decreto Legislativo 1/2010, artículos 1, 2 y 2 bis (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542">Región de Murcia: Decreto Legislativo 1/2010, artículo 2 (BOE)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202">Comunitat Valenciana: Ley 13/1997, artículos 2 y 2 bis (BOE)</a></li></ul>
+  </div>
 </div>
 </main>
 <footer class="pie">
   <div class="contenedor">
     <div class="pie-columnas">
       <div class="pie-marca"><a class="marca" href="./"><span class="logo" aria-hidden="true">€</span><span>Calculadores per a autònoms</span></a><p>Calculadores gratuïtes per a autònoms amb dades oficials del BOE, l'Agència Tributària i la Seguretat Social. Sense registre i sense galetes.</p></div>
-      <div><h2>Impostos</h2><ul><li><a href="calculadora-irpf-autonoms/">IRPF per comunitat autònoma</a></li><li><a href="./">IRPF d'autònoms a Catalunya</a></li><li><a href="model-303/">Model 303</a></li><li><a href="com-omplir-model-303/">Com omplir el model 303</a></li><li><a href="iva-anual-autonoms-2027/">IVA anual el 2027</a></li><li><a href="model-130/">Model 130</a></li><li><a href="com-omplir-model-130/">Com omplir el model 130</a></li><li><a href="model-130-2027/">Model 130 el 2027</a></li><li><a href="calendari-fiscal-autonoms-2027/">Calendari fiscal 2027</a></li></ul></div><div><h2>Quota i sou</h2><ul><li><a href="quota-autonoms-2026/">Quota d'autònoms 2026</a></li><li><a href="quota-autonoms-2027/">Quota d'autònoms 2027</a></li><li><a href="tarifa-plana-autonoms-2026/">Tarifa plana 2026</a></li><li><a href="regularitzacio-quota-autonoms-2026/">Regularització de la quota</a></li><li><a href="rendiment-net-autonom/">Rendiment net</a></li><li><a href="sou-net-autonom/">Sou net d'autònom</a></li><li><a href="quant-facturar-autonom/">Quant facturar</a></li></ul></div><div><h2>Factures</h2><ul><li><a href="factura-autonoms/">Factura amb IVA i IRPF</a></li><li><a href="plantilla-factura-autonom/">Plantilla de factura</a></li><li><a href="calculadora-iva/">Calculadora d'IVA</a></li></ul></div>
+      <div><h2>Impostos</h2><ul><li><a href="calculadora-irpf-autonoms/">IRPF per comunitat autònoma</a></li><li><a href="calculadora-irpf-autonoms/catalunya/">IRPF d'autònoms a Catalunya</a></li><li><a href="model-303/">Model 303</a></li><li><a href="com-omplir-model-303/">Com omplir el model 303</a></li><li><a href="iva-anual-autonoms-2027/">IVA anual el 2027</a></li><li><a href="model-130/">Model 130</a></li><li><a href="com-omplir-model-130/">Com omplir el model 130</a></li><li><a href="model-130-2027/">Model 130 el 2027</a></li><li><a href="calendari-fiscal-autonoms-2027/">Calendari fiscal 2027</a></li></ul></div><div><h2>Quota i sou</h2><ul><li><a href="quota-autonoms-2026/">Quota d'autònoms 2026</a></li><li><a href="quota-autonoms-2027/">Quota d'autònoms 2027</a></li><li><a href="tarifa-plana-autonoms-2026/">Tarifa plana 2026</a></li><li><a href="regularitzacio-quota-autonoms-2026/">Regularització de la quota</a></li><li><a href="rendiment-net-autonom/">Rendiment net</a></li><li><a href="sou-net-autonom/">Sou net d'autònom</a></li><li><a href="quant-facturar-autonom/">Quant facturar</a></li></ul></div><div><h2>Factures</h2><ul><li><a href="factura-autonoms/">Factura amb IVA i IRPF</a></li><li><a href="plantilla-factura-autonom/">Plantilla de factura</a></li><li><a href="calculadora-iva/">Calculadora d'IVA</a></li></ul></div>
     </div>
     <div class="pie-legal">
       <p>Calculadores independents, sense relació amb l'Agència Tributària, la Seguretat Social ni la Generalitat de Catalunya. Els càlculs es fan al teu navegador i no es desa res.</p>
@@ -275,7 +346,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../app.js"></script>
+<script type="module" src="../inicio-app.js"></script>
 <script type="module" src="../compartir.js"></script>
 </body>
 </html>

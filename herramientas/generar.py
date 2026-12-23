@@ -18,7 +18,7 @@ HOY = "2026-11-17"
 MODIFICADO = "2026-12-09"
 
 RUTAS = {
-    "irpf": {"es": "", "ca": "ca/"},
+    "inicio": {"es": "", "ca": "ca/"},  # la portada: calculadora de autónomos para toda España
     "cuota": {"es": "cuota-autonomos-2026/", "ca": "ca/quota-autonoms-2026/"},
     "cuota2027": {"es": "cuota-autonomos-2027/", "ca": "ca/quota-autonoms-2027/"},
     "tarifa": {"es": "tarifa-plana-autonomos-2026/", "ca": "ca/tarifa-plana-autonoms-2026/"},
@@ -41,15 +41,15 @@ RUTAS = {
     "irpf_es": {"es": "calculadora-irpf-autonomos/", "ca": "ca/calculadora-irpf-autonoms/"},
     "calendario": {"es": "calendario-fiscal-autonomos-2027/", "ca": "ca/calendari-fiscal-autonoms-2027/"},
 }
-# ORDEN: tarjetas y sitemap. MENU_ORDEN: menú de arriba (el IRPF de Cataluña se enlaza desde las tarjetas).
-ORDEN = ["irpf_es", "irpf", "cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
+# ORDEN: tarjetas y sitemap. MENU_ORDEN: menú de arriba.
+ORDEN = ["inicio", "irpf_es", "irpf_cataluna", "cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "factura", "plantilla", "iva", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "sueldo", "objetivo", "calendario"]
 MENU_ORDEN = ["irpf_es", "cuota", "cuota2027", "factura", "plantilla", "iva", "m303", "m130", "sueldo", "objetivo", "calendario"]
 MENU = {
-    "es": {"irpf_es": "IRPF", "calendario": "Calendario", "irpf": "IRPF Cataluña", "cuota": "Cuota", "cuota2027": "Cuota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
+    "es": {"irpf_es": "IRPF", "calendario": "Calendario", "cuota": "Cuota", "cuota2027": "Cuota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularización", "factura": "Factura", "iva": "IVA", "sueldo": "Sueldo neto",
            "objetivo": "Cuánto facturar", "m130": "Modelo 130", "m303": "Modelo 303", "plantilla": "Plantilla",
            "m130_2027": "Modelo 130 en 2027", "iva_anual": "IVA anual", "rendimiento": "Rendimiento neto",
            "guia130": "Cómo rellenar el 130", "guia303": "Cómo rellenar el 303"},
-    "ca": {"irpf_es": "IRPF", "calendario": "Calendari", "irpf": "IRPF Catalunya", "cuota": "Quota", "cuota2027": "Quota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularització", "factura": "Factura", "iva": "IVA", "sueldo": "Sou net",
+    "ca": {"irpf_es": "IRPF", "calendario": "Calendari", "cuota": "Quota", "cuota2027": "Quota 2027", "tarifa": "Tarifa plana", "regularizacion": "Regularització", "factura": "Factura", "iva": "IVA", "sueldo": "Sou net",
            "objetivo": "Quant facturar", "m130": "Model 130", "m303": "Model 303", "plantilla": "Plantilla",
            "m130_2027": "Model 130 el 2027", "iva_anual": "IVA anual", "rendimiento": "Rendiment net",
            "guia130": "Com omplir el 130", "guia303": "Com omplir el 303"},
@@ -58,7 +58,8 @@ TARJETAS = {
     "es": {
         "irpf_es": ("IRPF por comunidad autónoma", "Tu IRPF en tu comunidad y cuánto pagarías en las demás."),
         "calendario": ("Calendario fiscal 2027", "Todos los plazos del año: modelos 303, 130, 390 y renta."),
-        "irpf": ("IRPF de autónomos en Cataluña", "Cuánto pagarás en la renta, con la escala catalana."),
+        "inicio": ("Calculadora de autónomos", "Tu cuota, tu IRPF y lo que te queda al mes, en tu comunidad."),
+        "irpf_cataluna": ("IRPF de autónomos en Cataluña", "Cuánto pagarás en la renta, con la escala catalana."),
         "cuota": ("Cuota de autónomos 2026", "Tu tramo y tu cuota mensual según lo que ganas."),
         "cuota2027": ("Cuota de autónomos 2027", "Tu tramo y tu cuota de 2027, con la tabla oficial y lo que sube."),
         "tarifa": ("Tarifa plana 2026", "Cuánto te ahorras el primer año y si puedes alargarla."),
@@ -79,7 +80,8 @@ TARJETAS = {
     "ca": {
         "irpf_es": ("IRPF per comunitat autònoma", "El teu IRPF a la teva comunitat i quant pagaries a les altres."),
         "calendario": ("Calendari fiscal 2027", "Tots els terminis de l'any: models 303, 130, 390 i renda."),
-        "irpf": ("IRPF d'autònoms a Catalunya", "Quant pagaràs a la renda, amb l'escala catalana."),
+        "inicio": ("Calculadora d'autònoms", "La teva quota, el teu IRPF i el que et queda al mes, a la teva comunitat."),
+        "irpf_cataluna": ("IRPF d'autònoms a Catalunya", "Quant pagaràs a la renda, amb l'escala catalana."),
         "cuota": ("Quota d'autònoms 2026", "El teu tram i la teva quota mensual segons el que guanyes."),
         "cuota2027": ("Quota d'autònoms 2027", "El teu tram i la teva quota del 2027, amb la taula oficial i el que puja."),
         "tarifa": ("Tarifa plana 2026", "Quant t'estalvies el primer any i si la pots allargar."),
@@ -100,7 +102,8 @@ TARJETAS = {
 }
 TRAZOS = {
     "irpf_es": '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
-    "irpf": '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+    "inicio": '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+    "irpf_cataluna": '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
     "cuota": '<path d="M3 10h18L12 4 3 10z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20h18"/>',
     "cuota2027": '<path d="M4 20h16"/><path d="M6 20v-4h3v-4h3v-4h3v-4h3v16"/>',
     "tarifa": '<path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14.5c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/>',
@@ -126,7 +129,7 @@ ICONOS = {
 }
 # Fecha de la última revisión de los datos de cada calculadora y a qué año se refieren.
 REVISION = {
-    "irpf": ("2026-12-23", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
+    "inicio": ("2026-12-23", {"es": "datos de 2026 y cuota de 2027", "ca": "dades del 2026 i quota del 2027"}),
     "cuota": ("2026-12-23", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
     "cuota2027": ("2026-12-23", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "sobre": ("2026-12-16", {"es": "", "ca": ""}),
@@ -194,8 +197,6 @@ T = {
 }
 # Descripciones de las páginas que no se generan desde contenido.py (máximo 155 caracteres).
 DESCRIPCIONES = {
-    ("es", "irpf"): "Calcula gratis el IRPF de un autónomo en Cataluña en 2025 y 2026, con la escala catalana, la reducción por inicio de actividad y el mínimo por hijos.",
-    ("ca", "irpf"): "Calcula gratis l'IRPF d'un autònom a Catalunya el 2025 i el 2026, amb l'escala catalana, la reducció per inici d'activitat i el mínim per fills.",
     ("es", "cuota"): "Calcula gratis tu cuota de autónomos 2026: tramo, base mínima y cuota mensual según tus rendimientos, con las tablas oficiales del BOE. Toda España.",
     ("ca", "cuota"): "Calcula gratis la teva quota d'autònoms 2026: tram, base mínima i quota mensual segons els teus rendiments, amb les taules oficials del BOE.",
 }
@@ -256,7 +257,7 @@ def cabecera(lang, clave):
     menu = "\n      ".join(enlaces)
     return f"""<header class="cabecera">
   <div class="contenedor">
-    <a class="marca" href="{relativa(ruta, RUTAS["irpf"][lang])}" aria-label="{T[lang]["marca"]}"><span class="logo" aria-hidden="true">€</span><span class="marca-texto">{T[lang]["marca"]}</span></a>
+    <a class="marca" href="{relativa(ruta, RUTAS["inicio"][lang])}" aria-label="{T[lang]["marca"]}"><span class="logo" aria-hidden="true">€</span><span class="marca-texto">{T[lang]["marca"]}</span></a>
     <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span class="hamburguesa" aria-hidden="true"></span>Menú</button>
     <nav class="menu" id="menu-principal" aria-label="{T[lang]["marca"]}">
       {menu}
@@ -270,12 +271,12 @@ def cabecera(lang, clave):
 # avisa. Si se convalida, poner RDL43_PENDIENTE = False; si se deroga, hay que deshacer los cambios del decreto.
 RDL43_PENDIENTE = True
 BOE_RDL43 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
-CON_RDL43 = {"irpf", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual",
+CON_RDL43 = {"inicio", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual",
              "rendimiento", "guia130"}
 # Igual con el Real Decreto-ley 46/2026 (cotización de 2027), en vigor desde el 16-12-2026.
 RDL46_PENDIENTE = True
 BOE_RDL46 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373"
-CON_RDL46 = {"cuota2027"}
+CON_RDL46 = {"inicio", "cuota2027"}
 AVISO_RDL46 = {
     "es": f' · Incluye el <a href="{BOE_RDL46}">Real Decreto-ley 46/2026</a>, pendiente de convalidación por el Congreso.',
     "ca": f' · Inclou el <a href="{BOE_RDL46}">Reial decret llei 46/2026</a>, pendent de convalidació pel Congrés.',
@@ -283,6 +284,12 @@ AVISO_RDL46 = {
 AVISO_RDL43 = {
     "es": f' · Incluye el <a href="{BOE_RDL43}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso.',
     "ca": f' · Inclou el <a href="{BOE_RDL43}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés.',
+}
+
+# La portada usa los dos.
+AVISO_LOS_DOS = {
+    "es": f' · Incluye los Reales Decretos-leyes <a href="{BOE_RDL43}">43/2026</a> y <a href="{BOE_RDL46}">46/2026</a>, pendientes de convalidación por el Congreso.',
+    "ca": f' · Inclou els Reials decrets llei <a href="{BOE_RDL43}">43/2026</a> i <a href="{BOE_RDL46}">46/2026</a>, pendents de convalidació pel Congrés.',
 }
 
 
@@ -303,7 +310,7 @@ def linea_revision(lang, clave):
     texto = T[lang]["revisado"].format(fecha=fecha_texto(iso, lang), datos=datos[lang])
     aviso = AVISO_RDL43[lang] if RDL43_PENDIENTE and PADRE.get(clave, clave) in CON_RDL43 else ""
     if RDL46_PENDIENTE and clave in CON_RDL46:
-        aviso += AVISO_RDL46[lang]
+        aviso = AVISO_LOS_DOS[lang] if aviso else AVISO_RDL46[lang]
     return f'<p class="actualizado">{firma}<time datetime="{iso}">{texto}</time>{aviso}</p>'
 
 
@@ -315,9 +322,9 @@ MIGA = {}
 
 def pasos_migas(lang, clave):
     """Pasos de las migas de pan: [(nombre, ruta)]. La portada no lleva migas."""
-    if clave == "irpf":
+    if clave == "inicio":
         return []
-    pasos = [(INICIO[lang], RUTAS["irpf"][lang])]
+    pasos = [(INICIO[lang], RUTAS["inicio"][lang])]
     if clave in PADRE:
         padre = PADRE[clave]
         pasos.append((TARJETAS[lang][padre][0], RUTAS[padre][lang]))
@@ -379,10 +386,10 @@ def heroe(lang, clave, h1, entradilla):
 </section>"""
 
 
-def mas_calculadoras(lang, clave):
+def tarjetas(lang, clave, claves):
     ruta = RUTAS[clave][lang]
     items = []
-    for k in ORDEN:
+    for k in claves:
         if k == clave:
             continue
         titulo, texto = TARJETAS[lang][k]
@@ -390,7 +397,26 @@ def mas_calculadoras(lang, clave):
             f'<li><a href="{relativa(ruta, RUTAS[k][lang])}"><span class="icono" aria-hidden="true">{ICONOS[k]}</span>'
             f'<div><strong>{titulo}</strong><span>{texto}</span></div></a></li>'
         )
-    lista = "\n      ".join(items)
+    return "\n      ".join(items)
+
+
+def todas_las_calculadoras(lang, clave):
+    """Las tarjetas de la portada, por grupos (los mismos que el pie)."""
+    titulo = {"es": "Todas las calculadoras para autónomos", "ca": "Totes les calculadores per a autònoms"}[lang]
+    grupos = "\n    ".join(
+        f'<h3 class="subtitulo">{nombre}</h3>\n    <ul class="otras">\n      {tarjetas(lang, clave, claves)}\n    </ul>'
+        for nombre, claves in GRUPOS_PIE[lang]
+    )
+    return f"""<section class="tarjeta">
+    <h2>{titulo}</h2>
+    {grupos}
+  </section>
+
+  """
+
+
+def mas_calculadoras(lang, clave):
+    lista = tarjetas(lang, clave, ORDEN)
     return f"""<section class="tarjeta">
     <h2>{T[lang]["mas"]}</h2>
     <ul class="otras">
@@ -403,10 +429,10 @@ TRANSPARENCIA = {"es": "Cómo se financia esta web", "ca": "Com es finança aque
 
 
 GRUPOS_PIE = {
-    "es": [("Impuestos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
+    "es": [("Impuestos", ["irpf_es", "irpf_cataluna", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
            ("Cuota y sueldo", ["cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Facturas", ["factura", "plantilla", "iva"])],
-    "ca": [("Impostos", ["irpf_es", "irpf", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
+    "ca": [("Impostos", ["irpf_es", "irpf_cataluna", "m303", "guia303", "iva_anual", "m130", "guia130", "m130_2027", "calendario"]),
            ("Quota i sou", ["cuota", "cuota2027", "tarifa", "regularizacion", "rendimiento", "sueldo", "objetivo"]),
            ("Factures", ["factura", "plantilla", "iva"])],
 }
@@ -426,7 +452,7 @@ def pie(lang, clave):
     return f"""<footer class="pie">
   <div class="contenedor">
     <div class="pie-columnas">
-      <div class="pie-marca"><a class="marca" href="{relativa(ruta, RUTAS["irpf"][lang])}"><span class="logo" aria-hidden="true">€</span><span>{T[lang]["marca"]}</span></a><p>{LEMA[lang]}</p></div>
+      <div class="pie-marca"><a class="marca" href="{relativa(ruta, RUTAS["inicio"][lang])}"><span class="logo" aria-hidden="true">€</span><span>{T[lang]["marca"]}</span></a><p>{LEMA[lang]}</p></div>
       {"".join(columnas)}
     </div>
     <div class="pie-legal">
@@ -441,10 +467,10 @@ def pie(lang, clave):
 # Enlace de afiliado de Quipu (programa de afiliados de Quipu, panel en quipu.getrewardful.com).
 # Solo aparece en las calculadoras relacionadas con facturar e impuestos trimestrales.
 AFILIADO_URL = {"es": "https://getquipu.com/es/autonomos?via=juli", "ca": "https://getquipu.com/ca/autonoms?via=juli"}
-PAGINAS_CON_AFILIADO = {"factura", "iva", "m130", "m303", "plantilla", "calendario", "tarifa", "irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual",
+PAGINAS_CON_AFILIADO = {"factura", "iva", "m130", "m303", "plantilla", "calendario", "tarifa", "inicio", "irpf_es", "sueldo", "m130_2027", "iva_anual",
                         "rendimiento", "guia130", "guia303"}
 # En las calculadoras de impuestos y sueldo el título habla de impuestos, no solo de facturas.
-PAGINAS_IMPUESTOS = {"irpf", "irpf_es", "sueldo", "m130_2027", "iva_anual", "rendimiento", "guia130", "guia303"}
+PAGINAS_IMPUESTOS = {"inicio", "irpf_es", "sueldo", "m130_2027", "iva_anual", "rendimiento", "guia130", "guia303"}
 TITULO_IMPUESTOS = {"es": "¿Quieres llevar las facturas y los impuestos al día?", "ca": "Vols portar les factures i els impostos al dia?"}
 AFILIADO = {
     "es": {
@@ -529,7 +555,7 @@ def pagina_estatica(lang, clave, titulo, h1, entradilla, cuerpo, ld=""):
   <meta property="og:title" content="{html.escape(h1)}">
   <meta property="og:description" content="{html.escape(entradilla)}">
   <meta property="og:url" content="{BASE + ruta}">
-  <meta property="og:locale" content="{T[lang]["locale"]}">{meta_imagen(lang, clave, h1) or meta_imagen(lang, "irpf", h1)}
+  <meta property="og:locale" content="{T[lang]["locale"]}">{meta_imagen(lang, clave, h1) or meta_imagen(lang, "inicio", h1)}
   <link rel="icon" href="{ICONO}">
   {ld}{migas_ld(lang, clave)}{CONTADOR}
   <link rel="stylesheet" href="{raiz}estilos.css?v={VERSION_CSS}">
@@ -681,7 +707,7 @@ def pagina(p):
     else:
         principal = {
             "@type": "WebApplication",
-            "name": p["og_titulo"],
+            "name": p.get("nombre", p["og_titulo"]),
             "url": url,
             "applicationCategory": "FinanceApplication",
             "operatingSystem": T[lang]["os"],
@@ -703,6 +729,9 @@ def pagina(p):
             },
         ],
     }
+    if clave == "inicio":
+        # Nombre de la web para los resultados de Google (developers.google.com/search/docs/appearance/site-names).
+        ld["@graph"].insert(0, {"@type": "WebSite", "name": T[lang]["marca"], "url": url, "inLanguage": lang})
     faq = "\n".join(f"    <h3>{q}</h3>\n    <p>{a}</p>" for q, a in p["faq"])
     fuentes = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in p["fuentes"])
     ld_texto = json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  ")
@@ -729,7 +758,7 @@ def pagina(p):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{p["titulo"]}</title>
+  {p.get("cabeza", "")}<title>{p["titulo"]}</title>
   <meta name="description" content="{html.escape(p["descripcion"])}">
   <link rel="canonical" href="{url}">
   {hreflang(clave)}
@@ -752,7 +781,7 @@ def pagina(p):
 <div class="contenedor">
   {p.get("esencial", "")}{bloque}
 
-  {p.get("despues", "")}{recomendacion(lang, clave)}{p.get("extra", "")}<section class="tarjeta faq">
+  {p.get("despues", "")}{recomendacion(lang, clave)}{todas_las_calculadoras(lang, clave) if clave == "inicio" else ""}{p.get("extra", "")}<section class="tarjeta faq">
     <h2>{T[lang]["faq"]}</h2>
 {faq}
   </section>
@@ -763,7 +792,7 @@ def pagina(p):
     <a class="boton" href="{MCPIZE}">{T[lang]["ia_boton"]}</a>
   </section>
 
-  {mas_calculadoras(lang, clave)}
+  {mas_calculadoras(lang, clave) if clave != "inicio" else ""}
 
   <div class="aviso">
     <strong>{T[lang]["aviso"]}</strong> {p["aviso"]}
@@ -785,7 +814,7 @@ def sustituir(texto, patron, nuevo, archivo):
 
 
 def actualizar_existente(lang, clave):
-    """Actualiza menú, revisión, descripción y tarjetas de las páginas de IRPF y cuota, que no se generan."""
+    """Actualiza menú, revisión, descripción y tarjetas de la página de la cuota, que no se genera."""
     archivo = WEB / RUTAS[clave][lang] / "index.html"
     t = archivo.read_text(encoding="utf-8")
     # La ilustración se quita aquí y se vuelve a poner al final (las migas buscan el <h1> justo después del contenedor).
@@ -848,7 +877,7 @@ def actualizar_existente(lang, clave):
             raise SystemExit(f"No se pudieron poner las migas en {archivo}")
     # Botones de compartir e imprimir, después del script de la calculadora.
     t = re.sub(r'<script type="module" src="(?:\.\./)*compartir\.js"></script>\n', "", t)
-    t, n = re.subn(r'(<script type="module" src="((?:\.\./)*)(?:app|cuota-app)\.js"></script>\n)',
+    t, n = re.subn(r'(<script type="module" src="((?:\.\./)*)cuota-app\.js"></script>\n)',
                    lambda m: m.group(1) + f'<script type="module" src="{m.group(2)}compartir.js"></script>\n', t, count=1)
     if n != 1:
         raise SystemExit(f"No se encontró el script de la calculadora en {archivo}")
@@ -1084,10 +1113,10 @@ def sitemap():
 # ---------------------------------------------------------------- Página de error 404
 # GitHub Pages la sirve para cualquier dirección que no existe, a cualquier profundidad: los enlaces son absolutos.
 PAGINAS_404 = {
-    "es": {"irpf_es": "IRPF de autónomos por comunidad", "irpf": "IRPF de autónomos en Cataluña", "sueldo": "Sueldo neto de autónomo",
+    "es": {"irpf_es": "IRPF de autónomos por comunidad", "irpf_cataluna": "IRPF de autónomos en Cataluña", "sueldo": "Sueldo neto de autónomo",
            "cuota": "Cuota de autónomos 2026", "factura": "Factura con IVA e IRPF", "m303": "Modelo 303 (IVA trimestral)",
            "m130": "Modelo 130 (pago trimestral del IRPF)", "iva": "Calculadora de IVA"},
-    "ca": {"irpf_es": "IRPF d'autònoms per comunitat", "irpf": "IRPF d'autònoms a Catalunya", "sueldo": "Sou net d'autònom",
+    "ca": {"irpf_es": "IRPF d'autònoms per comunitat", "irpf_cataluna": "IRPF d'autònoms a Catalunya", "sueldo": "Sou net d'autònom",
            "cuota": "Quota d'autònoms 2026", "factura": "Factura amb IVA i IRPF", "m303": "Model 303 (IVA trimestral)",
            "m130": "Model 130 (pagament trimestral de l'IRPF)", "iva": "Calculadora d'IVA"},
 }
@@ -1140,11 +1169,11 @@ def pagina_404():
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent))
     from contenido_comunidades import PADRE_COMUNIDADES, RUTAS_COMUNIDADES
-    from contenido_cuota_2027 import PAGINAS
+    from contenido_inicio import PAGINAS
 
     RUTAS.update(RUTAS_COMUNIDADES)
     PADRE.update(PADRE_COMUNIDADES)
-    EXTRA_SITEMAP.extend(RUTAS_COMUNIDADES)
+    EXTRA_SITEMAP.extend(k for k in RUTAS_COMUNIDADES if k not in ORDEN)
     for k, padre in PADRE_COMUNIDADES.items():
         REVISION[k] = REVISION[padre]
     for p in PAGINAS:
@@ -1164,8 +1193,7 @@ if __name__ == "__main__":
         if len(d) > 155:
             raise SystemExit(f"Descripción demasiado larga ({len(d)}) en {lang}/{clave}")
     for lang in ("es", "ca"):
-        for clave in ("irpf", "cuota"):
-            actualizar_existente(lang, clave)
+        actualizar_existente(lang, "cuota")
     for p in PAGINAS:
         destino = WEB / RUTAS[p["clave"]][p["lang"]] / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)

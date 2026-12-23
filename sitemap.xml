@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://calculadorasautonomos.es/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/"/>
+  </url>
+  <url>
+    <loc>https://calculadorasautonomos.es/ca/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/"/>
+  </url>
+  <url>
     <loc>https://calculadorasautonomos.es/calculadora-irpf-autonomos/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/"/>
@@ -15,18 +29,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/"/>
   </url>
   <url>
-    <loc>https://calculadorasautonomos.es/</loc>
+    <loc>https://calculadorasautonomos.es/calculadora-irpf-autonomos/cataluna/</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/cataluna/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/calculadora-irpf-autonoms/catalunya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/cataluna/"/>
   </url>
   <url>
-    <loc>https://calculadorasautonomos.es/ca/</loc>
+    <loc>https://calculadorasautonomos.es/ca/calculadora-irpf-autonoms/catalunya/</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/"/>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/cataluna/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://calculadorasautonomos.es/ca/calculadora-irpf-autonoms/catalunya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calculadorasautonomos.es/calculadora-irpf-autonomos/cataluna/"/>
   </url>
   <url>
     <loc>https://calculadorasautonomos.es/cuota-autonomos-2026/</loc>

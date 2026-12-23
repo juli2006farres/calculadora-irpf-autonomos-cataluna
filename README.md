@@ -5,7 +5,7 @@ Web estática y gratuita con calculadoras para autónomos, en castellano y en ca
 | Calculadora | Castellano | Catalán | Ámbito |
 |---|---|---|---|
 | IRPF por comunidad autónoma | `/calculadora-irpf-autonomos/` | `/ca/calculadora-irpf-autonoms/` | 15 comunidades de régimen común, 2025 y 2026 |
-| IRPF de autónomos | `/` | `/ca/` | Cataluña, 2025 y 2026 |
+| Portada: cuota, IRPF y sueldo neto | `/` | `/ca/` | 15 comunidades, 2026 y cuota de 2027 |
 | Cuota de autónomos 2026 | `/cuota-autonomos-2026/` | `/ca/quota-autonoms-2026/` | Toda España |
 | Tarifa plana 2026 | `/tarifa-plana-autonomos-2026/` | `/ca/tarifa-plana-autonoms-2026/` | Toda España |
 | Regularización de la cuota 2026 | `/regularizacion-cuota-autonomos-2026/` | `/ca/regularitzacio-quota-autonoms-2026/` | Toda España |
@@ -17,7 +17,7 @@ Web estática y gratuita con calculadoras para autónomos, en castellano y en ca
 | Modelo 303 | `/modelo-303/` | `/ca/model-303/` | Toda España salvo Canarias, Ceuta, Melilla, País Vasco y Navarra |
 | Plantilla de factura (Excel y Word) | `/plantilla-factura-autonomo/` | `/ca/plantilla-factura-autonom/` | Toda España |
 | Calendario fiscal 2027 | `/calendario-fiscal-autonomos-2027/` | `/ca/calendari-fiscal-autonoms-2027/` | Toda España salvo haciendas forales |
-| IRPF de cada comunidad | `/calculadora-irpf-autonomos/{comunidad}/` | `/ca/calculadora-irpf-autonoms/{comunitat}/` | 14 páginas: la de Cataluña es la portada |
+| IRPF de cada comunidad | `/calculadora-irpf-autonomos/{comunidad}/` | `/ca/calculadora-irpf-autonoms/{comunitat}/` | 15 páginas |
 | Sueldo neto en cada comunidad | `/sueldo-neto-autonomo/{comunidad}/` | `/ca/sou-net-autonom/{comunitat}/` | 15 páginas |
 | Calculadoras para otras webs | `/insertar/` | `/ca/inserir/` | Código para copiar y vista previa |
 
@@ -38,6 +38,7 @@ Web estática y gratuita con calculadoras para autónomos, en castellano y en ca
 - **Regularización de la cuota:** `regularizacion/calculo.js` sigue el art. 308.1.c de la Ley General de la Seguridad Social: rendimiento neto del IRPF de 2026 más las cuotas pagadas, menos el 7 %, entre los meses de alta; si la cuota pagada queda por debajo de la mínima del tramo real se paga la diferencia, y si queda por encima de la máxima se devuelve. Supone la misma cuota todos los meses y excluye la tarifa plana, que no se regulariza (art. 38 ter.6 de la Ley 20/2007).
 - **Calculadoras para otras webs:** `/insertar/irpf/` y `/insertar/sueldo/` (y sus versiones en catalán) son páginas mínimas, sin indexar, para ponerlas en un iframe. `widget.js` envía su altura a la página que las contiene, e `insertar.js` monta la vista previa y el código para copiar (un iframe, un enlace y una línea que ajusta la altura).
 - **llms.txt:** el generador escribe `llms.txt`, un resumen de la web con todas sus calculadoras para asistentes de IA (formato de llmstxt.org).
+- **Portada:** `herramientas/contenido_inicio.py` e `inicio-app.js`. Hasta diciembre de 2026 era la calculadora de IRPF de Cataluña, que ahora está en `/calculadora-irpf-autonomos/cataluna/`; los enlaces compartidos de entonces se abren solos en esa página.
 - **Migas de pan:** todas las páginas menos la portada muestran dónde están (Inicio › IRPF por comunidad autónoma › Madrid) y lo repiten en datos estructurados `BreadcrumbList` para Google.
 
 ## Cómo se calcula

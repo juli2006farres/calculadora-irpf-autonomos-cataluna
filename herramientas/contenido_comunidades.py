@@ -10,7 +10,7 @@ import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from contenido import BOE_CUOTA, BOE_LIRPF
+from contenido import BOE_CAT, BOE_CUOTA, BOE_LIRPF
 from contenido_espana import (AEAT_ESCALAS, AEAT_MINIMOS, BOE_EXTREMADURA, BOE_VALENCIA, FUENTES_IRPF, LEYES,
                               IRPF_CA, IRPF_ES, SUELDO_CA, SUELDO_ES, orden_alfabetico, reemplazar_faq)
 from contenido_tarifa import PAGINAS as PAGINAS_ANTERIORES
@@ -148,7 +148,6 @@ BASES = {
 OTRAS = {
     "cuota": {"es": "cuota-autonomos-2026/", "ca": "ca/quota-autonoms-2026/"},
     "tarifa": {"es": "tarifa-plana-autonomos-2026/", "ca": "ca/tarifa-plana-autonoms-2026/"},
-    "irpf_cat": {"es": "", "ca": "ca/"},
 }
 
 
@@ -156,18 +155,14 @@ def clave(tipo, c):
     return f"{tipo}_{c}"
 
 
-# La página de IRPF de Cataluña ya existe: es la portada de la web.
 RUTAS_COMUNIDADES = {}
 for c in ORDEN_COMUNIDADES:
-    if c != "cataluna":
-        RUTAS_COMUNIDADES[clave("irpf", c)] = {l: BASES["irpf"][l] + SLUGS[l][c] + "/" for l in ("es", "ca")}
+    RUTAS_COMUNIDADES[clave("irpf", c)] = {l: BASES["irpf"][l] + SLUGS[l][c] + "/" for l in ("es", "ca")}
     RUTAS_COMUNIDADES[clave("sueldo", c)] = {l: BASES["sueldo"][l] + SLUGS[l][c] + "/" for l in ("es", "ca")}
 PADRE_COMUNIDADES = {k: ("irpf_es" if k.startswith("irpf_") else "sueldo") for k in RUTAS_COMUNIDADES}
 
 
 def ruta(tipo, c, lang):
-    if tipo == "irpf" and c == "cataluna":
-        return OTRAS["irpf_cat"][lang]
     return RUTAS_COMUNIDADES[clave(tipo, c)][lang]
 
 
@@ -525,6 +520,14 @@ LA_PALMA = {
 }
 
 
+ESCALA_CATALANA = {
+    "es": ("¿Desde cuándo se aplica la escala catalana actual?",
+           f'Desde 2025. Es la del artículo 611-1 del Código tributario de Cataluña, según el <a href="{BOE_CAT}">Decreto-ley 5/2025</a>, y tiene ocho tramos. En 2026 no cambia.'),
+    "ca": ("Des de quan s'aplica l'escala catalana actual?",
+           f'Des del 2025. És la de l\'article 611-1 del Codi tributari de Catalunya, segons el <a href="{BOE_CAT}">Decret llei 5/2025</a>, i té vuit trams. El 2026 no canvia.'),
+}
+
+
 def faq_irpf(lang, c):
     d = DATOS["comunidades"][c]
     corto, en, de = NOMBRES[lang][c]
@@ -557,6 +560,8 @@ def faq_irpf(lang, c):
             faq.append(("¿Qué cambia en 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
         if c == "canarias":
             faq.append(LA_PALMA[lang])
+        if c == "cataluna":
+            faq.append(ESCALA_CATALANA[lang])
         faq += faq_comunes_irpf(lang, c)
         faq += [
             (f"¿Incluye las deducciones autonómicas {de}?",
@@ -581,6 +586,8 @@ def faq_irpf(lang, c):
         faq.append(("Què canvia el 2026?", re.sub(r"</?p>|<strong>.*?</strong> ", "", cambio_2026(lang, c))))
     if c == "canarias":
         faq.append(LA_PALMA[lang])
+    if c == "cataluna":
+        faq.append(ESCALA_CATALANA[lang])
     faq += faq_comunes_irpf(lang, c)
     faq += [
         (f"Inclou les deduccions autonòmiques {de}?",
@@ -839,8 +846,7 @@ sustitutos = {
 PAGINAS_COMUNIDADES = []
 for c in ORDEN_COMUNIDADES:
     for lang in ("es", "ca"):
-        if c != "cataluna":
-            PAGINAS_COMUNIDADES.append(pagina_irpf(lang, c))
+        PAGINAS_COMUNIDADES.append(pagina_irpf(lang, c))
         PAGINAS_COMUNIDADES.append(pagina_sueldo(lang, c))
 
 PAGINAS = [sustitutos.get((p["lang"], p["clave"]), p) for p in PAGINAS_ANTERIORES] + PAGINAS_COMUNIDADES

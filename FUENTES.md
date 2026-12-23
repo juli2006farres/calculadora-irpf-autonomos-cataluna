@@ -111,6 +111,7 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 | GoatCounter: sin cookies, no guarda la IP; recoge página, origen, país, idioma, navegador, sistema y pantalla | [Privacidad de GoatCounter](https://www.goatcounter.com/help/privacy) | Corregido: faltaban el idioma y el sistema |
 | Las calculadoras y la versión para insertar no guardan nada ni ponen cookies | Código de la web: sin `localStorage` ni `cookie`, y sin contador en `insertar/irpf` ni `insertar/sueldo` | Comprobado |
 | Licencia MIT | Archivo `LICENSE` del repositorio | Comprobado |
+| Portada: cuotas mínimas de 2026 y 2027, tabla de ejemplos y resultado | Los mismos cálculos que las páginas de sueldo neto, cuota 2026 y cuota 2027, con las tablas de arriba | Comprobado: 112 casos, 0 diferencias con esas páginas |
 | Cifras de los ejemplos (40.000 €, ranking de comunidades, Madrid frente a Cataluña: 423 €) | Calculadora de la propia web, con las tablas de arriba | Comprobado |
 
 ## Lo que no se sabe (y la web lo dice)

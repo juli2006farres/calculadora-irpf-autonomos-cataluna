@@ -6,6 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { COMUNIDADES, MINIMOS_AUTONOMICOS, TABLAS } from "../irpf/tablas.js";
 import { calcularSueldoNeto } from "../sueldo/calculo.js";
+import { calcularCuota2027 } from "../cuota2027/calculo.js";
 
 // Ejemplos: autónomo en estimación directa simplificada, sin hijos, sin la reducción por
 // inicio de actividad y pagando la cuota mínima de su tramo de 2026.
@@ -59,6 +60,8 @@ const resultados = EJEMPLOS.map((ejemplo) => {
 
 const datos = {
   ejemplos: EJEMPLOS,
+  // Cuota mínima de 2027 en los mismos ejemplos, para la tabla de la portada.
+  cuota_2027: EJEMPLOS.map((e) => calcularCuota2027({ ...e, modalidad: "directa_simplificada", cumpleRequisitosArt32: false }).cuotaMensual),
   escala_estatal: t2026.escalaEstatal.map((t) => ({ hasta: limite(t.hasta), tipo: t.tipo })),
   minimos_estatales: t2026.minimosEstatales,
   comunidades: {},

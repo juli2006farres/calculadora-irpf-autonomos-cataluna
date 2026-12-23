@@ -363,6 +363,11 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 4px 0 18px; padding: 0; list-style: none; }
 .cifras li { background: var(--resalte); border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px; }
 .cifras strong { display: block; font-size: 1.45rem; line-height: 1.2; color: var(--acento-fuerte); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.resultado .cifras { margin-top: 14px; }
+@media (min-width: 641px) {
+  .resultado .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resultado .cifras li:last-child { grid-column: 1 / -1; }
+}
 .cifras span { display: block; font-size: 0.88rem; color: var(--suave); line-height: 1.4; }
 .comunidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .comunidades a {
@@ -393,7 +398,7 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
 @media (min-width: 1080px) {
   .heroe .contenedor { min-height: 280px; }
   .ilustracion { display: block; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 340px; height: 264px; pointer-events: none; }
-  .heroe h1, .heroe .entradilla { max-width: min(780px, calc(100% - 380px)); }
+  .heroe h1, .heroe .entradilla, .heroe .actualizado { max-width: min(780px, calc(100% - 380px)); }
 }
 .ilustracion .b { fill: rgba(255, 255, 255, 0.6); }
 .ilustracion .p { fill: #ffffff; }
@@ -489,7 +494,7 @@ tr.fuerte td { font-weight: 800; color: var(--acento-fuerte); }
   .heroe { padding: 0 0 8px; border: 0; background: none; }
   .heroe::before, .heroe::after, .ilustracion { display: none !important; }
   .heroe .contenedor { min-height: 0; }
-  .heroe h1, .heroe .entradilla { max-width: none; }
+  .heroe h1, .heroe .entradilla, .heroe .actualizado { max-width: none; }
   .heroe h1 { font-size: 20pt; }
   main { padding: 8px 0 0; }
   body:has(#formulario) main .contenedor > :not(.calculadora):not(.aviso) { display: none; }

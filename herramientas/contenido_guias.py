@@ -13,7 +13,8 @@ AEAT_130 = ("https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto
             "modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html")
 AEAT_303 = ("https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/"
             "instrucciones-2026/instrucciones-02-12-2t-4t-2026.html")
-AEAT_PRE303 = "https://sede.agenciatributaria.gob.es/Sede/iva/pre-303/2025/iva-deducible.html"
+AEAT_DOMICILIACION = "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html"
+AEAT_PRE303 = "https://sede.agenciatributaria.gob.es/Sede/iva/pre-303/2026/iva-deducible.html"
 AEAT_PAGOS = ("https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/"
               "folleto-actividades-economicas/3-impuesto-sobre-renta-personas-fisicas/3_7-pagos-fraccionados.html")
 BOE_LGSS = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308"
@@ -209,8 +210,8 @@ def cuerpo_guia_130(lang):
     antes = lista([
         "Lo presentan los autónomos en estimación directa, normal o simplificada. No lo presentan los profesionales que el año anterior tuvieron retención en al menos el 70 % de sus ingresos."
         if es else "El presenten els autònoms en estimació directa, normal o simplificada. No el presenten els professionals que l'any anterior van tenir retenció en almenys el 70 % dels seus ingressos.",
-        "El del cuarto trimestre de 2026 se presenta del 1 de enero al 1 de febrero de 2027: el plazo normal acaba el 30 de enero, que cae en sábado. Si domicilias el pago, el plazo para hacerlo acaba unos días antes."
-        if es else "El del quart trimestre del 2026 es presenta de l'1 de gener a l'1 de febrer del 2027: el termini normal acaba el 30 de gener, que cau en dissabte. Si domicilies el pagament, el termini per fer-ho acaba uns dies abans.",
+        "El del cuarto trimestre de 2026 se presenta del 1 de enero al 1 de febrero de 2027: el plazo normal acaba el 30 de enero, que cae en sábado. Si domicilias el pago, tienes hasta el 27 de enero."
+        if es else "El del quart trimestre del 2026 es presenta de l'1 de gener a l'1 de febrer del 2027: el termini normal acaba el 30 de gener, que cau en dissabte. Si domicilies el pagament, tens fins al 27 de gener.",
         "Se presenta por internet, en la sede electrónica de la Agencia Tributaria, con certificado electrónico o Cl@ve."
         if es else "Es presenta per internet, a la seu electrònica de l'Agència Tributària, amb certificat electrònic o Cl@ve.",
         "<strong>Los importes son acumulados</strong>: desde el 1 de enero hasta el último día del trimestre, no solo los del trimestre."
@@ -286,6 +287,7 @@ FUENTES_130 = [
     ("Manual de actividades económicas: pagos fraccionados (Agencia Tributaria)", AEAT_PAGOS),
     ("Reglamento del IRPF, artículos 109 y 110 (BOE)", BOE_RIRPF + "#a110"),
     ("Real Decreto-ley 43/2026: gastos de difícil justificación de 2026 y novedades de 2027 (BOE)", BOE_RDL_43_2026),
+    ("Plazos para presentar y domiciliar en 2027 (Agencia Tributaria)", AEAT_DOMICILIACION),
     ("Ley General Tributaria, artículo 27: recargos por presentar tarde (BOE)", BOE_LGT),
 ]
 
@@ -302,7 +304,7 @@ GUIA130_ES = {
     "entradilla": "Qué va en cada casilla del pago trimestral del IRPF, con dos ejemplos de los cuatro trimestres de 2026, cómo presentarlo en la sede de la Agencia Tributaria, cómo corregirlo si te equivocas y los errores que hay que evitar.",
     "faq": [
         ("¿Cuándo se presenta el modelo 130 del cuarto trimestre de 2026?",
-         "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, el plazo para hacerlo acaba unos días antes."),
+         "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, tienes hasta el 27 de enero."),
         ("¿Tengo que presentarlo si no he facturado nada?",
          f'Sí, si estás obligado a presentarlo. Cuando no sale nada a pagar se presenta una declaración negativa, como indica el <a href="{AEAT_PAGOS}">manual de la Agencia Tributaria</a>.'),
         ("¿La cuota de autónomos va en el modelo 130?",
@@ -331,7 +333,7 @@ GUIA130_CA = {
     "entradilla": "Què hi va a cada casella del pagament trimestral de l'IRPF, amb dos exemples dels quatre trimestres del 2026, com presentar-lo a la seu de l'Agència Tributària, com corregir-lo si t'equivoques i els errors que cal evitar.",
     "faq": [
         ("Quan es presenta el model 130 del quart trimestre del 2026?",
-         "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, el termini per fer-ho acaba uns dies abans."),
+         "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, tens fins al 27 de gener."),
         ("L'he de presentar si no he facturat res?",
          f'Sí, si estàs obligat a presentar-lo. Quan no surt res a pagar es presenta una declaració negativa, com indica el <a href="{AEAT_PAGOS}">manual de l\'Agència Tributària</a>.'),
         ("La quota d'autònoms va al model 130?",
@@ -470,6 +472,7 @@ FUENTES_303 = [
     ("Ayuda PRE 303: casillas del IVA deducible (Agencia Tributaria)", AEAT_PRE303),
     ("Ley 37/1992 del IVA, artículos 108 y 115 (BOE)", BOE_LIVA_108),
     ("Real Decreto-ley 43/2026: IVA anual desde 2027 (BOE)", BOE_RDL_43_2026),
+    ("Plazos para presentar y domiciliar en 2027 (Agencia Tributaria)", AEAT_DOMICILIACION),
     ("Ley General Tributaria, artículo 27: recargos por presentar tarde (BOE)", BOE_LGT),
 ]
 
@@ -486,7 +489,7 @@ GUIA303_ES = {
     "entradilla": "Qué va en cada casilla de la declaración trimestral del IVA, con dos ejemplos del cuarto trimestre de 2026, uno con clientes y gastos de otros países de la UE, el plazo de enero de 2027, cómo corregirlo y los errores que hay que evitar.",
     "faq": [
         ("¿Cuándo se presenta el modelo 303 del cuarto trimestre de 2026?",
-         "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, el plazo para hacerlo acaba unos días antes."),
+         "Del 1 de enero al 1 de febrero de 2027. El plazo normal acaba el 30 de enero, pero en 2027 cae en sábado y pasa al lunes siguiente. Si domicilias el pago, tienes hasta el 27 de enero."),
         ("¿Tengo que presentarlo si no he facturado nada?",
          "Sí. Si en el trimestre no has cobrado ni pagado IVA, se presenta marcando «sin actividad». Si no has facturado pero sí has pagado IVA en tus gastos, te sale a compensar."),
         ("¿Cuándo puedo pedir que me devuelvan el IVA?",
@@ -515,7 +518,7 @@ GUIA303_CA = {
     "entradilla": "Què hi va a cada casella de la declaració trimestral de l'IVA, amb dos exemples del quart trimestre del 2026, un amb clients i despeses d'altres països de la UE, el termini del gener del 2027, com corregir-lo i els errors que cal evitar.",
     "faq": [
         ("Quan es presenta el model 303 del quart trimestre del 2026?",
-         "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, el termini per fer-ho acaba uns dies abans."),
+         "De l'1 de gener a l'1 de febrer del 2027. El termini normal acaba el 30 de gener, però el 2027 cau en dissabte i passa al dilluns següent. Si domicilies el pagament, tens fins al 27 de gener."),
         ("L'he de presentar si no he facturat res?",
          "Sí. Si en el trimestre no has cobrat ni pagat IVA, es presenta marcant «sense activitat». Si no has facturat però sí que has pagat IVA a les teves despeses, et surt a compensar."),
         ("Quan puc demanar que em retornin l'IVA?",

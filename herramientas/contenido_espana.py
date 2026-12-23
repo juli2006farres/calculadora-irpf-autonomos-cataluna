@@ -13,7 +13,9 @@ HACIENDA_2026 = "https://www.hacienda.gob.es/sgfal/financiacionterritorial/auton
 BOE_VALENCIA = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19331"
 BOE_EXTREMADURA = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839"
 AEAT_PLAZO_303 = "https://sede.agenciatributaria.gob.es/Sede/iva/presentar-declaracion-iva-modelo-303/plazo-presentacion-modelo-303.html"
-AEAT_CALENDARIO = "https://sede.agenciatributaria.gob.es/Sede/presentacion-declaraciones-calendario-contribuyente.html"
+AEAT_CALENDARIO = "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027.html"
+AEAT_RENTA_2026 = "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/recuerde/fechas-campana-renta-patrimonio.html"
+AEAT_DOMICILIACION = "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html"
 BOE_LGT = "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a27"
 
 COMUNIDADES = {
@@ -186,7 +188,7 @@ FILAS_CALENDARIO = {
         ("Hasta el 1 de febrero", "Modelos 190 y 180: resúmenes anuales de retenciones", "Si presentas los modelos 111 o 115.", None),
         ("Hasta el 1 de marzo", "Modelo 347: operaciones con terceros", "Si superas 3.005,06 € con un mismo cliente o proveedor en 2026. Plazo de febrero, que acaba en domingo.", None),
         ("Del 1 al 20 de abril", "Modelos 303, 130, 111 y 115 del 1T de 2027", "", "m303"),
-        ("Fechas sin publicar", "Renta 2026 (modelo 100)", "Hacienda aún no ha publicado las fechas de 2027. La renta de 2025 se presentó del 8 de abril al 30 de junio de 2026.", "irpf_es"),
+        ("Del 6 de abril al 30 de junio", "Renta 2026 (modelo 100)", "Por internet. Hasta el 25 de junio si sale a pagar y domicilias el pago.", "irpf_es"),
         ("Del 1 al 20 de julio", "Modelos 303, 130, 111 y 115 del 2T de 2027", "", "m130"),
         ("Del 1 al 20 de octubre", "Modelos 303, 130, 111 y 115 del 3T de 2027", "", "m303"),
         ("Hasta el 20 de enero de 2028", "Modelos 111 y 115 del 4T de 2027", "Solo si tienes trabajadores, pagas a profesionales con retención o alquilas un local.", None),
@@ -200,7 +202,7 @@ FILAS_CALENDARIO = {
         ("Fins a l'1 de febrer", "Models 190 i 180: resums anuals de retencions", "Si presentes els models 111 o 115.", None),
         ("Fins a l'1 de març", "Model 347: operacions amb tercers", "Si superes 3.005,06 € amb un mateix client o proveïdor el 2026. Termini de febrer, que acaba en diumenge.", None),
         ("De l'1 al 20 d'abril", "Models 303, 130, 111 i 115 del 1T del 2027", "", "m303"),
-        ("Dates sense publicar", "Renda 2026 (model 100)", "Hisenda encara no ha publicat les dates del 2027. La renda del 2025 es va presentar del 8 d'abril al 30 de juny del 2026.", "irpf_es"),
+        ("Del 6 d'abril al 30 de juny", "Renda 2026 (model 100)", "Per internet. Fins al 25 de juny si surt a pagar i domicilies el pagament.", "irpf_es"),
         ("De l'1 al 20 de juliol", "Models 303, 130, 111 i 115 del 2T del 2027", "", "m130"),
         ("De l'1 al 20 d'octubre", "Models 303, 130, 111 i 115 del 3T del 2027", "", "m303"),
         ("Fins al 20 de gener del 2028", "Models 111 i 115 del 4T del 2027", "Només si tens treballadors, pagues professionals amb retenció o lloges un local.", None),
@@ -208,11 +210,10 @@ FILAS_CALENDARIO = {
     ],
 }
 # Último día de cada fila de la tabla, en el mismo orden (lo comprueba la verificación del calendario).
-# La renta de 2026 no tiene fechas publicadas: va con None y no entra en el archivo del calendario.
-# Cuando salga la orden, pon aquí el último día y las fechas en la tabla.
+# Un plazo sin fecha oficial va con None y no entra en el archivo del calendario.
 FECHAS_CALENDARIO = [
     "2027-01-20", "2027-02-01", "2027-02-01", "2027-02-01", "2027-02-01", "2027-03-01",
-    "2027-04-20", None, "2027-07-20", "2027-10-20", "2028-01-20", "2028-01-31",
+    "2027-04-20", "2027-06-30", "2027-07-20", "2027-10-20", "2028-01-20", "2028-01-31",
 ]
 assert all(len(FECHAS_CALENDARIO) == len(f) for f in FILAS_CALENDARIO.values())
 ARCHIVO_ICS = {"es": "plazos-fiscales-2027.ics", "ca": "terminis-fiscals-2027.ics"}
@@ -275,7 +276,7 @@ def calendario_ics(lang, url):
         lineas += [
             "BEGIN:VEVENT",
             f"UID:plazo-{dia}-{n:02d}-{lang}@juli2006farres.github.io",
-            "DTSTAMP:20261125T000000Z",
+            "DTSTAMP:20261223T000000Z",
             f"DTSTART;VALUE=DATE:{dia}",
             f"DTEND;VALUE=DATE:{siguiente}",
             "SUMMARY:" + _escapar_ics(resumen),
@@ -312,10 +313,10 @@ def cuerpo_calendario(lang):
     titulo, intro, nota = {
         "es": ("Plazos de 2027 para autónomos",
                "Estos son los plazos de un autónomo en estimación directa que presenta el IVA y el IRPF cada trimestre.",
-               "Si domicilias el pago, el plazo para hacerlo acaba unos días antes. Si un plazo termina en sábado, domingo o festivo, pasa al siguiente día hábil (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">artículo 30 de la Ley 39/2015</a>)."),
+               f"Si <a href=\"{AEAT_DOMICILIACION}\">domicilias el pago</a>, tienes menos días: hasta el 27 de enero para los modelos 303 y 130 del cuarto trimestre de 2026, y hasta el 15 de abril, de julio y de octubre para los trimestres de 2027. Los modelos 111 y 115 se domicilian hasta el día 15 de esos cuatro meses. Si un plazo termina en sábado, domingo o festivo, pasa al siguiente día hábil (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">artículo 30 de la Ley 39/2015</a>)."),
         "ca": ("Terminis del 2027 per a autònoms",
                "Aquests són els terminis d'un autònom en estimació directa que presenta l'IVA i l'IRPF cada trimestre.",
-               "Si domicilies el pagament, el termini per fer-ho acaba uns dies abans. Si un termini acaba en dissabte, diumenge o festiu, passa al dia hàbil següent (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">article 30 de la Llei 39/2015</a>)."),
+               f"Si <a href=\"{AEAT_DOMICILIACION}\">domicilies el pagament</a>, tens menys dies: fins al 27 de gener per als models 303 i 130 del quart trimestre del 2026, i fins al 15 d'abril, de juliol i d'octubre per als trimestres del 2027. Els models 111 i 115 es domicilien fins al dia 15 d'aquests quatre mesos. Si un termini acaba en dissabte, diumenge o festiu, passa al dia hàbil següent (<a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30\">article 30 de la Llei 39/2015</a>)."),
     }[lang]
     filas = []
     for plazo, que, detalle, calc in FILAS_CALENDARIO[lang]:
@@ -325,10 +326,10 @@ def cuerpo_calendario(lang):
     cuerpo = "\n".join(filas)
     boton, ayuda = {
         "es": ("Añadir los plazos a mi calendario",
-               f"Descarga un archivo con los {sum(f is not None for f in FECHAS_CALENDARIO)} plazos de la tabla que ya tienen fecha, cada uno con un aviso 5 días antes si tu calendario lo admite. "
+               f"Descarga un archivo con los {sum(f is not None for f in FECHAS_CALENDARIO)} plazos de la tabla, cada uno con un aviso 5 días antes si tu calendario lo admite. "
                "En iPhone, Mac y Outlook se abre con tu calendario; en Google Calendar, impórtalo desde el ordenador en Configuración › Importar y exportar."),
         "ca": ("Afegeix els terminis al meu calendari",
-               f"Descarrega un fitxer amb els {sum(f is not None for f in FECHAS_CALENDARIO)} terminis de la taula que ja tenen data, cadascun amb un avís 5 dies abans si el teu calendari ho admet. "
+               f"Descarrega un fitxer amb els {sum(f is not None for f in FECHAS_CALENDARIO)} terminis de la taula, cadascun amb un avís 5 dies abans si el teu calendari ho admet. "
                "A l'iPhone, al Mac i a l'Outlook s'obre amb el teu calendari; a Google Calendar, importa'l des de l'ordinador a Configuració › Importa i exporta."),
     }[lang]
     icono = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -375,17 +376,18 @@ CALENDARIO_ES = {
         ("¿Qué es el modelo 347?",
          "Es la declaración de operaciones con terceros. Hay que presentarla en febrero si en el año has facturado o comprado más de 3.005,06 €, IVA incluido, a una misma persona o empresa, salvo que esas operaciones ya estén en otros modelos."),
         ("¿Estas fechas son oficiales?",
-         f'Son los plazos que fija la normativa, aplicados a 2027 con la regla de que un plazo que acaba en día inhábil pasa al siguiente día hábil. La Agencia Tributaria publica cada año su <a href="{AEAT_CALENDARIO}">calendario del contribuyente</a>: compruébalo cuando salga.'),
+         f'Sí. Los plazos de 2027 están comprobados con el <a href="{AEAT_CALENDARIO}">calendario del contribuyente de 2027</a> de la Agencia Tributaria. Los dos de enero de 2028 salen de la normativa, con la regla de que un plazo que acaba en día inhábil pasa al siguiente día hábil, porque el calendario de 2028 aún no se ha publicado.'),
     ],
     "aviso": "es un resumen orientativo de los plazos de un autónomo en estimación directa y no incluye todos los modelos ni los plazos de las haciendas forales. Confirma las fechas en el calendario oficial de la Agencia Tributaria. Fuentes:",
     "fuentes": [
         ("Plazos de presentación del modelo 303 (Agencia Tributaria)", AEAT_PLAZO_303),
-        ("Calendario del contribuyente (Agencia Tributaria)", AEAT_CALENDARIO),
+        ("Calendario del contribuyente de 2027 (Agencia Tributaria)", AEAT_CALENDARIO),
         ("Plazos del modelo 390 en 2027: hasta el 1 de febrero (Agencia Tributaria)", "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-390-iva-declaracion-resumen-anual_/plazos-presentacion.html"),
         ("Plazos del modelo 347 en 2027: hasta el 1 de marzo (Agencia Tributaria)", "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazos-presentacion.html"),
         ("Modelo 347: más de 3.005,06 € con IVA incluido (Agencia Tributaria)", "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/8-declaraciones-informativas/8_2-declaracion-anual-operaciones-terceros-347.html"),
         ("Reglamento del IRPF, artículo 108: plazos de los modelos 111, 115, 180 y 190 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a108"),
-        ("Orden HAC/277/2026: fechas de la renta de 2025 (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7041"),
+        ("Fechas de la renta de 2026 (Agencia Tributaria)", AEAT_RENTA_2026),
+        ("Plazos para domiciliar el pago en 2027 (Agencia Tributaria)", AEAT_DOMICILIACION),
         ("Ley 39/2015, artículo 30: plazos que acaban en día inhábil (BOE)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30"),
         ("Ley General Tributaria, artículo 27 (BOE)", BOE_LGT),
         ("Real Decreto-ley 43/2026: pagos del IVA y del IRPF desde 2027 (BOE)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"),
@@ -413,7 +415,7 @@ CALENDARIO_CA = {
         ("Què és el model 347?",
          "És la declaració d'operacions amb tercers. S'ha de presentar al febrer si durant l'any has facturat o comprat més de 3.005,06 €, IVA inclòs, a una mateixa persona o empresa, llevat que aquestes operacions ja figurin en altres models."),
         ("Aquestes dates són oficials?",
-         f'Són els terminis que fixa la normativa, aplicats al 2027 amb la regla que un termini que acaba en dia inhàbil passa al dia hàbil següent. L\'Agència Tributària publica cada any el seu <a href="{AEAT_CALENDARIO}">calendari del contribuent</a>: comprova-ho quan surti.'),
+         f'Sí. Els terminis del 2027 estan comprovats amb el <a href="{AEAT_CALENDARIO}">calendari del contribuent del 2027</a> de l\'Agència Tributària. Els dos de gener del 2028 surten de la normativa, amb la regla que un termini que acaba en dia inhàbil passa al dia hàbil següent, perquè el calendari del 2028 encara no s\'ha publicat.'),
     ],
     "aviso": "és un resum orientatiu dels terminis d'un autònom en estimació directa i no inclou tots els models ni els terminis de les hisendes forals. Confirma les dates al calendari oficial de l'Agència Tributària. Fonts, en castellà:",
     "fuentes": CALENDARIO_ES["fuentes"],

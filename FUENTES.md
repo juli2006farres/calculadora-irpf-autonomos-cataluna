@@ -62,7 +62,7 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 | 303: del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero; el sábado es inhábil | [RIVA, art. 71.4](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a71) y [AEAT, plazo del 303](https://sede.agenciatributaria.gob.es/Sede/iva/presentar-declaracion-iva-modelo-303/plazo-presentacion-modelo-303.html) | Comprobado |
 | Casillas del 303 (fórmulas 69 y 71, 59, 120, «sin actividad», eIDAS) | [Instrucciones del 303 de 2026](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026/instrucciones-02-12-2t-4t-2026.html) | Comprobado |
 | Quién no presenta el 390 (simplificado, alquiler de inmuebles urbanos) | Las mismas instrucciones del 303 | Comprobado |
-| Rectificativa del 303 desde el 3T de 2024 | [Manual del IVA](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2025/capitulo-08-gestion-iva/modelo-303-autoliquidacion-rectificativa.html) (Orden HAC/819/2024) | Comprobado |
+| Rectificativa del 303 desde el 3T de 2024 | [Manual del IVA](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-08-gestion-iva/modelo-303-autoliquidacion-rectificativa.html) (Orden HAC/819/2024) | Comprobado |
 | IVA anual desde 2027: 85.000 €, pagos el 20 de abril, julio y octubre, opción en marzo de 2027, renuncia de 3 años | [Real Decreto-ley 43/2026, art. 3](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701) | Comprobado |
 | Renuncia a módulos para 2027: del 26 de noviembre al 31 de diciembre de 2026 | Real Decreto-ley 43/2026, disposición transitoria única | Comprobado |
 | Factura: datos obligatorios, simplificada hasta 400 € o 3.000 €, antes del día 16, rectificativas en serie propia y hasta 4 años, conservación | [Reglamento de facturación, arts. 4, 6, 11, 15 y 19](https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a6) | Comprobado |
@@ -91,6 +91,9 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 |---|---|---|
 | Un plazo que acaba en sábado, domingo o festivo pasa al siguiente día hábil | [Ley 39/2015, art. 30](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30) | Comprobado. Cita añadida |
 | El Congreso tiene 30 días para convalidar un decreto-ley | [Constitución, art. 86.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86) | Comprobado. Cita añadida |
+| La renta de 2026 se presenta por internet del 6 de abril al 30 de junio de 2027 (25 de junio con domiciliación) | [Calendario del contribuyente 2027: fechas de la renta](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/recuerde/fechas-campana-renta-patrimonio.html) | Comprobado |
+| Todos los plazos de 2027 de la tabla | [Calendario del contribuyente 2027](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027.html) | Comprobado uno a uno |
+| Domiciliación: 303 y 130 hasta el 27 de enero (4T de 2026) y el 15 de abril, julio y octubre; 111 y 115 hasta el día 15 | [Calendario del contribuyente 2027: domiciliación](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html) | Comprobado |
 | 111 y 115 hasta el 20 de enero; 190 y 180 en enero | [Reglamento del IRPF, art. 108](https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a108) | Comprobado. Cita añadida |
 | 390 hasta el 1 de febrero de 2027 | [AEAT, plazos del 390](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-390-iva-declaracion-resumen-anual_/plazos-presentacion.html) | Comprobado. Cita añadida |
 | 347 hasta el 1 de marzo de 2027; más de 3.005,06 € con IVA | [AEAT, plazos del 347](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazos-presentacion.html) y [folleto 8.2](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/8-declaraciones-informativas/8_2-declaracion-anual-operaciones-terceros-347.html) | Comprobado. Cita añadida |
@@ -112,19 +115,20 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 
 ## Lo que no se sabe (y la web lo dice)
 
-- **Fechas de la renta de 2026.** Hacienda aún no las ha publicado; la web no da ninguna y el archivo del calendario tampoco.
 - **Cuota de la prórroga especial (36 meses) en 2026.** No se ha publicado; la web lo dice.
-- **Convalidación del Real Decreto-ley 43/2026.** A 16-12-2026 el BOE no recoge la convalidación; la web dice que está pendiente.
+- **Convalidación del Real Decreto-ley 43/2026.** A 22-12-2026 el BOE no recoge la convalidación; la web dice que está pendiente.
 
 ## Corregido el 23 de diciembre de 2026
 
 1. Mínimos y escalas de 2026: la web decía que «se suponen» iguales a los de 2025. Se han comprobado con la ley vigente de cada comunidad y ahora cada página enlaza la suya.
-2. Renta de 2026: la tabla decía «de abril a junio» y el archivo del calendario ponía el 30 de junio de 2027. No está publicado, así que se ha quitado.
+2. Renta de 2026: la tabla decía «de abril a junio» y el archivo del calendario ponía el 30 de junio de 2027. Primero se quitó por no encontrar la fuente; después se encontró el calendario del contribuyente de 2027 y ahora están las fechas oficiales: del 6 de abril al 30 de junio.
 3. La Palma: no se avisaba de la deducción del 60 %.
 4. Frases sobre lo «habitual» o lo que hace «la mayoría» de los autónomos: no tenían fuente. Quitadas o cambiadas por lo que dice la norma.
 5. Retención y clientes extranjeros: «normalmente sin retención» se ha cambiado por la regla de los artículos 76 y 95 del Reglamento del IRPF.
 6. Castilla y León: el sueldo de ejemplo salía redondeado a 2.066 € y son 2.067 € (2.066,50 €).
 7. «Cuánto facturar» pedía a veces 1 o 2 céntimos de más.
+8. Enlaces de Hacienda de 2025 (instrucciones del 303, PRE 303 y manual del IVA) cambiados por los de 2026.
+9. Domiciliación: «unos días antes» se ha cambiado por las fechas exactas de 2027.
 
 ## Corregido el 16 de diciembre de 2026
 

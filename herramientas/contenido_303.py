@@ -3,7 +3,7 @@ from contenido import BOE_IVA, campo, seleccion
 from contenido_ampliacion import secciones
 from contenido_extra import PAGINAS as PAGINAS_ANTERIORES
 
-AEAT_303 = "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2025.html"
+AEAT_303 = "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026.html"
 BOE_FACTURACION = "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a6"
 BOE_FACT = BOE_FACTURACION.split("#")[0]
 AEAT_VERIFACTU = "https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-ambitos-aplicacion.html"
@@ -77,7 +77,7 @@ M303_ES = {
     ],
     "aviso": "es una estimación orientativa y no sustituye el consejo de un asesor fiscal. No incluye prorrata, recargo de equivalencia, criterio de caja, operaciones intracomunitarias ni inversión del sujeto pasivo. Fuentes:",
     "fuentes": [
-        ("Instrucciones del modelo 303 (Agencia Tributaria)", AEAT_303),
+        ("Instrucciones del modelo 303 de 2026 (Agencia Tributaria)", AEAT_303),
         ("Ley 37/1992 del IVA, artículos 90 y 91 (BOE)", BOE_IVA),
     ],
 }

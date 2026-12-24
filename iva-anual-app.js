@@ -31,7 +31,7 @@ const TEXTOS = {
     simplificado: "Para optar tienes que salir del régimen simplificado del IVA (módulos), y eso también afecta a los módulos del IRPF. La renuncia para 2027 se presenta hasta el 31 de diciembre de 2026 (Real Decreto-ley 43/2026). El reglamento permite renunciar a los regímenes incompatibles al pedir el IVA anual en marzo, pero no queda claro que eso valga para el simplificado: si te interesa, consúltalo con un asesor antes del 31 de diciembre.",
     comoPedirlo: "Cómo pedirlo: en marzo de 2027, con la declaración censal, indicando la cuenta bancaria para los cargos. Los pagos a cuenta no se pueden aplazar ni fraccionar, y si después renuncias, la renuncia dura al menos tres años.",
     comoPedirloAlta: "Cómo pedirlo: en la declaración censal de alta, indicando la cuenta bancaria para los cargos; si te das de alta antes de marzo de 2027, se pide en marzo. Los pagos a cuenta no se pueden aplazar ni fraccionar, y si después renuncias, la renuncia dura al menos tres años.",
-    convalidacion: "Son reglas del Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026. El Congreso tiene que convalidarlo; si no lo hiciera, el IVA anual no existiría.",
+    norma: "Son reglas del Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026 y convalidado por el Congreso.",
   },
   ca: {
     error: "Revisa els imports: han de ser nombres positius.",
@@ -61,7 +61,7 @@ const TEXTOS = {
     simplificado: "Per optar has de sortir del règim simplificat de l'IVA (mòduls), i això també afecta els mòduls de l'IRPF. La renúncia per al 2027 es presenta fins al 31 de desembre de 2026 (Reial decret llei 43/2026). El reglament permet renunciar als règims incompatibles en demanar l'IVA anual el març, però no queda clar que això valgui per al simplificat: si t'interessa, consulta-ho amb un assessor abans del 31 de desembre.",
     comoPedirlo: "Com demanar-ho: el març del 2027, amb la declaració censal, indicant el compte bancari per als càrrecs. Els pagaments a compte no es poden ajornar ni fraccionar, i si després hi renuncies, la renúncia dura almenys tres anys.",
     comoPedirloAlta: "Com demanar-ho: a la declaració censal d'alta, indicant el compte bancari per als càrrecs; si et dones d'alta abans del març del 2027, es demana el març. Els pagaments a compte no es poden ajornar ni fraccionar, i si després hi renuncies, la renúncia dura almenys tres anys.",
-    convalidacion: "Són regles del Reial decret llei 43/2026, en vigor des del 26 de novembre de 2026. El Congrés l'ha de convalidar; si no ho fes, l'IVA anual no existiria.",
+    norma: "Són regles del Reial decret llei 43/2026, en vigor des del 26 de novembre de 2026 i convalidat pel Congrés.",
   },
 };
 const t = TEXTOS[idioma];
@@ -129,7 +129,7 @@ function calcular() {
   if (regimen === "criterio_caja") piezas.push(nota(t.criterioCaja));
   if (regimen === "redeme_voluntario") piezas.push(nota(t.redeme));
   if (regimen === "simplificado") piezas.push(nota(t.simplificado));
-  piezas.push(nota(r.inicio === "2027" ? t.comoPedirloAlta : t.comoPedirlo), nota(t.general), nota(t.convalidacion));
+  piezas.push(nota(r.inicio === "2027" ? t.comoPedirloAlta : t.comoPedirlo), nota(t.general), nota(t.norma));
   mostrar(resultado, ...piezas);
 }
 

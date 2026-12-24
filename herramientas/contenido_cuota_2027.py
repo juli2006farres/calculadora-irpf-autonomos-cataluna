@@ -101,14 +101,14 @@ ESENCIAL_CUOTA = {
         f'El tipo pasa del <strong>31,5 % al 31,6 %</strong>, porque el Mecanismo de Equidad Intergeneracional sube de 0,9 a 1 punto (<a href="{BOE_LGSS_DT43}">disposición transitoria 43.ª de la Ley General de la Seguridad Social</a>).',
         f'La cuota mínima va de <strong>{MINIMA} a {MAXIMA} al mes</strong>, entre {SUBE_MIN} y {SUBE_MAX} más que en 2026 según el tramo.',
         f'La cuota reducida de la <strong>tarifa plana</strong> sigue en <strong>80 € al mes</strong> (artículo 3.6 del Real Decreto-ley 46/2026), más la cotización del MEI.',
-        'Estado: el decreto está en vigor desde el 16 de diciembre de 2026, con efectos desde el 1 de enero de 2027, y está pendiente de convalidación por el Congreso.',
+        'Estado: el decreto está en vigor desde el 16 de diciembre de 2026, con efectos desde el 1 de enero de 2027, y el Congreso lo convalidó el 22 de diciembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038">acuerdo en el BOE</a>).',
     ],
     "ca": [
         f'Les bases mínimes dels 15 trams són <strong>les mateixes que el 2026</strong>: no hi ha Pressupostos del 2027 i el <a href="{BOE_RDL_46}">Reial decret llei 46/2026</a> (article 3.4) manté les taules.',
         f'El tipus passa del <strong>31,5 % al 31,6 %</strong>, perquè el Mecanisme d\'Equitat Intergeneracional puja de 0,9 a 1 punt (<a href="{BOE_LGSS_DT43}">disposició transitòria 43a de la Llei general de la Seguretat Social</a>).',
         f'La quota mínima va de <strong>{MINIMA} a {MAXIMA} al mes</strong>, entre {SUBE_MIN} i {SUBE_MAX} més que el 2026 segons el tram.',
         f'La quota reduïda de la <strong>tarifa plana</strong> continua en <strong>80 € al mes</strong> (article 3.6 del Reial decret llei 46/2026), més la cotització del MEI.',
-        "Estat: el decret és vigent des del 16 de desembre de 2026, amb efectes des de l'1 de gener de 2027, i està pendent de convalidació pel Congrés.",
+        "Estat: el decret és vigent des del 16 de desembre de 2026, amb efectes des de l'1 de gener de 2027, i el Congrés el va convalidar el 22 de desembre de 2026 (<a href=\"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038\">acord al BOE</a>).",
     ],
 }
 
@@ -167,7 +167,7 @@ CUOTA_2027_ES = {
         ("¿Qué rendimiento cuenta para mi tramo en 2027?",
          f'El rendimiento neto de tu actividad en el IRPF, más tus cuotas de autónomo, menos un 7 % por gastos genéricos (<a href="{BOE_LGSS_308}">artículo 308 de la Ley General de la Seguridad Social</a>), dividido entre los días del año y multiplicado por 30. En estimación directa simplificada, en 2027 el rendimiento neto resta un 5 % de gastos de difícil justificación con un máximo de 2.000 € (<a href="{BOE_RIRPF_30}">artículo 30 del Reglamento del IRPF</a>): el 10 % con un máximo de 3.000 € era solo para 2026.'),
         ("¿Es definitivo?",
-         "El Real Decreto-ley 46/2026 está en vigor desde el 16 de diciembre de 2026, con efectos desde el 1 de enero de 2027, pero el Congreso tiene que convalidarlo. Además, la orden de cotización de 2027 todavía no se ha publicado: cuando salga, revisaremos esta página. Si cambia algo, lo verás en la fecha de revisión de arriba."),
+         "El Real Decreto-ley 46/2026 está en vigor desde el 16 de diciembre de 2026, con efectos desde el 1 de enero de 2027, y el Congreso lo convalidó el 22 de diciembre de 2026 (<a href=\"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038\">acuerdo en el BOE</a>). En cambio, la orden de cotización de 2027 todavía no se ha publicado: cuando salga, revisaremos esta página. Si cambia algo, lo verás en la fecha de revisión de arriba."),
     ],
     "aviso": "es una estimación orientativa y no sustituye el consejo de un asesor laboral o fiscal. Supone un año entero de alta y solo rendimientos de tu actividad como autónomo persona física: no vale para autónomos societarios ni familiares colaboradores, que tienen otras reglas. Fuentes:",
     "fuentes": FUENTES,
@@ -198,7 +198,7 @@ CUOTA_2027_CA = {
         ("Quin rendiment compta per al meu tram el 2027?",
          f'El rendiment net de la teva activitat a l\'IRPF, més les teves quotes d\'autònom, menys un 7 % per despeses genèriques (<a href="{BOE_LGSS_308}">article 308 de la Llei general de la Seguretat Social</a>), dividit entre els dies de l\'any i multiplicat per 30. En estimació directa simplificada, el 2027 el rendiment net resta un 5 % de despeses de difícil justificació amb un màxim de 2.000 € (<a href="{BOE_RIRPF_30}">article 30 del Reglament de l\'IRPF</a>): el 10 % amb un màxim de 3.000 € era només per al 2026.'),
         ("És definitiu?",
-         "El Reial decret llei 46/2026 és vigent des del 16 de desembre de 2026, amb efectes des de l'1 de gener de 2027, però el Congrés l'ha de convalidar. A més, l'ordre de cotització del 2027 encara no s'ha publicat: quan surti, revisarem aquesta pàgina. Si canvia res, ho veuràs a la data de revisió de dalt."),
+         "El Reial decret llei 46/2026 és vigent des del 16 de desembre de 2026, amb efectes des de l'1 de gener de 2027, i el Congrés el va convalidar el 22 de desembre de 2026 (<a href=\"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038\">acord al BOE</a>). En canvi, l'ordre de cotització del 2027 encara no s'ha publicat: quan surti, revisarem aquesta pàgina. Si canvia res, ho veuràs a la data de revisió de dalt."),
     ],
     "aviso": "és una estimació orientativa i no substitueix el consell d'un assessor laboral o fiscal. Suposa un any sencer d'alta i només rendiments de la teva activitat com a autònom persona física: no serveix per a autònoms societaris ni familiars col·laboradors, que tenen altres regles. Fonts, en castellà:",
     "fuentes": FUENTES,
@@ -209,8 +209,8 @@ from contenido import BOE_RDL_43_2026  # noqa: E402
 from contenido_novedades_2027 import IVA_ANUAL_CA, IVA_ANUAL_ES, M130_2027_CA, M130_2027_ES  # noqa: E402
 
 _ESTADO_43 = {
-    "es": f'Estado: <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026 y pendiente de convalidación por el Congreso.',
-    "ca": f'Estat: <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, vigent des del 26 de novembre de 2026 i pendent de convalidació pel Congrés.',
+    "es": f'Estado: <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026; el Congreso lo convalidó el 22 de diciembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040">acuerdo en el BOE</a>).',
+    "ca": f'Estat: <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, vigent des del 26 de novembre de 2026; el Congrés el va convalidar el 22 de desembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040">acord al BOE</a>).',
 }
 M130_2027_ES["esencial"] = esencial("es", [
     "Desde 2027, el pago fraccionado de la estimación directa es del <strong>19 %</strong>, en vez del 20 %, si tu cifra de negocios de 2025 fue inferior a 250.000 €.",

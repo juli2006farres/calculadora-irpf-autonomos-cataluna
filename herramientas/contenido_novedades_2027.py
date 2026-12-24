@@ -82,8 +82,8 @@ FUENTES_130 = [
     ("Reglamento del IRPF, artículos 109 y 110: dispensa y cálculo de los pagos fraccionados (BOE)", BOE_RIRPF + "#a109"),
 ]
 
-CONVALIDACION_ES = f'Es una norma del <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026. El Congreso tiene que convalidarlo en los 30 días siguientes (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86">artículo 86.2 de la Constitución</a>); si no lo hiciera, estas novedades decaerían. Actualizaremos esta página en cuanto se publique la decisión en el BOE.'
-CONVALIDACION_CA = f'És una norma del <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, en vigor des del 26 de novembre de 2026. El Congrés l\'ha de convalidar en els 30 dies següents (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86">article 86.2 de la Constitució</a>); si no ho fes, aquestes novetats decaurien. Actualitzarem aquesta pàgina tan aviat com es publiqui la decisió al BOE.'
+CONVALIDACION_ES = f'Sí. Es una norma del <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, en vigor desde el 26 de noviembre de 2026, y el Congreso lo convalidó el 22 de diciembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040">acuerdo en el BOE</a>). Si una norma posterior lo cambia, actualizaremos esta página.'
+CONVALIDACION_CA = f'Sí. És una norma del <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, en vigor des del 26 de novembre de 2026, i el Congrés el va convalidar el 22 de desembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040">acord al BOE</a>). Si una norma posterior ho canvia, actualitzarem aquesta pàgina.'
 
 M130_2027_ES = {
     "lang": "es",
@@ -107,7 +107,7 @@ M130_2027_ES = {
          f'Si tu cifra de negocios de 2025 fue inferior a 250.000 € y tu renta de 2025 salió a devolver después de haber pagado el modelo 130, puedes optar por un sistema nuevo (<a href="{BOE_RIRPF}#a110">artículo 110.5 del Reglamento del IRPF</a>): cada trimestre pagas el 25 % de tu rendimiento neto de 2025 multiplicado por la suma de tus tipos medios estatal y autonómico de 2025. No presentas el modelo: Hacienda te enseña el importe en su sede electrónica en los cinco primeros días de cada plazo y lo carga en tu cuenta el último día. Para 2027 se pide en marzo de 2027 con la declaración censal; en los años siguientes, en diciembre. Se mantiene cada año mientras cumplas los requisitos y no renuncies.'),
         ("¿Dónde veo la cuota diferencial y los tipos medios?",
          "En tu declaración de la renta de 2025. La cuota diferencial es lo que sale después de restar las retenciones y los pagos fraccionados: si es negativa, es a devolver. Los tipos medios de gravamen estatal y autonómico aparecen en el cálculo de la cuota de la declaración."),
-        ("¿Esto ya es definitivo?", CONVALIDACION_ES),
+        ("¿Esto ya está aprobado?", CONVALIDACION_ES),
     ],
     "aviso": "es una estimación orientativa y no sustituye a la Agencia Tributaria ni a un asesor. Vale para autónomos personas físicas en estimación directa; no tiene en cuenta la reducción del 60 % de Ceuta y Melilla. Fuentes:",
     "fuentes": FUENTES_130,
@@ -135,7 +135,7 @@ M130_2027_CA = {
          f'Si la teva xifra de negocis del 2025 va ser inferior a 250.000 € i la teva renda del 2025 va sortir a retornar després d\'haver pagat el model 130, pots optar per un sistema nou (<a href="{BOE_RIRPF}#a110">article 110.5 del Reglament de l\'IRPF</a>): cada trimestre pagues el 25 % del teu rendiment net del 2025 multiplicat per la suma dels teus tipus mitjans estatal i autonòmic del 2025. No presentes el model: Hisenda t\'ensenya l\'import a la seu electrònica els cinc primers dies de cada termini i el carrega al teu compte l\'últim dia. Per al 2027 es demana el març del 2027 amb la declaració censal; els anys següents, el desembre. Es manté cada any mentre compleixis els requisits i no hi renunciïs.'),
         ("On veig la quota diferencial i els tipus mitjans?",
          "A la teva declaració de la renda del 2025. La quota diferencial és el que surt després de restar les retencions i els pagaments fraccionats: si és negativa, és a retornar. Els tipus mitjans de gravamen estatal i autonòmic apareixen en el càlcul de la quota de la declaració."),
-        ("Això ja és definitiu?", CONVALIDACION_CA),
+        ("Això ja està aprovat?", CONVALIDACION_CA),
     ],
     "aviso": "és una estimació orientativa i no substitueix l'Agència Tributària ni un assessor. Serveix per a autònoms persones físiques en estimació directa; no té en compte la reducció del 60 % de Ceuta i Melilla. Fonts, en castellà:",
     "fuentes": FUENTES_130,
@@ -231,7 +231,7 @@ IVA_ANUAL_ES = {
          "Para 2027, durante el mes de marzo de 2027, con la declaración censal e indicando la cuenta bancaria para los cargos. Después, en diciembre para el año siguiente o al darte de alta. Se mantiene cada año hasta que renuncies; la renuncia se hace en diciembre y dura al menos tres años. Si un año pasas de 85.000 €, sales del régimen al año siguiente."),
         ("¿Me conviene?",
          "A favor: haces una declaración en vez de cuatro y los pagos son fijos y automáticos. En contra: los pagos se basan en el año anterior aunque este año factures menos (lo recuperas en enero), no se pueden aplazar ni fraccionar, la renuncia dura al menos tres años y, si estabas en el criterio de caja o en la devolución mensual, pierdes sus ventajas. Si tu IVA de 2026 salió a devolver, tus pagos a cuenta serían cero."),
-        ("¿Esto ya es definitivo?", CONVALIDACION_ES),
+        ("¿Esto ya está aprobado?", CONVALIDACION_ES),
     ],
     "aviso": "es una estimación orientativa y no sustituye a la Agencia Tributaria ni a un asesor. Toma como IVA de 2026 lo cobrado menos lo deducible de tus modelos 303; Hacienda calculará el importe exacto. Fuentes:",
     "fuentes": FUENTES_IVA,
@@ -259,7 +259,7 @@ IVA_ANUAL_CA = {
          "Per al 2027, durant el mes de març del 2027, amb la declaració censal i indicant el compte bancari per als càrrecs. Després, el desembre per a l'any següent o quan et donis d'alta. Es manté cada any fins que hi renunciïs; la renúncia es fa el desembre i dura almenys tres anys. Si un any passes de 85.000 €, surts del règim l'any següent."),
         ("Em convé?",
          "A favor: fas una declaració en lloc de quatre i els pagaments són fixos i automàtics. En contra: els pagaments es basen en l'any anterior encara que aquest any facturis menys (ho recuperes el gener), no es poden ajornar ni fraccionar, la renúncia dura almenys tres anys i, si eres en el criteri de caixa o en la devolució mensual, en perds els avantatges. Si el teu IVA del 2026 va sortir a retornar, els teus pagaments a compte serien zero."),
-        ("Això ja és definitiu?", CONVALIDACION_CA),
+        ("Això ja està aprovat?", CONVALIDACION_CA),
     ],
     "aviso": "és una estimació orientativa i no substitueix l'Agència Tributària ni un assessor. Pren com a IVA del 2026 el cobrat menys el deduïble dels teus models 303; Hisenda calcularà l'import exacte. Fonts, en castellà:",
     "fuentes": FUENTES_IVA,
@@ -268,11 +268,11 @@ IVA_ANUAL_CA = {
 # El modelo 130 de siempre (2026) enlaza la calculadora de 2027.
 M130_ES["faq"].append((
     "¿Qué cambia en el modelo 130 en 2027?",
-    f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso, baja el pago al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €, te dispensa de presentarlo si facturaste menos de 85.000 € y la renta de 2025 te salió a devolver al menos lo que pagaste en los modelos 130 de 2025, y te deja pedir que Hacienda calcule el pago y lo cargue en tu cuenta. Esta calculadora es la de 2026, con el 20 %. Para 2027, usa la <a href="../modelo-130-2027/">calculadora del modelo 130 en 2027</a>.',
+    f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a> baja el pago al 19 % si tu cifra de negocios de 2025 fue inferior a 250.000 €, te dispensa de presentarlo si facturaste menos de 85.000 € y la renta de 2025 te salió a devolver al menos lo que pagaste en los modelos 130 de 2025, y te deja pedir que Hacienda calcule el pago y lo cargue en tu cuenta. Esta calculadora es la de 2026, con el 20 %. Para 2027, usa la <a href="../modelo-130-2027/">calculadora del modelo 130 en 2027</a>.',
 ))
 M130_CA["faq"].append((
     "Què canvia en el model 130 el 2027?",
-    f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés, abaixa el pagament al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €, et dispensa de presentar-lo si vas facturar menys de 85.000 € i la renda del 2025 et va sortir a retornar almenys el que vas pagar en els models 130 del 2025, i et deixa demanar que Hisenda calculi el pagament i te\'l carregui al compte. Aquesta calculadora és la del 2026, amb el 20 %. Per al 2027, fes servir la <a href="../model-130-2027/">calculadora del model 130 el 2027</a>.',
+    f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a> abaixa el pagament al 19 % si la teva xifra de negocis del 2025 va ser inferior a 250.000 €, et dispensa de presentar-lo si vas facturar menys de 85.000 € i la renda del 2025 et va sortir a retornar almenys el que vas pagar en els models 130 del 2025, i et deixa demanar que Hisenda calculi el pagament i te\'l carregui al compte. Aquesta calculadora és la del 2026, amb el 20 %. Per al 2027, fes servir la <a href="../model-130-2027/">calculadora del model 130 el 2027</a>.',
 ))
 
 PAGINAS = [*PAGINAS_ANTERIORES, M130_2027_ES, M130_2027_CA, IVA_ANUAL_ES, IVA_ANUAL_CA]

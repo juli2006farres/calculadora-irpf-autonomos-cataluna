@@ -35,7 +35,7 @@ const TEXTOS = {
     pagoNota: (t) => `Rendimiento neto de 2025 × ${t} % de tipo medio ÷ 4. Si te conviene más que el 19 % depende de lo que ganes en 2027.`,
     pagoFalta: "Si escribes tu rendimiento neto y tus tipos medios de 2025, te calculo el importe de cada trimestre.",
     pagoTabla: { anual: "Total en el año", tipo: "Suma de los tipos medios" },
-    convalidacion: "Son reglas del Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026. El Congreso tiene que convalidarlo; si no lo hiciera, estas novedades no se aplicarían.",
+    norma: "Son reglas del Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026 y convalidado por el Congreso.",
   },
   ca: {
     error: "Revisa els imports: han de ser nombres positius.",
@@ -69,7 +69,7 @@ const TEXTOS = {
     pagoNota: (t) => `Rendiment net del 2025 × ${t} % de tipus mitjà ÷ 4. Si et convé més que el 19 % depèn del que guanyis el 2027.`,
     pagoFalta: "Si escrius el teu rendiment net i els teus tipus mitjans del 2025, et calculo l'import de cada trimestre.",
     pagoTabla: { anual: "Total a l'any", tipo: "Suma dels tipus mitjans" },
-    convalidacion: "Són regles del Reial decret llei 43/2026, en vigor des del 26 de novembre de 2026. El Congrés l'ha de convalidar; si no ho fes, aquestes novetats no s'aplicarien.",
+    norma: "Són regles del Reial decret llei 43/2026, en vigor des del 26 de novembre de 2026 i convalidat pel Congrés.",
   },
 };
 const t = TEXTOS[idioma];
@@ -99,8 +99,8 @@ function calcular() {
     return mostrar(resultado, total(titulo, "", texto));
   }
   const profesional = document.getElementById("profesional").checked;
-  if (profesional) return mostrar(resultado, total(t.retenciones[0], "", t.retenciones[1]), nota(t.convalidacion));
-  if (inicio === "despues") return mostrar(resultado, total(t.sinActividad[0], "19 %", t.sinActividad[1]), nota(t.convalidacion));
+  if (profesional) return mostrar(resultado, total(t.retenciones[0], "", t.retenciones[1]), nota(t.norma));
+  if (inicio === "despues") return mostrar(resultado, total(t.sinActividad[0], "19 %", t.sinActividad[1]), nota(t.norma));
 
   const cifra = importe("cifra", null);
   const cuota = importe("cuota");
@@ -154,7 +154,7 @@ function calcular() {
       piezas.push(nota(t.pagoFalta));
     }
   }
-  piezas.push(nota(t.convalidacion));
+  piezas.push(nota(t.norma));
   mostrar(resultado, ...piezas);
 }
 

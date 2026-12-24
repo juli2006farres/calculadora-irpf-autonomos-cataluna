@@ -129,26 +129,26 @@ ICONOS = {
 }
 # Fecha de la última revisión de los datos de cada calculadora y a qué año se refieren.
 REVISION = {
-    "inicio": ("2026-12-23", {"es": "datos de 2026 y cuota de 2027", "ca": "dades del 2026 i quota del 2027"}),
-    "cuota": ("2026-12-23", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
-    "cuota2027": ("2026-12-23", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "inicio": ("2026-12-24", {"es": "datos de 2026 y cuota de 2027", "ca": "dades del 2026 i quota del 2027"}),
+    "cuota": ("2026-12-24", {"es": "tablas oficiales de 2026", "ca": "taules oficials del 2026"}),
+    "cuota2027": ("2026-12-24", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
     "sobre": ("2026-12-16", {"es": "", "ca": ""}),
-    "tarifa": ("2026-12-23", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "regularizacion": ("2026-12-23", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
-    "insertar": ("2026-11-25", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "tarifa": ("2026-12-24", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "regularizacion": ("2026-12-24", {"es": "normativa y tablas de 2026", "ca": "normativa i taules del 2026"}),
+    "insertar": ("2026-12-24", {"es": "datos de 2026", "ca": "dades del 2026"}),
     "factura": ("2026-12-23", {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
     "iva": ("2026-12-23", {"es": "tipos vigentes en 2026", "ca": "tipus vigents el 2026"}),
-    "sueldo": ("2026-12-23", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "objetivo": ("2026-12-23", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "m130": ("2026-12-23", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
+    "sueldo": ("2026-12-24", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "objetivo": ("2026-12-24", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "m130": ("2026-12-24", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
     "m303": ("2026-12-23", {"es": "normativa vigente en 2026", "ca": "normativa vigent el 2026"}),
-    "plantilla": ("2026-12-23", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
-    "irpf_es": ("2026-12-23", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
-    "calendario": ("2026-12-23", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
-    "m130_2027": ("2026-12-23", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
-    "iva_anual": ("2026-12-23", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
-    "rendimiento": ("2026-12-23", {"es": "datos de 2026", "ca": "dades del 2026"}),
-    "guia130": ("2026-12-23", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
+    "plantilla": ("2026-12-24", {"es": "requisitos vigentes en 2026", "ca": "requisits vigents el 2026"}),
+    "irpf_es": ("2026-12-24", {"es": "datos de 2025 y 2026", "ca": "dades del 2025 i el 2026"}),
+    "calendario": ("2026-12-24", {"es": "plazos de 2027", "ca": "terminis del 2027"}),
+    "m130_2027": ("2026-12-24", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "iva_anual": ("2026-12-24", {"es": "normativa de 2027", "ca": "normativa del 2027"}),
+    "rendimiento": ("2026-12-24", {"es": "datos de 2026", "ca": "dades del 2026"}),
+    "guia130": ("2026-12-24", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
     "guia303": ("2026-12-23", {"es": "instrucciones oficiales de 2026", "ca": "instruccions oficials del 2026"}),
 }
 # Fecha de publicación de los artículos que se han revisado después (si no está, la de REVISION).
@@ -268,13 +268,13 @@ def cabecera(lang, clave):
 
 
 # Páginas que usan el Real Decreto-ley 43/2026. Mientras el Congreso no lo convalide, la línea de revisión lo
-# avisa. Si se convalida, poner RDL43_PENDIENTE = False; si se deroga, hay que deshacer los cambios del decreto.
-RDL43_PENDIENTE = True
+# avisa. Convalidado el 22-12-2026 (BOE-A-2026-27040, BOE del 24): ya no hace falta el aviso.
+RDL43_PENDIENTE = False
 BOE_RDL43 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701"
 CON_RDL43 = {"inicio", "irpf_es", "cuota", "tarifa", "regularizacion", "insertar", "sueldo", "objetivo", "m130", "plantilla", "calendario", "m130_2027", "iva_anual",
              "rendimiento", "guia130"}
-# Igual con el Real Decreto-ley 46/2026 (cotización de 2027), en vigor desde el 16-12-2026.
-RDL46_PENDIENTE = True
+# Igual con el Real Decreto-ley 46/2026 (cotización de 2027), convalidado el mismo día (BOE-A-2026-27038).
+RDL46_PENDIENTE = False
 BOE_RDL46 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373"
 CON_RDL46 = {"inicio", "cuota2027"}
 AVISO_RDL46 = {

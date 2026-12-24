@@ -90,7 +90,8 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 | Dato de la web | Fuente | Estado |
 |---|---|---|
 | Un plazo que acaba en sábado, domingo o festivo pasa al siguiente día hábil | [Ley 39/2015, art. 30](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30) | Comprobado. Cita añadida |
-| El Congreso tiene 30 días para convalidar un decreto-ley | [Constitución, art. 86.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a86) | Comprobado. Cita añadida |
+| Real Decreto-ley 43/2026 convalidado el 22-12-2026 | [Resolución del Congreso, BOE del 24-12-2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040) | Comprobado |
+| Real Decreto-ley 46/2026 convalidado el 22-12-2026 | [Resolución del Congreso, BOE del 24-12-2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038) | Comprobado |
 | La renta de 2026 se presenta por internet del 6 de abril al 30 de junio de 2027 (25 de junio con domiciliación) | [Calendario del contribuyente 2027: fechas de la renta](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/recuerde/fechas-campana-renta-patrimonio.html) | Comprobado |
 | Todos los plazos de 2027 de la tabla | [Calendario del contribuyente 2027](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027.html) | Comprobado uno a uno |
 | Domiciliación: 303 y 130 hasta el 27 de enero (4T de 2026) y el 15 de abril, julio y octubre; 111 y 115 hasta el día 15 | [Calendario del contribuyente 2027: domiciliación](https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html) | Comprobado |
@@ -117,7 +118,7 @@ Auditorías del 16 y del 23 de diciembre de 2026. En la segunda se han revisado 
 ## Lo que no se sabe (y la web lo dice)
 
 - **Cuota de la prórroga especial (36 meses) en 2026.** No se ha publicado; la web lo dice.
-- **Convalidación del Real Decreto-ley 43/2026.** A 22-12-2026 el BOE no recoge la convalidación; la web dice que está pendiente.
+- **Orden de cotización de 2027.** A 24-12-2026 el BOE no la ha publicado; la página de la cuota de 2027 lo dice.
 
 ## Corregido el 23 de diciembre de 2026
 

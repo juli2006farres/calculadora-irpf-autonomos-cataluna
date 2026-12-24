@@ -244,7 +244,7 @@ def cuerpo_guia_130(lang):
             "Aplicar en el cuarto trimestre de 2026 el 5 % de gastos de difícil justificación en lugar del 10 %.",
             "Pensar que un resultado negativo del cuarto trimestre pasa al año siguiente: se presenta como «negativa» y lo pagado de más se descuenta en la renta.",
         ])
-        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso, baja el pago al 19 % si en 2025 facturaste menos de 250.000 €, '
+        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a> baja el pago al 19 % si en 2025 facturaste menos de 250.000 €, '
                    f'deja de exigir el modelo 130 a algunos y permite que Hacienda calcule el pago y lo cargue en tu cuenta. Compruébalo en la '
                    f'<a href="{r["m130_2027"]}">calculadora del modelo 130 en 2027</a>. Todos los plazos del año están en el <a href="{r["calendario"]}">calendario fiscal 2027</a>.')
         titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: los cuatro trimestres de 2026", "Errores que hay que evitar", "¿Y en 2027?")
@@ -266,7 +266,7 @@ def cuerpo_guia_130(lang):
             "Aplicar al quart trimestre del 2026 el 5 % de despeses de difícil justificació en lloc del 10 %.",
             "Pensar que un resultat negatiu del quart trimestre passa a l'any següent: es presenta com a «negativa» i el que s'ha pagat de més es descompta a la renda.",
         ])
-        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés, abaixa el pagament al 19 % si el 2025 vas facturar menys de 250.000 €, '
+        en_2027 = (f'El <a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a> abaixa el pagament al 19 % si el 2025 vas facturar menys de 250.000 €, '
                    f'deixa d\'exigir el model 130 a alguns i permet que Hisenda calculi el pagament i el carregui al teu compte. Comprova-ho a la '
                    f'<a href="{r["m130_2027"]}">calculadora del model 130 el 2027</a>. Tots els terminis de l\'any són al <a href="{r["calendario"]}">calendari fiscal 2027</a>.')
         titulos = ("Abans de començar", "Casella a casella", "Exemple: els quatre trimestres del 2026", "Errors que cal evitar", "I el 2027?")
@@ -426,7 +426,7 @@ def cuerpo_guia_303(lang):
             f'Poner un ordenador de 1.000 € en bienes de inversión: para el IVA solo lo son los que cuestan 3.005,06 € o más (<a href="{BOE_LIVA_108}">artículo 108 de la Ley del IVA</a>), así que va en las casillas 28 y 29.',
         ])
         en_2027 = (f'Desde 2027, quien facture hasta 85.000 € al año puede cambiar los cuatro modelos 303 por una declaración anual del IVA, según el '
-                   f'<a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>, pendiente de convalidación por el Congreso. Comprueba si puedes y cuánto pagarías en la '
+                   f'<a href="{BOE_RDL_43_2026}">Real Decreto-ley 43/2026</a>. Comprueba si puedes y cuánto pagarías en la '
                    f'<a href="{r["iva_anual"]}">calculadora del IVA anual</a>. Todos los plazos del año están en el <a href="{r["calendario"]}">calendario fiscal 2027</a>.')
         titulos = ("Antes de empezar", "Casilla a casilla", "Ejemplo: el cuarto trimestre de 2026", "Errores que hay que evitar", "¿Y en 2027?")
     else:
@@ -452,7 +452,7 @@ def cuerpo_guia_303(lang):
             f'Posar un ordinador de 1.000 € en béns d\'inversió: per a l\'IVA només ho són els que costen 3.005,06 € o més (<a href="{BOE_LIVA_108}">article 108 de la Llei de l\'IVA</a>), així que va a les caselles 28 i 29.',
         ])
         en_2027 = (f'Des del 2027, qui factura fins a 85.000 € l\'any pot canviar els quatre models 303 per una declaració anual de l\'IVA, segons el '
-                   f'<a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>, pendent de convalidació pel Congrés. Comprova si pots i quant pagaries a la '
+                   f'<a href="{BOE_RDL_43_2026}">Reial decret llei 43/2026</a>. Comprova si pots i quant pagaries a la '
                    f'<a href="{r["iva_anual"]}">calculadora de l\'IVA anual</a>. Tots els terminis de l\'any són al <a href="{r["calendario"]}">calendari fiscal 2027</a>.')
         titulos = ("Abans de començar", "Casella a casella", "Exemple: el quart trimestre del 2026", "Errors que cal evitar", "I el 2027?")
     ejemplo_ue, corregir = secciones("guia303", lang)
